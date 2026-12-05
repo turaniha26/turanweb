@@ -6,3 +6,4 @@ dist/
 .DS_Store
 .hallmark/preflight.json
 *.log
+INSPIRATION.md
