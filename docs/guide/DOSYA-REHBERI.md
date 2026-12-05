@@ -43,6 +43,7 @@ Teknik ve daha ayrıntılı sürümü: `docs/system/REPO-MAP.md` (İngilizce).
 | `docs/README.md` | Belgelerin dizini: "Ben şuyum, neyi okumalıyım?" | Herkes |
 | `docs/guide/BASLANGIC-REHBERI.md` | Yeni başlayanlar için adım adım rehber (Türkçe) | Çıraklar |
 | `docs/guide/DOSYA-REHBERI.md` | Bu dosya | Çıraklar |
+| `docs/guide/TEST-RAPORU.md` | Son kontrolün sonuçları: neler çalışıyor, hız ve erişilebilirlik puanları, hedefler | Herkes |
 | `docs/project/ROADMAP.md` | Haftalara göre iş planı | Herkes |
 | `docs/project/HUMAN-TASKS.md` | Sadece insanların yapabileceği işlerin listesi (H1–H27). Bir iş bitince işaretlenir | Herkes |
 | `docs/system/ARCHITECTURE.md` | Sistemin teknik tasarımı ve yapılan her değişikliğin kaydı | R1, R2 |

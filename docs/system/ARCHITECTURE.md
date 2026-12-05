@@ -309,6 +309,24 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-05 — Final checks before launch
+
+Full results in plain Turkish: `docs/guide/TEST-RAPORU.md`.
+
+| Check | Result |
+|---|---|
+| `npm run check` | Pass (lint 0, typecheck 0, content 4/4, hero 0 / 2 MB, build, sitemap 10 URLs) |
+| CI, last 3 runs | Pass |
+| Routes in headless Chrome | 9/9 correct (TR, EN, 404 for unknown project and unknown path), correct `lang` and title |
+| Screenshots 360 / 768 / 1280 / 1920 | No overflow; Turkish glyphs render |
+| Lighthouse desktop (3 routes, median of 3) | Performance 100, Accessibility 100, Best practices 100, SEO 100 |
+| Lighthouse mobile (3 routes, median of 3) | Performance 82–85 (TBT 374–580 ms), Accessibility 100, Best practices 100, SEO 100 |
+| `npm audit --omit=dev` | 0 vulnerabilities |
+
+Fixed during the checks: `frontend/index.html` had lost its `<link rel="icon">` while the template was cleaned, so the browser requested `/favicon.ico` (404) and best practices scored 96. The link is restored, and the score is now 100.
+
+Still open (human): Pages source (H1), Cloudflare DNS only (H3), first deploy (H4).
+
 ### 2026-12-05 — Beginner documentation and convention check
 
 - New `docs/guide/` (Turkish, for apprentices and non-technical members): `BASLANGIC-REHBERI.md` (concepts, setup, adding content, what never to do, troubleshooting) and `DOSYA-REHBERI.md` (every file with a "touch level" 🟢🟡🔴).

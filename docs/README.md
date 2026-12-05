@@ -10,6 +10,7 @@ Pick your role, read the first document in its row, then follow the links.
 | Working on design (R3) | `design/DESIGN.md` | `design/PRODUCT.md`, `design/DESIGN-REFERENCES.md` |
 | Writing code (R2) | `system/ARCHITECTURE.md` | `system/REPO-MAP.md`, `system/CONVENTIONS.md` |
 | Infrastructure, DNS, deploy (R1) | `project/HUMAN-TASKS.md` | `system/ARCHITECTURE.md` § 8–9 |
+| Is everything working? (Türkçe) | `guide/TEST-RAPORU.md` | `project/HUMAN-TASKS.md` |
 | Checking what is left to do | `project/HUMAN-TASKS.md` | `project/ROADMAP.md` |
 | Working with Claude | `../CLAUDE.md` | `ai/SKILLS.md` |
 
@@ -27,5 +28,6 @@ Pick your role, read the first document in its row, then follow the links.
 | | `DESIGN-REFERENCES.md` | Inspiration traits (no names or addresses) |
 | `ai/` | `SKILLS.md` | Installed AI skills and when each one is used |
 | `guide/` | `BASLANGIC-REHBERI.md` | Türkçe başlangıç rehberi: kavramlar, kurulum, içerik ekleme, sorun çözme |
+| | `TEST-RAPORU.md` | Türkçe test raporu: neler çalışıyor, Lighthouse puanları, hedefler, bekleyenler |
 | | `DOSYA-REHBERI.md` | Türkçe dosya rehberi: her dosya ne, kim dokunur, dokunursam ne olur |
 | `archive/` | `HANDOFF.md` | Original planning conversation (historical) |

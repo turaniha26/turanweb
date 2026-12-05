@@ -41,6 +41,7 @@ Status: ⬜ open · 🟨 in progress · ✅ done
 | H17 | Approve the design direction | Whole team | Review the hero and home on the preview; give feedback once, in writing | ⬜ |
 | H18 | Proofread TR and EN | R4 + a teacher | Spelling, Turkish characters, names, titles | ⬜ |
 | H19 | Three facts check | R4 | Every page has ≥ 3 sourced facts; no invented numbers | ⬜ |
+| H20a | Re-run the checks in `docs/guide/TEST-RAPORU.md` § 7 on your own computer after the first deploy, on the live address | R1 + one apprentice | Compare with the report; tell Claude about any difference | ⬜ |
 | H20 | Test on real phones | Whole team | Android + iPhone, slow connection, rotation | ⬜ |
 | H21 | Choose the release branch | R1 + team | Which branch deploys the live site; `main` only with the team's approval | ⬜ |
 | H22 | KVKK / privacy | Club advisor | Consent for student photos and names (minors); a short privacy note in the footer | ⬜ |
