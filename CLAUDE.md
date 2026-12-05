@@ -4,8 +4,13 @@
 - Repo: turanweb (website). Work branch: `özgürünkurabiyedeposu` — never commit or push to `main`.
 - Client: Turan İHA (UAV) Club of Hacı Şöhret Demiröz Science High School. Domain: turanteam.tr.
 - Content source: the club's Instagram account (turan.havacilik). Never invent members, awards, numbers or quotes.
-- Site language: Turkish (`lang="tr"`).
-- Stack: TypeScript + React 19 + Vite on Node.js 22. App lives in `site/` (`npm run dev`, `npm run build`).
+- Site languages: Turkish (default) + English.
+- **System architecture: `docs/ARCHITECTURE.md` is binding** (17 decisions, monorepo layout, data adapter, phases, gates). Full planning context: `docs/HANDOFF.md`.
+- Stack: Vite + React + TS, React Router, react-i18next, TanStack Query, react-hook-form + Zod, CSS Modules + tokens (no UI library); backend Express 5 + Prisma + Postgres (phase 2). npm workspaces monorepo.
+- Current state: empty scaffold in `site/`, to become `frontend/` in week 1.
+- Before writing product code, get answers to the open decisions in `docs/ARCHITECTURE.md` § 10.
+- Phase 1 = public site only. Panel/auth/Planka code must not enter the build while `VITE_ENABLE_PANEL=false`.
+- Missing content → `TODO(content): …`. Every page needs 3 verifiable facts. Explain in Turkish; code, file names and commits in English. One step at a time: what, why, which file, how to test.
 - Design references: see `DESIGN-REFERENCES.md`. Never name, link or cite the source sites anywhere in the repo or the site; use only their extracted traits.
 - Installed skills/plugins and which workflow step uses each: see `SKILLS.md`. Keep it updated when plugins change.
 
