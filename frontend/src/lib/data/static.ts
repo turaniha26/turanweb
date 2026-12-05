@@ -1,17 +1,18 @@
-import { historyEvent, project, sponsor, teamMember } from '@turan/shared';
-import { z } from 'zod';
+// Content is validated against the shared Zod schemas in CI (`npm run validate:content`),
+// so the browser bundle does not ship Zod for static mode.
+import type { HistoryEvent, Project, Sponsor, TeamMember } from '@turan/shared';
 import historyJson from '../../../../content/history/index.json';
 import projectsJson from '../../../../content/projects/index.json';
 import sponsorsJson from '../../../../content/sponsors/index.json';
 import teamJson from '../../../../content/team/index.json';
 import type { DataSource } from './types';
 
-const bySort = <T extends { sort: number }>(a: T, b: T) => a.sort - b.sort;
+const bySort = <T extends { sort?: number }>(a: T, b: T) => (a.sort ?? 0) - (b.sort ?? 0);
 
-const projects = z.array(project).parse(projectsJson).filter((p) => p.published).sort(bySort);
-const team = z.array(teamMember).parse(teamJson).filter((m) => m.active).sort(bySort);
-const history = z.array(historyEvent).parse(historyJson).sort((a, b) => a.date.localeCompare(b.date));
-const sponsors = z.array(sponsor).parse(sponsorsJson).sort(bySort);
+const projects = (projectsJson as Project[]).filter((p) => p.published !== false).sort(bySort);
+const team = (teamJson as TeamMember[]).filter((m) => m.active !== false).sort(bySort);
+const history = (historyJson as HistoryEvent[]).sort((a, b) => a.date.localeCompare(b.date));
+const sponsors = (sponsorsJson as Sponsor[]).sort(bySort);
 
 export const staticAdapter: DataSource = {
   projects: async () => projects,
