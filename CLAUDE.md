@@ -56,3 +56,50 @@ Use for:
 8. Verify the implementation in a browser.
 9. Never remove existing functionality just to improve appearance.
 10. Run a final design and code review before completion.
+
+# AI Design Workflow
+
+Use the five design skills according to this workflow.
+
+## 1. Design Planning — Design Taste
+- Analyze the project.
+- Choose an appropriate design direction.
+- Define typography, colors and visual identity.
+- Select a consistent design style.
+
+## 2. Design Exploration — Superdesign
+Use when:
+- Multiple UI alternatives are needed.
+- A new page needs visual exploration.
+- Different design directions need comparison.
+
+Do not use it for every minor UI change.
+
+## 3. Visual Design — Taste Skill
+- Establish art direction.
+- Create professional landing pages.
+- Improve visual hierarchy.
+- Apply consistent spacing, typography and colors.
+
+## 4. Implementation Review — Impeccable
+- Review layouts.
+- Improve typography.
+- Fix spacing problems.
+- Improve responsive behavior.
+- Perform UX critiques and accessibility checks.
+
+## 5. Final Quality Assurance — Hallmark
+- Detect generic AI design patterns.
+- Audit the final UI.
+- Check responsive behavior.
+- Identify accessibility problems.
+
+## Workflow Rules
+- Do not activate all skills for every task; select only relevant skills.
+- Avoid conflicting design instructions.
+- Preserve existing functionality.
+- Respect the existing technology stack.
+- Do not unnecessarily rewrite existing components.
+- Never introduce unnecessary dependencies.
+- Verify the final implementation.
+- Explain which skills were used and why.
