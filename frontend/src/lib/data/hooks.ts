@@ -1,0 +1,8 @@
+import { useQuery } from '@tanstack/react-query';
+import { data } from './index';
+
+export const useProjects = () => useQuery({ queryKey: ['projects'], queryFn: data.projects });
+export const useProject = (slug: string) => useQuery({ queryKey: ['project', slug], queryFn: () => data.project(slug) });
+export const useTeam = () => useQuery({ queryKey: ['team'], queryFn: data.team });
+export const useHistory = () => useQuery({ queryKey: ['history'], queryFn: data.history });
+export const useSponsors = () => useQuery({ queryKey: ['sponsors'], queryFn: data.sponsors });

@@ -24,14 +24,18 @@ japanese-minimal, neo-brutalism, playful-color, quiet-luxury, retro-print.
 - Page: taste-landing-page, taste-ux-copy
 - Quality: taste-accessibility, taste-web-performance, taste-code-craft, taste-code-review, taste-design-review
 
-## Workflow mapping
+## Workflow mapping (decided for this project — see `docs/ARCHITECTURE.md` § 11)
 
-| Step | Skill |
-|---|---|
-| 1. Planning | `design-taste` + one genre pack |
-| 2. Exploration (only when alternatives needed) | `superdesign` |
-| 3. Visual design | `taste-skill:design-taste-frontend` |
-| 4. Implementation review | `impeccable` |
-| 5. Final QA | `hallmark` (`audit`) + `taste-accessibility` |
+| Step | Skill | Notes |
+|---|---|---|
+| 1. Planning | `design-taste` + `brutalist-industrial` | The only genre pack for this site |
+| 2. Exploration | — | Superdesign is **not used** (needs an external account) |
+| 3. Visual design | `impeccable` (system, `DESIGN.md`) · `hallmark` custom mode (hero only) | `taste-skill:design-taste-frontend` is not used for direction |
+| 4. Implementation review | `impeccable` critique / audit / polish | |
+| 5. Final QA | `hallmark` Floor + `sloplint`, `taste-accessibility`, `taste-web-performance` | |
+| Craft (any step) | `taste-typography`, `taste-color`, `taste-motion`, `taste-ux-copy` | Detail only, never direction |
 
-Rule: activate only the skills relevant to the task. Hallmark runs its full build flow only when explicitly named.
+Rules:
+- Activate only the skills relevant to the task. Never run two direction tools on the same thing.
+- Hallmark runs its full build flow only when explicitly named.
+- Not installed (from the planning handoff): Gesso anti-slop, Emil Kowalski motion skills. Hallmark `sloplint` and `taste-motion` cover those layers for now.

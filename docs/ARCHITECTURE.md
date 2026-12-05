@@ -2,7 +2,7 @@
 
 Source: `docs/HANDOFF.md` (planning conversation, 5 Dec 2026). This file turns that conversation into the system's binding structure. Explanations are in Turkish elsewhere; code, file names and commit messages are in English.
 
-Status: planning done, no product code yet. `site/` holds an empty Vite + React + TS scaffold. Step 1 of Week 1 moves it to `frontend/` (see § 9).
+Status: week 1 infrastructure is in place (see § 14). The site has no design or content yet.
 
 ---
 
@@ -45,7 +45,7 @@ Change one only with a written reason and the team's approval.
 
 ---
 
-## 3. Repository layout (target)
+## 3. Repository layout
 
 ```
 turanweb/
@@ -229,39 +229,40 @@ VPS cut-over:
 
 ---
 
-## 10. Open decisions (ask before writing code)
+## 10. Decisions answered (5 Dec 2026)
 
-| # | Question | Known so far |
+| # | Question | Answer |
 |---|---|---|
-| 1 | GitHub org/repo name, public? | **Answered:** `turaniha26/turanweb`, public |
-| 2 | Subdomain | `preview.turanteam.tr` proposed |
-| 3 | Who manages DNS (Cloudflare or registrar)? | — |
-| 4 | Planka: version, board IDs, API token owner, list → status mapping | phase 2 |
-| 5 | Who fills roles R1 to R4? | Use codes until named; never invent names |
-| 6 | Font: keep Space Grotesk with a reason, or an alternative? | — |
-| 7 | Hero: video in phase 1 (recommended) or real 3D? | — |
-| 8 | Which art-direction tool runs the hero: Hallmark custom, Taste, Impeccable only? | All are installed; use one (§ 11) |
-| 9 | Real sponsors, or a "supporters" section? | — |
+| 1 | Repo | `turaniha26/turanweb`, **public** |
+| 2 | Subdomain | `preview.turanteam.tr` approved (`frontend/public/CNAME`) |
+| 3 | DNS | Managed in **Cloudflare**. Add `CNAME preview → turaniha26.github.io`, **DNS only** (grey cloud) until Pages issues the certificate |
+| 4 | Planka | The team holds the API token. Board IDs and list → status mapping are collected in phase 2; the token goes only in VPS env, never in the repo |
+| 5 | Roles R1–R4 | Not assigned yet and may change. Keep using codes |
+| 6 | Font | Space Grotesk (display) + IBM Plex Sans (body) + JetBrains Mono (figures) kept for now. Reason in `docs/DESIGN.md` |
+| 7 | Hero | Pre-rendered video in phase 1, **made by the team**. The site provides the slot (§ 7, item 6) |
+| 8 | Design tools | Use several, each in its own layer: see § 11 |
+| 9 | Sponsors | Real sponsors exist; the team adds them to `content/sponsors/` when ready. Until then the page shows the "on its way" state, never placeholders |
 
----
+## 11. Toolchain (decision 8)
 
-## 11. Toolchain
+The handoff's rule stays: one tool per layer, so no two tools give direction at the same time. Several tools are used, each where it is strongest.
 
-Rule: at most one tool per layer. Two direction tools give conflicting instructions, and the page drifts back to the average look.
-
-| Layer | Question | Installed now | Handoff plan |
+| Layer | Tool | Used for | Why this one |
 |---|---|---|---|
-| A. Direction | What should the page be? | Impeccable, Hallmark, Taste, Superdesign | Impeccable core + one of Hallmark (custom) or Taste |
-| B. Gate | Is the output slop? | Hallmark `sloplint` | Gesso anti-slop in CI (not installed) |
-| C. Craft | Are the details right? | taste-motion, taste-accessibility, taste-web-performance | Emil Kowalski motion skills, Lighthouse (not installed) |
+| A. Direction (system) | **Impeccable** | `PRODUCT.md`, `DESIGN.md`, `critique`, `audit`, `polish` | The handoff's core tool. Its docs are read every session, which keeps the design stable |
+| A. Direction (genre) | **design-taste + `brutalist-industrial` pack** | Type/colour system, grid, the "engineering blueprint" voice | Matches the ideology: no gradients or cards, a visible grid, one signal colour, data-first. Fits the mission-control references |
+| A'. Hero art direction | **Hallmark, custom mode** | The hero and signature moment only | Builds the hero first and reviews it early. Custom mode keeps our own `DESIGN.md` instead of dealing a theme |
+| B. Gate | **Hallmark Floor + `sloplint`** | Checks every page before it is called done; CI gate in week 4 | Installed now; covers what Gesso would. Gesso can be added later as the CI tool |
+| C. Craft | **taste-typography, taste-color, taste-motion, taste-accessibility, taste-web-performance, taste-ux-copy** | Detail work on type, contrast, motion, a11y, performance, TR/EN copy | Narrow modules that do not set direction, so they do not conflict |
+| — | Superdesign | **Not used** (needs an external account; handoff marked it skip) | |
+| — | Taste full-site builder (`taste-skill:design-taste-frontend`) | **Not used** for direction (it would compete with Impeccable). Its craft modules are used | |
 
-Differences between the handoff plan and this machine (to resolve with the team):
-- The handoff marks Superdesign as **skip** because it needs an external account. It is installed but should not be used for this project unless the team changes that.
-- Gesso and the Emil Kowalski skills are not installed. Hallmark's `sloplint` can serve as the gate until CI is set up.
-- Node is v22.23.5 locally; the decision is Node 24. Add `"engines": { "node": ">=24" }` and an `.nvmrc` and upgrade before backend work. The frontend builds on 22.
-- The current scaffold uses Vite 8, React 19, TypeScript 7 and oxlint. Keep oxlint as the linter, so ESLint is not an extra dependency.
+Priority when tools disagree: user's words > `docs/DESIGN.md` > Hallmark Floor > `brutalist-industrial` > other skills.
 
----
+Notes:
+- Emil Kowalski motion skills are not installed; `taste-motion` covers that layer.
+- Node is v22.23.5 locally, while the decision is Node 24. `.nvmrc` = 24 (CI uses it) and `engines` = `>=22.18`, so local work keeps running. Upgrade with `nvm install 24` before backend work.
+- Linter: oxlint (from the scaffold). No ESLint, to avoid an extra dependency.
 
 ## 12. Roles and plan
 
@@ -300,3 +301,40 @@ Detailed checklist: `docs/HANDOFF.md` § 10.
 | Panel leaks into phase 1 | `VITE_ENABLE_PANEL=false` plus a CI check |
 | Secrets leak into the public repo | `.env*` gitignored, no personal data in `content/`, secret scanning on |
 | Planka API changes | Adapter + cache; the UI never calls Planka directly |
+
+---
+
+## 14. Implementation log
+
+Each change to the system's infrastructure is recorded here (newest first).
+
+### 2026-12-05 — Week 1 infrastructure
+
+| Area | What exists | Where |
+|---|---|---|
+| Monorepo | npm workspaces: `frontend`, `packages/*`. `backend/` is a phase 2 placeholder, not a workspace yet | `package.json` |
+| Root scripts | `dev`, `build`, `lint`, `typecheck`, `validate:content`, `check` (all four in a row) | `package.json` |
+| Node | `.nvmrc` = 24; `engines` `>=22.18` (TS files run natively for scripts) | `.nvmrc` |
+| Shared contract | Zod 4 schemas: `project`, `teamMember`, `historyEvent` (+ `source` field for the three-facts rule), `sponsor`, `meta`. Team schema has **no e-mail** (public repo) | `packages/shared/src/` |
+| Content | Empty `index.json` per collection plus rules | `content/` |
+| Validation | `npm run validate:content` parses every collection with the shared schemas | `scripts/validate-content.ts` |
+| Frontend | React 19, Vite 8, TS 7, React Router 8, react-i18next, TanStack Query 5 | `frontend/` |
+| Data layer | `DataSource` interface; `staticAdapter` (bundled JSON, parsed by Zod) and `apiAdapter` (phase 2); `VITE_DATA_MODE` switch; TanStack Query hooks | `frontend/src/lib/data/` |
+| Routes | TR at `/`, EN at `/en`: home, projects, projects/:slug, team, history, sponsors, 404 | `frontend/src/app/router.tsx` |
+| i18n | `common` namespace TR/EN; `useLocalized()` picks `_tr`/`_en` fields; `<html lang>` follows the route | `frontend/src/lib/i18n/` |
+| Styles | `tokens.css` (colour roles, type scale, spacing, motion; light + dark), `reset.css` (`overflow-x: clip`, reduced motion), CSS Modules. Colours are placeholders: `TODO(brand)` | `frontend/src/styles/` |
+| Fonts | Self-hosted via Fontsource, Latin + Latin Extended subsets only (Turkish coverage) | `global.css` |
+| Accessibility base | Skip link, `:focus-visible`, landmark nav, language link with `hreflang` | `Layout.tsx` |
+| Pages hosting | `public/CNAME` = `preview.turanteam.tr`; build copies `index.html` to `404.html` | `frontend/package.json` |
+| CI | lint, typecheck, content validation, build, panel-leak check on every push/PR | `.github/workflows/ci.yml` |
+| Deploy | Pages workflow, **manual trigger only** until the release branch is chosen | `.github/workflows/deploy-pages.yml` |
+| Env | `.env.example`, `.env.production` (phase 1 values, no secrets) | `frontend/` |
+
+Verified: `npm run check` passes (lint, typecheck, content validation, build). All routes return 200 from `vite preview`. No headless browser is installed on this machine, so there was no visual check (no design yet anyway).
+
+Not done in week 1, still open:
+- `react-hook-form` is installed only when the first form arrives.
+- Brand palette and logo files (`TODO(brand)`).
+- First real content entries (R4).
+- GitHub Pages must be enabled in the repo settings (Source: GitHub Actions) and the Cloudflare record added.
+- The JS bundle is ~150 kB gzip (Zod included); review it in week 4.

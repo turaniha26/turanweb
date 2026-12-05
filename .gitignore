@@ -7,3 +7,6 @@ dist/
 .hallmark/preflight.json
 *.log
 INSPIRATION.md
+!.env.example
+!frontend/.env.example
+!frontend/.env.production

@@ -1,0 +1,15 @@
+{
+  "name": "turanweb",
+  "private": true,
+  "type": "module",
+  "workspaces": ["frontend", "packages/*"],
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dev": "npm run dev -w frontend",
+    "build": "npm run build -w frontend",
+    "lint": "npm run lint -w frontend",
+    "typecheck": "tsc -p packages/shared && npm run typecheck -w frontend",
+    "validate:content": "node scripts/validate-content.ts",
+    "check": "npm run lint && npm run typecheck && npm run validate:content && npm run build"
+  }
+}
