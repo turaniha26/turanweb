@@ -84,6 +84,9 @@ Image paths in JSON start at `public/`: a file at `frontend/public/images/team/a
 
 ## Docs
 - `docs/ARCHITECTURE.md`: system, decisions, plan, implementation log
+- `docs/ROADMAP.md`: week-by-week plan and done criteria
+- `docs/HUMAN-TASKS.md`: what people on the team must do (accounts, DNS, content)
+- `docs/REPO-MAP.md`: every file, what it does, what it affects
 - `docs/DESIGN.md` · `docs/PRODUCT.md`: design source of truth
 - `CLAUDE.md` · `SKILLS.md`: rules and tools for AI-assisted work
 - `DESIGN-REFERENCES.md`: extracted design traits

@@ -286,7 +286,7 @@ Order of work: repo/CI → tokens + `DESIGN.md` → data adapter → hero → pa
 - Backups and basic monitoring.
 - DNS switch.
 
-Detailed checklist: `docs/HANDOFF.md` § 10.
+Detailed plan with integration points: `docs/ROADMAP.md`. Human-only tasks: `docs/HUMAN-TASKS.md`. Original checklist: `docs/HANDOFF.md` § 10.
 
 ---
 
@@ -307,6 +307,10 @@ Detailed checklist: `docs/HANDOFF.md` § 10.
 ## 14. Implementation log
 
 Each change to the system's infrastructure is recorded here (newest first).
+
+### 2026-12-05 — Planning docs
+
+Added `docs/HUMAN-TASKS.md` (human-only tasks H1–H27), `docs/ROADMAP.md` (weeks 1–7: integration points and done criteria) and `docs/REPO-MAP.md` (every path and what it affects). `README.md` and `CLAUDE.md` link them.
 
 ### 2026-12-05 — CI fix and bundle trim
 

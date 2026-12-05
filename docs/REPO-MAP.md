@@ -1,0 +1,161 @@
+# Repository Map
+
+Every tracked path, what it is, and what it affects when changed. Keep this file updated when files are added, moved or removed (Claude does this as part of logging in `docs/ARCHITECTURE.md` § 14).
+
+Legend for **Affects**: 🌐 the live site · 🧪 CI result · 📦 the build output · 📄 docs only · 🔒 security / privacy
+
+---
+
+## Root
+
+| Path | What it is | Affects when changed |
+|---|---|---|
+| `package.json` | npm workspaces (`frontend`, `packages/*`), Node `>=24`, root scripts `dev`, `build`, `lint`, `typecheck`, `validate:content`, `check:budgets`, `check` | 🧪 📦 Every command and CI step |
+| `package-lock.json` | Exact dependency versions | 🧪 📦 `npm ci` in CI; commit it with every dependency change |
+| `.nvmrc` | Node 24 | 🧪 CI uses this version |
+| `.gitignore` | Ignores `node_modules`, `dist`, `.env*` (except the examples), `INSPIRATION.md`, `.lighthouseci/` | 🔒 What can leak into the public repo |
+| `lighthouserc.json` | Lighthouse CI: 3 runs; accessibility ≥ 0.95 blocking; performance ≥ 0.90 warning; Chrome flags | 🧪 CI pass/fail |
+| `README.md` | Start guide and where to put content and media | 📄 |
+| `CLAUDE.md` | Rules for Claude in this repo (branch, stack, design, tools) | 📄 How AI-assisted work behaves |
+| `SKILLS.md` | Installed skills/plugins and their role per workflow step | 📄 |
+| `DESIGN-REFERENCES.md` | Design traits from inspiration sites, **without names or addresses** | 📄 Must never name sources |
+| `INSPIRATION.md` | Local only, gitignored: the source list | 🔒 Never commit |
+
+## `.github/workflows/`
+
+| Path | What it is | Affects |
+|---|---|---|
+| `ci.yml` | On every push/PR: `npm ci` → lint → typecheck → content validation → media budget → build → panel-leak check → Lighthouse | 🧪 Red/green on every commit |
+| `deploy-pages.yml` | Manual: build with phase 1 env → upload `frontend/dist` → deploy to GitHub Pages | 🌐 What `preview.turanteam.tr` serves |
+
+## `docs/`
+
+| Path | What it is | Affects |
+|---|---|---|
+| `ARCHITECTURE.md` | **Binding** system design: decisions, layout, data model, API, hosting, CI, toolchain, plan, implementation log (§ 14) | 📄 Source of truth for every technical change |
+| `ROADMAP.md` | Week-by-week plan: how each step integrates and when it counts as done | 📄 |
+| `HUMAN-TASKS.md` | Tasks only people can do (H1…H27) | 📄 |
+| `REPO-MAP.md` | This file | 📄 |
+| `PRODUCT.md` | Audience, purpose, constraints, tone | 📄 Design decisions follow it |
+| `DESIGN.md` | Design system source of truth: direction, type, colour roles, spacing, motion, bans | 🌐 via `tokens.css`; every visual decision |
+| `HANDOFF.md` | Original planning conversation (historical) | 📄 |
+
+## `packages/shared/` — data contract
+
+Used by: `frontend` (types only), `scripts/validate-content.ts` (runtime), future `backend` (runtime).
+
+| Path | What it is | Affects |
+|---|---|---|
+| `package.json` | `@turan/shared`, exports `src/index.ts`; depends on `zod` | 📦 |
+| `tsconfig.json` | Strict type checking for the package | 🧪 `npm run typecheck` |
+| `src/common.ts` | `slug`, `url`, `asset`, `lang` building blocks | 🧪 All schemas |
+| `src/projects.ts` | `project` schema + `Project` type, `projectStatus` | 🧪 `content/projects` validation · 🌐 Projects pages |
+| `src/team.ts` | `teamMember` schema (no e-mail field, by design) | 🧪 `content/team` · 🌐 Team page · 🔒 |
+| `src/history.ts` | `historyEvent` schema with `source` | 🧪 `content/history` · 🌐 History page |
+| `src/sponsors.ts` | `sponsor` schema, `sponsorTier` | 🧪 `content/sponsors` · 🌐 Sponsors page |
+| `src/meta.ts` | `meta` (last updated, counts) | 🌐 |
+| `src/index.ts` | Re-exports everything | — |
+
+**Changing a schema** changes what content is valid. Update `content/*.json` in the same commit, or CI fails.
+
+## `content/` — real content
+
+| Path | What it is | Affects |
+|---|---|---|
+| `projects/index.json` | Projects / aircraft | 🌐 Projects list, detail pages, sitemap · 🧪 |
+| `team/index.json` | Members (no contact data) | 🌐 Team page · 🧪 · 🔒 consent needed |
+| `history/index.json` | Dated milestones with sources | 🌐 History page · 🧪 |
+| `sponsors/index.json` | Sponsors by tier | 🌐 Sponsors page · 🧪 |
+| `README.md` | Content rules | 📄 |
+
+Content is bundled into the site at build time. A change goes live after the next deploy.
+
+## `scripts/`
+
+Run with Node 24 directly (TypeScript type stripping, no build step).
+
+| Path | What it is | Affects |
+|---|---|---|
+| `validate-content.ts` | Parses every `content/*/index.json` with the shared schemas | 🧪 Blocks invalid content |
+| `check-budgets.ts` | Fails if `frontend/public/media/hero/` > 2 MB | 🧪 Blocks a heavy hero |
+| `generate-sitemap.ts` | Writes `dist/sitemap.xml` + `dist/robots.txt` after build (routes + project slugs, TR/EN); `SITE_URL` env overrides the base | 📦 🌐 Search engines |
+
+## `frontend/` — the site
+
+### Config
+
+| Path | What it is | Affects |
+|---|---|---|
+| `package.json` | Deps (React, Router, i18next, TanStack Query, Fontsource); scripts: `build` = typecheck → vite build → 404 copy → sitemap | 📦 🧪 |
+| `vite.config.ts` | React plugin, `base: '/'`, `__BUILD_TIME__` | 📦 URLs of all assets |
+| `tsconfig*.json` | TypeScript settings for app and tooling | 🧪 |
+| `.oxlintrc.json` | Linter rules | 🧪 |
+| `.env.example`, `.env.production` | `VITE_DATA_MODE`, `VITE_API_URL`, `VITE_ENABLE_PANEL` (phase 1 values, no secrets) | 📦 Data mode and whether the panel is built |
+| `index.html` | HTML shell: `lang="tr"`, title, static description | 🌐 First paint, crawlers without JS |
+| `.gitignore` | Local ignores | — |
+
+### `public/` — copied to the site as is
+
+| Path | What it is | Affects |
+|---|---|---|
+| `CNAME` | `preview.turanteam.tr` | 🌐 The Pages domain; a wrong value takes the site offline |
+| `favicon.svg` | Temporary icon (to be replaced from `brand/`) | 🌐 |
+| `brand/` | Logo files | 🌐 |
+| `media/hero/` | Hero video and poster | 🌐 · 🧪 2 MB budget |
+| `images/{projects,team,history}/` | Content photos, referenced as `/images/...` from JSON | 🌐 |
+| `sponsors/` | Sponsor logos | 🌐 |
+
+### `src/`
+
+| Path | What it is | Affects |
+|---|---|---|
+| `main.tsx` | Entry: mounts `App`, loads `global.css` | 🌐 Everything |
+| `vite-env.d.ts` | Types for env variables and `__BUILD_TIME__` | 🧪 |
+| `app/App.tsx` | Providers: TanStack Query, i18n, router | 🌐 All pages |
+| `app/router.tsx` | Routes for `/` (TR) and `/en` (EN); Home eager, others lazy; panel routes go here in phase 2 | 🌐 Which URLs exist · 📦 chunks |
+| `app/paths.ts` | `useLang`, `localizedPath`, `switchLanguagePath` | 🌐 Every internal link, hreflang |
+| `app/Layout.tsx` + `.module.css` | Skip link, header, nav, language switch, footer (school + Instagram) | 🌐 Every page |
+| `pages/*.tsx` | Home, Projects, ProjectDetail, Team, History, Sponsors, NotFound | 🌐 One route each |
+| `components/Container.*` | Centred, capped layout container | 🌐 Width on all pages |
+| `components/QueryState.tsx` | Loading / error / empty states | 🌐 All list pages |
+| `features/` | (empty) Hero, project grid, team strip, … from week 2 | 🌐 |
+| `lib/data/types.ts` | `DataSource` interface | 🧪 Both adapters must match |
+| `lib/data/static.ts` | Phase 1: content JSON bundled at build | 🌐 📦 |
+| `lib/data/api.ts` | Phase 2: fetch + Zod (lazy-loaded) | 🌐 in API mode only |
+| `lib/data/index.ts` | Picks the adapter from `VITE_DATA_MODE` | 🌐 📦 |
+| `lib/data/hooks.ts` | `useProjects`, `useProject`, `useTeam`, `useHistory`, `useSponsors` | 🌐 All data on pages |
+| `lib/i18n/index.ts` | i18next setup; languages `tr` (default), `en` | 🌐 |
+| `lib/i18n/locales/{tr,en}/common.json` | All UI text and the meta description | 🌐 Every visible string |
+| `lib/i18n/useLocalized.ts` | Picks `…Tr` / `…En` content fields | 🌐 Content language |
+| `lib/seo/useDocumentMeta.ts` | Title, lang, description, canonical, hreflang; `SITE_URL` | 🌐 Search and sharing |
+| `styles/tokens.css` | **All** colours, fonts, sizes, spacing, motion (light + dark) | 🌐 The whole look |
+| `styles/reset.css` | Reset, `overflow-x: clip`, reduced-motion fallback | 🌐 |
+| `styles/global.css` | Font imports (Latin + Latin Extended), base typography, focus ring | 🌐 📦 font files |
+
+## `backend/` — phase 2
+
+| Path | What it is | Affects |
+|---|---|---|
+| `README.md` | Placeholder. Not a workspace yet | 📄 |
+
+## Local only (not in git)
+
+| Path | What it is |
+|---|---|
+| `node_modules/` | Installed packages (`npm install`) |
+| `frontend/dist/` | Build output (`npm run build`) |
+| `.lighthouseci/` | Local Lighthouse reports |
+| `INSPIRATION.md` | Source list for the design references |
+
+---
+
+## Common changes: what to touch
+
+| I want to… | Edit | Then |
+|---|---|---|
+| Add a project | `content/projects/index.json` + photo in `public/images/projects/` | `npm run check`, push, deploy |
+| Change a colour | `styles/tokens.css` (and record it in `docs/DESIGN.md`) | Check contrast in light and dark |
+| Change UI text | `lib/i18n/locales/tr/common.json` and `en/common.json` | Both languages, always |
+| Add a page | `pages/NewPage.tsx`, route in `app/router.tsx`, nav key in `Layout.tsx` + locales, path in `scripts/generate-sitemap.ts` | Log in ARCHITECTURE § 14, update this map |
+| Add a content field | `packages/shared/src/*.ts` → `content/*.json` → the page | CI validates both |
+| Change the domain | `public/CNAME`, `SITE_URL` in `useDocumentMeta.ts` and `generate-sitemap.ts`, Cloudflare (H3) | Redeploy |

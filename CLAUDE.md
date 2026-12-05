@@ -12,7 +12,7 @@
 - Node 24 (nvm default). Where content and media files go: `README.md` § Where to put your files.
 - Commands (repo root): `npm run dev`, `npm run check` (lint + typecheck + content validation + media budget + build + sitemap). Run `check` before every commit.
 - Design source of truth: `docs/DESIGN.md` and `docs/PRODUCT.md`. All colours/fonts via tokens in `frontend/src/styles/tokens.css`.
-- **Record every infrastructure change in `docs/ARCHITECTURE.md` § 14 (implementation log).**
+- **Record every infrastructure change in `docs/ARCHITECTURE.md` § 14 (implementation log)**, and keep `docs/REPO-MAP.md` (file map), `docs/ROADMAP.md` (plan) and `docs/HUMAN-TASKS.md` (human-only tasks) in step.
 - Secrets (Planka token, DB, session keys) never go in the repo; the repo is public.
 - Phase 1 = public site only. Panel/auth/Planka code must not enter the build while `VITE_ENABLE_PANEL=false`.
 - Missing content → `TODO(content): …`. Every page needs 3 verifiable facts. Explain in Turkish; code, file names and commits in English. One step at a time: what, why, which file, how to test.
