@@ -308,6 +308,15 @@ Detailed checklist: `docs/HANDOFF.md` § 10.
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-05 — GitHub environment
+
+| Change | Detail |
+|---|---|
+| `github-pages` environment | Deployment branches set to **No restriction** (so `özgürünkurabiyedeposu` can deploy) |
+| Cloudflare | `preview` record still **proxied**; switching to DNS only is pending the team's access. Deploy waits for it |
+| Pages source | Not yet visible through the public API (404). Confirm Settings → Pages → Source: **GitHub Actions** |
+| CI | Second run on the branch also succeeded |
+
 ### 2026-12-05 — Environment: Node 24, CI, asset folders
 
 | Change | Detail |
