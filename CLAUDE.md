@@ -1,5 +1,10 @@
 # Frontend Design Guidelines
 
+## Project
+- Repo: turanweb (website). Work branch: `özgürünkurabiyedeposu` — never commit or push to `main`.
+- Stack: not chosen yet. Decide with the user before scaffolding; prefer static HTML/CSS or a light framework (Astro/Vite) with no unnecessary dependencies.
+- Installed skills/plugins and which workflow step uses each: see `SKILLS.md`. Keep it updated when plugins change.
+
 ## Design Philosophy
 - Prioritize professional, original and high-quality UI/UX.
 - Avoid generic AI-generated website patterns.
@@ -93,6 +98,11 @@ Do not use it for every minor UI change.
 - Audit the final UI.
 - Check responsive behavior.
 - Identify accessibility problems.
+
+## Conflict Resolution
+- Hallmark's Floor rules are non-negotiable on every UI output.
+- If skills disagree, priority: user's words > DESIGN.md (once created) > Hallmark Floor > chosen genre pack > other skills.
+- Use only one genre pack per site.
 
 ## Workflow Rules
 - Do not activate all skills for every task; select only relevant skills.
