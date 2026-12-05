@@ -24,13 +24,13 @@ japanese-minimal, neo-brutalism, playful-color, quiet-luxury, retro-print.
 - Page: taste-landing-page, taste-ux-copy
 - Quality: taste-accessibility, taste-web-performance, taste-code-craft, taste-code-review, taste-design-review
 
-## Workflow mapping (decided for this project — see `docs/ARCHITECTURE.md` § 11)
+## Workflow mapping (decided for this project — see `docs/system/ARCHITECTURE.md` § 11)
 
 | Step | Skill | Notes |
 |---|---|---|
 | 1. Planning | `design-taste` + `brutalist-industrial` | The only genre pack for this site |
 | 2. Exploration | — | Superdesign is **not used** (needs an external account) |
-| 3. Visual design | `impeccable` (system, `DESIGN.md`) · `hallmark` custom mode (hero only) | `taste-skill:design-taste-frontend` is not used for direction |
+| 3. Visual design | `impeccable` (system, `docs/design/DESIGN.md`) · `hallmark` custom mode (hero only) | `taste-skill:design-taste-frontend` is not used for direction |
 | 4. Implementation review | `impeccable` critique / audit / polish | |
 | 5. Final QA | `hallmark` Floor + `sloplint`, `taste-accessibility`, `taste-web-performance` | |
 | Craft (any step) | `taste-typography`, `taste-color`, `taste-motion`, `taste-ux-copy` | Detail only, never direction |

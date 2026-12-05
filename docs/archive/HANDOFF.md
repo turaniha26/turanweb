@@ -3,7 +3,7 @@
 
 > **Bu dosya tek başına yeterlidir.** Claude'a verirken önceki sohbeti anlatmana gerek yok.
 > Tarih: 5 Aralık 2026 · Durum: Planlama tamamlandı, kod yazılmadı.
-> **Not (5 Aralık 2026):** Bu dosya tarihsel planlama kaydıdır. Güncel durum, cevaplanan kararlar ve uygulama günlüğü için `docs/ARCHITECTURE.md` esas alınır.
+> **Not (5 Aralık 2026):** Bu dosya tarihsel planlama kaydıdır. Güncel durum, cevaplanan kararlar ve uygulama günlüğü için `docs/system/ARCHITECTURE.md` esas alınır.
 
 ---
 
@@ -377,14 +377,14 @@ AI slop bir CSS problemi değil, bir **karar vermeme** problemidir. Ajan karar v
 
 İki dosya bunu taşır ve **repoda commit edilir**:
 
-- `docs/PRODUCT.md` — kim için, ne işe yarıyor, kısıtlar
-- `docs/DESIGN.md` — tipografi ölçeği, renk rolleri, boşluk ritmi, motion kuralları, yasaklar
+- `docs/design/PRODUCT.md` — kim için, ne işe yarıyor, kısıtlar
+- `docs/design/DESIGN.md` — tipografi ölçeği, renk rolleri, boşluk ritmi, motion kuralları, yasaklar
 
-Bu iki dosya, kurulu skill'lerden daha önemli. Skill unutulur, `DESIGN.md` her oturumda okunur.
+Bu iki dosya, kurulu skill'lerden daha önemli. Skill unutulur, `docs/design/DESIGN.md` her oturumda okunur.
 
 ### 8.2 "Üç gerçek" kuralı
 
-Siteyi AI'dan ayıran şey bu. `DESIGN.md`'ye madde olarak girer:
+Siteyi AI'dan ayıran şey bu. `docs/design/DESIGN.md`'ye madde olarak girer:
 
 1. Her sayfada **en az 3 doğrulanabilir gerçek** (tarih, ölçüm, yarışma sonucu, uçuş süresi).
 2. Her görsel **ekibin kendi çekimi** veya lisansı belgelenmiş.
@@ -397,7 +397,7 @@ Yasaklı içerik: "sınırları aşan yenilikçi çözümler" tipi boş cümlele
 Öneri: **Space Grotesk** (display) + **IBM Plex Sans** (gövde) + **JetBrains Mono** (sayılar).
 Türkçe glif testi: `Iğdır Şişli Öğün İstanbul ıığşçöü`
 
-**Açık uyarı:** Space Grotesk, anti-slop kataloglarında "tasteful free font" klişesi olarak listeleniyor (Geist, Instrument Serif, Fraunces ile birlikte). Bu *yasak* değil, ama **bilinçli** kullanılmalı: ya gerekçesi `DESIGN.md`'ye yazılır, ya alternatif seçilir. Bkz. Bölüm 12.
+**Açık uyarı:** Space Grotesk, anti-slop kataloglarında "tasteful free font" klişesi olarak listeleniyor (Geist, Instrument Serif, Fraunces ile birlikte). Bu *yasak* değil, ama **bilinçli** kullanılmalı: ya gerekçesi `docs/design/DESIGN.md`'ye yazılır, ya alternatif seçilir. Bkz. Bölüm 12.
 
 ### 8.4 Hero
 
@@ -429,10 +429,10 @@ Aşağıdaki veriler 4 Aralık 2026'da GitHub API'sinden çekildi (yıldız, lis
 
 | Repo | ★ | Lisans | Ne yapar | Karar |
 |---|---|---|---|---|
-| `pbakaus/impeccable` | 122.039 | MIT | 24 komut, `critique`/`audit`, 62 deterministik kural, `PRODUCT.md` + `DESIGN.md` üretir | **KUR** (çekirdek) |
+| `pbakaus/impeccable` | 122.039 | MIT | 24 komut, `critique`/`audit`, 62 deterministik kural, `docs/design/PRODUCT.md` + `docs/design/DESIGN.md` üretir | **KUR** (çekirdek) |
 | `Nutlope/hallmark` | 66.875 | MIT | 50 tema, hero'yu tek başına kurup erken inceler, 8 genişlikte `sloplint`, "hiçbir şey uydurma" pre-flight | **SEÇ** (yön aracı, sadece `custom` mod) |
 | `Leonxlnx/taste-skill` | 125.603 | MIT | Sanat yönü + referans görsel + tarayıcı doğrulaması | **ALTERNATİF** (Hallmark yerine) |
-| `funboy322/avoid-ai-design` | 186 | MIT | 81 "tell" kataloğu, `DESIGN.md` ile sayfa kaymasını engeller | **OKU** (katalog), kurulum opsiyonel |
+| `funboy322/avoid-ai-design` | 186 | MIT | 81 "tell" kataloğu, `docs/design/DESIGN.md` ile sayfa kaymasını engeller | **OKU** (katalog), kurulum opsiyonel |
 | `Gesso-Build/skills` | 96 | MIT | 73 çalıştırılabilir kural, HTML denetimi, CI exit code, idempotent fix | **KUR** (CI kapısı) |
 | `mocasus/unprompted` | 646 | MIT | 67 yön kuralı + 7 arketip + pre-commit hook + GitHub Action + kontrast çözücü | **ALTERNATİF** (Gesso yerine) |
 | `avivgerz-hue/unslop` | 80 | MIT | 72 kural, 0–100 skor, 4 formatta token ihracı, OpenCode desteği | **ATLA** (Faz 1) |
@@ -460,8 +460,8 @@ Opsiyonel, tek bir tanesi: Hallmark (`custom` mod) **veya** Taste.
 # 1. Impeccable
 npx impeccable install
 # ajanı yeniden başlat
-/impeccable init          # -> docs/PRODUCT.md
-/impeccable document      # -> docs/DESIGN.md
+/impeccable init          # -> docs/design/PRODUCT.md
+/impeccable document      # -> docs/design/DESIGN.md
 /impeccable critique hero # tek hedef, dar kapsam
 
 # 2. Gesso anti-slop (CI kapısı)
@@ -498,7 +498,7 @@ npx skills add nutlope/hallmark -g --agent opencode
 |---|---|---|
 | R1 | Altyapı | repo, CI, deploy, nginx, Docker, DNS |
 | R2 | Arayüz | React bileşenleri, routing, veri katmanı |
-| R3 | Tasarım | tokens, `DESIGN.md`, Illustrator varlıkları, hero |
+| R3 | Tasarım | tokens, `docs/design/DESIGN.md`, Illustrator varlıkları, hero |
 | R4 | İçerik | TR/EN metin, `content/*.json`, fotoğraf seçimi |
 
 > İsimler henüz atanmadı. Claude, plan yaparken bu kodları kullanmalı; isim uydurmamalı.
@@ -511,7 +511,7 @@ npx skills add nutlope/hallmark -g --agent opencode
 - [ ] R2: Vite + React + TS + Router + i18next kurulumu
 - [ ] R2: `lib/data` adaptör arayüzü (static + api iskeleti)
 - [ ] R3: `tokens.css` (renk, tipografi, boşluk, motion)
-- [ ] R3: Impeccable `init` + `document` → `PRODUCT.md`, `DESIGN.md`
+- [ ] R3: Impeccable `init` + `document` → `docs/design/PRODUCT.md`, `docs/design/DESIGN.md`
 - [ ] R4: `content/` şeması + ilk 3 proje, 4 ekip üyesi, 5 geçmiş olayı
 
 **Hafta 2: hero ve ana sayfa**
@@ -553,7 +553,7 @@ npx skills add nutlope/hallmark -g --agent opencode
 repo/CI → tokens + DESIGN.md → veri adaptörü → hero → sayfalar → kalite kapısı → yayın
 ```
 
-Tasarım sistemi (tokens + `DESIGN.md`) hero'dan **önce** bitmeli. Aksi halde hero'yu iki kez yaparsınız.
+Tasarım sistemi (tokens + `docs/design/DESIGN.md`) hero'dan **önce** bitmeli. Aksi halde hero'yu iki kez yaparsınız.
 
 ---
 
@@ -580,7 +580,7 @@ Bunlar bilerek cevapsız. Varsayımla geçilmemeli.
 3. **DNS erişimi:** Kim yönetiyor, Cloudflare mi registrar mı?
 4. **Planka:** sürüm, board ID'leri, API token'ı kimde? Listeler hangi durumlara denk geliyor?
 5. **Rol isimleri:** R1–R4 kodları gerçek kişilere atandı mı?
-6. **Font:** Space Grotesk bilinçli olarak korunacak mı (gerekçesi `DESIGN.md`'ye yazılır), yoksa alternatif mi bakılacak?
+6. **Font:** Space Grotesk bilinçli olarak korunacak mı (gerekçesi `docs/design/DESIGN.md`'ye yazılır), yoksa alternatif mi bakılacak?
 7. **Hero:** ön-render video yeterli mi, yoksa Faz 1'de gerçek R3F mi isteniyor? (Öneri: video)
 8. **Hero yön aracı:** Hallmark `custom` mu, Taste mi, hiçbiri mi?
 9. **Sponsor durumu:** gerçek sponsor var mı, yoksa bölüm "destekçiler" olarak mı yayınlanacak?
@@ -616,7 +616,7 @@ Bu dosyayı okuduktan sonra şu sırayı izle:
 2. **Kararları koru.** Bölüm 3'teki 17 karar bağlayıcı. Birini değiştirmek istiyorsan gerekçeni yaz ve onay al.
 3. **Tek seferde tek parça.** Bu ekip yeni. Her adımda: ne yapıyoruz, neden, hangi dosya, nasıl test edilir.
 4. **Türkçe açıkla, kod İngilizce.** Değişken adları, commit mesajları, dosya adları İngilizce; açıklamalar Türkçe.
-5. **`DESIGN.md`'yi kaynak kabul et.** Görsel bir karar gerektiğinde önce oraya bak; yoksa ekle, uydurma.
+5. **`docs/design/DESIGN.md`'yi kaynak kabul et.** Görsel bir karar gerektiğinde önce oraya bak; yoksa ekle, uydurma.
 6. **Slop uyarılarına uy.** Yasak: mor/indigo gradyan, gradient text, her yerde `rounded-2xl shadow-lg`, ortalanmış hero + 3 ikon kartı, `Inter` tek başına, `01/02/03` dekoratif numaralar, uydurma istatistik, stok fotoğraf.
 7. **Gerçek veri yoksa yer tutucu kullan ve işaretle.** `TODO(content): ...` şeklinde. Sessizce uydurma.
 8. **Kapsamı koru.** Faz 1'de panel, auth, Planka yok. Bu dosyalar açılsa bile `VITE_ENABLE_PANEL=false` iken build'e girmemeli.

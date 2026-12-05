@@ -19,7 +19,7 @@ npm run check      # lint + typecheck + content + media budget + build
 | `packages/shared/` | Zod schemas: the data contract |
 | `content/` | Real content (JSON), validated in CI |
 | `backend/` | Phase 2 API (Express + Prisma) |
-| `docs/` | Architecture, product, design system, planning handoff |
+| `docs/` | All documentation; index in `docs/README.md` |
 
 ## Where to put your files
 
@@ -37,11 +37,11 @@ Everything you add must be real: the club's own photos, results and texts. Never
 | Sponsor logos | `frontend/public/sponsors/` | `.svg` preferred (or transparent `.png`), file name = sponsor id |
 | Hero video | `frontend/public/media/hero/` | `hero.webm` (VP9) + `hero.mp4` (H.264) + `hero-poster.avif`, **< 2 MB in total**, silent loop |
 | Logo and brand files for the site | `frontend/public/brand/` | `logo.svg`, `logo-mono.svg`, `favicon.svg` |
-| Brand colours | Send to the design role (R3) → `docs/DESIGN.md` + `frontend/src/styles/tokens.css` | Hex or OKLCH values |
+| Brand colours | Send to the design role (R3) → `docs/design/DESIGN.md` + `frontend/src/styles/tokens.css` | Hex or OKLCH values |
 | Illustrator / source files | `design/` | `.ai`, `.svg` sources. Not published on the site |
 | Long flight videos | **YouTube**, not the repo | Put the link in the project's `links.youtube` |
 
-Image paths in JSON start at `public/`: a file at `frontend/public/images/team/ali.avif` is written as `/images/team/ali.avif`.
+File names follow `docs/system/CONVENTIONS.md` § 5 (for example `images/projects/<slug>.avif`). Image paths in JSON start at `public/`: a file at `frontend/public/images/team/ali.avif` is written as `/images/team/ali.avif`.
 
 ### Example entries
 
@@ -83,10 +83,13 @@ Image paths in JSON start at `public/`: a file at `frontend/public/images/team/a
 3. Commit and push. If you don't use git, send the files to the infrastructure role (R1).
 
 ## Docs
-- `docs/ARCHITECTURE.md`: system, decisions, plan, implementation log
-- `docs/ROADMAP.md`: week-by-week plan and done criteria
-- `docs/HUMAN-TASKS.md`: what people on the team must do (accounts, DNS, content)
-- `docs/REPO-MAP.md`: every file, what it does, what it affects
-- `docs/DESIGN.md` · `docs/PRODUCT.md`: design source of truth
-- `CLAUDE.md` · `SKILLS.md`: rules and tools for AI-assisted work
-- `DESIGN-REFERENCES.md`: extracted design traits
+
+All documentation is in `docs/`. **Start at `docs/README.md`**, which points each role to the right file.
+
+| Folder | For |
+|---|---|
+| `docs/project/` | Roadmap and human tasks |
+| `docs/system/` | Architecture, repo map, naming conventions |
+| `docs/design/` | Product, design system, design references |
+| `docs/ai/` | AI skills and tools |
+| `docs/archive/` | Historical planning |

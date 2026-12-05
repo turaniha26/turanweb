@@ -5,19 +5,20 @@
 - Client: Turan İHA (UAV) Club of Hacı Şöhret Demiröz Science High School. Domain: turanteam.tr.
 - Content source: the club's Instagram account (turan.havacilik). Never invent members, awards, numbers or quotes.
 - Site languages: Turkish (default) + English.
-- **System architecture: `docs/ARCHITECTURE.md` is binding** (17 decisions, monorepo layout, data adapter, phases, gates). Full planning context: `docs/HANDOFF.md`.
+- **System architecture: `docs/system/ARCHITECTURE.md` is binding** (17 decisions, monorepo layout, data adapter, phases, gates). Full planning context: `docs/archive/HANDOFF.md`.
 - Stack: Vite + React + TS, React Router, react-i18next, TanStack Query, react-hook-form + Zod, CSS Modules + tokens (no UI library); backend Express 5 + Prisma + Postgres (phase 2). npm workspaces monorepo.
-- Current state: week 1 infrastructure done (see `docs/ARCHITECTURE.md` § 14). Open decisions are answered (§ 10).
+- Current state: week 1 infrastructure done (see `docs/system/ARCHITECTURE.md` § 14). Open decisions are answered (§ 10).
+- Naming and file layout: follow `docs/system/CONVENTIONS.md`; docs index in `docs/README.md`.
 - Layout: `frontend/` (app), `packages/shared/` (Zod contract), `content/` (real content JSON), `scripts/`, `backend/` (phase 2), `docs/`.
 - Node 24 (nvm default). Where content and media files go: `README.md` § Where to put your files.
 - Commands (repo root): `npm run dev`, `npm run check` (lint + typecheck + content validation + media budget + build + sitemap). Run `check` before every commit.
-- Design source of truth: `docs/DESIGN.md` and `docs/PRODUCT.md`. All colours/fonts via tokens in `frontend/src/styles/tokens.css`.
-- **Record every infrastructure change in `docs/ARCHITECTURE.md` § 14 (implementation log)**, and keep `docs/REPO-MAP.md` (file map), `docs/ROADMAP.md` (plan) and `docs/HUMAN-TASKS.md` (human-only tasks) in step.
+- Design source of truth: `docs/design/DESIGN.md` and `docs/design/PRODUCT.md`. All colours/fonts via tokens in `frontend/src/styles/tokens.css`.
+- **Record every infrastructure change in `docs/system/ARCHITECTURE.md` § 14 (implementation log)**, and keep `docs/system/REPO-MAP.md` (file map), `docs/README.md` (docs index), `docs/project/ROADMAP.md` (plan) and `docs/project/HUMAN-TASKS.md` (human-only tasks) in step.
 - Secrets (Planka token, DB, session keys) never go in the repo; the repo is public.
 - Phase 1 = public site only. Panel/auth/Planka code must not enter the build while `VITE_ENABLE_PANEL=false`.
 - Missing content → `TODO(content): …`. Every page needs 3 verifiable facts. Explain in Turkish; code, file names and commits in English. One step at a time: what, why, which file, how to test.
-- Design references: see `DESIGN-REFERENCES.md`. Never name, link or cite the source sites anywhere in the repo or the site; use only their extracted traits.
-- Installed skills/plugins and which workflow step uses each: see `SKILLS.md`. Keep it updated when plugins change.
+- Design references: see `docs/design/DESIGN-REFERENCES.md`. Never name, link or cite the source sites anywhere in the repo or the site; use only their extracted traits.
+- Installed skills/plugins and which workflow step uses each: see `docs/ai/SKILLS.md`. Keep it updated when plugins change.
 
 ## Design Philosophy
 - Prioritize professional, original and high-quality UI/UX.
@@ -115,9 +116,9 @@ Do not use it for every minor UI change.
 
 ## Conflict Resolution
 - Hallmark's Floor rules are non-negotiable on every UI output.
-- If skills disagree, priority: user's words > `docs/DESIGN.md` > Hallmark Floor > `brutalist-industrial` genre pack > other skills.
+- If skills disagree, priority: user's words > `docs/design/DESIGN.md` > Hallmark Floor > `brutalist-industrial` genre pack > other skills.
 - One genre pack for this site: `brutalist-industrial`. Superdesign is not used in this project.
-- Tool roles per layer: `docs/ARCHITECTURE.md` § 11.
+- Tool roles per layer: `docs/system/ARCHITECTURE.md` § 11.
 
 ## Workflow Rules
 - Do not activate all skills for every task; select only relevant skills.

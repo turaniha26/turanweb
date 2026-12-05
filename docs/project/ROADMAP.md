@@ -1,6 +1,6 @@
 # Roadmap
 
-How the remaining weeks are built, how each step plugs into what already exists, and how we know it is done. Human-only steps are referenced by their ID in `docs/HUMAN-TASKS.md` (H1…H27). Binding decisions: `docs/ARCHITECTURE.md`.
+How the remaining weeks are built, how each step plugs into what already exists, and how we know it is done. Human-only steps are referenced by their ID in `docs/project/HUMAN-TASKS.md` (H1…H27). Binding decisions: `docs/system/ARCHITECTURE.md`.
 
 Every step follows the same loop:
 
@@ -29,16 +29,16 @@ branch özgürünkurabiyedeposu → change → npm run check → commit → push
 | Step | Integrates with | Who | Done when |
 |---|---|---|---|
 | 1.1 Preview launch | `deploy-pages.yml`, `public/CNAME` | H1, H3, H4, then Claude verifies | `https://preview.turanteam.tr` serves `/`, `/en`, `/projects` and the 404 page with HTTPS |
-| 1.2 Brand in tokens | `tokens.css` colour roles, `docs/DESIGN.md` § Colour | H7 → Claude | No `TODO(brand)` left; AA contrast verified in light and dark |
+| 1.2 Brand in tokens | `tokens.css` colour roles, `docs/design/DESIGN.md` § Colour | H7 → Claude | No `TODO(brand)` left; AA contrast verified in light and dark |
 | 1.3 First content | `content/*/index.json`, validated by `validate:content` | H9–H11 → Claude reviews | At least 3 projects, 4 members, 5 history events, all sourced; CI green |
 
 ## Week 2 — design direction, hero and home
 
-Tools (see `docs/ARCHITECTURE.md` § 11): `brutalist-industrial` pack for the system, Hallmark in custom mode for the hero, Impeccable for critique.
+Tools (see `docs/system/ARCHITECTURE.md` § 11): `brutalist-industrial` pack for the system, Hallmark in custom mode for the hero, Impeccable for critique.
 
 | Step | Integrates with | Who | Done when |
 |---|---|---|---|
-| 2.1 Design system pass | `docs/DESIGN.md`, `tokens.css`: grid, type scale, signal colour | Claude (design-taste + brutalist-industrial), R3 approves | `DESIGN.md` has no open item except the hero |
+| 2.1 Design system pass | `docs/design/DESIGN.md`, `tokens.css`: grid, type scale, signal colour | Claude (design-taste + brutalist-industrial), R3 approves | `docs/design/DESIGN.md` has no open item except the hero |
 | 2.2 Hero component | New `frontend/src/features/hero/` (`Hero.tsx` + `.module.css`), used by `pages/Home.tsx`; sources from `public/media/hero/` | Claude, with H13 | WebM/MP4 + poster, `muted playsinline loop`; poster only on mobile and under reduced motion; headline + one action visible at 1280×800; budget check passes |
 | 2.3 Home sections | New `features/{project-grid,team-strip,sponsor-list}/` using `useProjects/useTeam/useSponsors` | Claude | Each section renders real data or the "on its way" state, never fake items |
 | 2.4 Copy | `locales/{tr,en}/common.json`, a namespace per page if it grows (`home.json`, …) | H12 → Claude | No hard-coded UI text in components |
@@ -52,7 +52,7 @@ Tools (see `docs/ARCHITECTURE.md` § 11): `brutalist-industrial` pack for the sy
 | 3.2 Team, History, Sponsors | `pages/Team.tsx`, `History.tsx`, `Sponsors.tsx` | Claude | Team grouped by discipline; history as a dated timeline with sources; sponsors by tier |
 | 3.3 Language switch polish | `Layout.tsx`, `paths.ts`, `useDocumentMeta` | Claude | Switching keeps the same page; every string translated; `lang` correct |
 | 3.4 Responsive pass | All `*.module.css`, tokens | Claude | Checked at 360 / 768 / 1280 / 1920 with screenshots (headless Chrome) |
-| 3.5 Optional signature | Boot-log intro or countdown (`DESIGN-REFERENCES.md`) | Claude, if R3 approves | ≤ 1.5 s, skippable, once per session, off under reduced motion |
+| 3.5 Optional signature | Boot-log intro or countdown (`docs/design/DESIGN-REFERENCES.md`) | Claude, if R3 approves | ≤ 1.5 s, skippable, once per session, off under reduced motion |
 | 3.6 Deploy on every push? | `deploy-pages.yml` trigger | Team decides (H21) | Trigger documented in ARCHITECTURE § 9 |
 
 ## Week 4 — quality gates and launch

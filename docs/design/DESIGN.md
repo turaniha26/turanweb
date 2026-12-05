@@ -6,7 +6,7 @@ The source of truth for every visual decision. If a decision is missing, add it 
 
 ## Direction
 - **Genre:** `brutalist-industrial`, toned for a school team. An engineering-blueprint feel: a visible grid, strong type-scale contrast, paper/ink surfaces, **one** signal colour, hard edges, zero decoration.
-- **Signature moment:** the hero video (made by the team). An optional, short boot-log intro (see `DESIGN-REFERENCES.md`) only if it stays under ~1.5 s, is skippable, runs once per session and is off under reduced motion. Only one signature moment on the site.
+- **Signature moment:** the hero video (made by the team). An optional, short boot-log intro (see `docs/design/DESIGN-REFERENCES.md`) only if it stays under ~1.5 s, is skippable, runs once per session and is off under reduced motion. Only one signature moment on the site.
 - **Hero art direction:** Hallmark in custom mode, against this file.
 
 ## Type

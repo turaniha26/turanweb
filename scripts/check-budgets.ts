@@ -1,4 +1,4 @@
-// Fails when the hero media exceeds 2 MB (docs/ARCHITECTURE.md § 7).
+// Fails when the hero media exceeds 2 MB (docs/system/ARCHITECTURE.md § 7).
 import { readdirSync, statSync } from 'node:fs';
 
 const dir = new URL('../frontend/public/media/hero/', import.meta.url);

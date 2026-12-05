@@ -23,7 +23,7 @@ Status: ⬜ open · 🟨 in progress · ✅ done
 
 | # | Task | Owner | Where it goes | Status |
 |---|---|---|---|---|
-| H7 | Brand colours (official palette) | R3 | Send hex/OKLCH values; Claude writes them into `docs/DESIGN.md` + `frontend/src/styles/tokens.css` | ⬜ |
+| H7 | Brand colours (official palette) | R3 | Send hex/OKLCH values; Claude writes them into `docs/design/DESIGN.md` + `frontend/src/styles/tokens.css` | ⬜ |
 | H8 | Logo files | R3 | `frontend/public/brand/logo.svg`, `logo-mono.svg`, `favicon.svg`; Illustrator sources in `design/` | ⬜ |
 | H9 | First projects / aircraft | R4 | `content/projects/index.json` (example in `README.md`). Photos in `frontend/public/images/projects/` | ⬜ |
 | H10 | Team members | R4 | `content/team/index.json`. **Get each person's consent** for name and photo. No e-mail or phone. Photos in `frontend/public/images/team/` | ⬜ |
@@ -53,7 +53,7 @@ Status: ⬜ open · 🟨 in progress · ✅ done
 | H24 | Planka details | R1 | Version, board IDs, list → status mapping. The API token goes **only** into the VPS `.env`, never into the repo or a chat | ⬜ |
 | H25 | DNS cut-over | R1 (Cloudflare) | Apex `turanteam.tr` → VPS IP; `preview.` stays on Pages as staging | ⬜ |
 | H26 | First admin account | R1 | Created on the server with the seed script; invites are sent from the panel after that | ⬜ |
-| H27 | Assign R1–R4 to people | Club | Update this file and `docs/ARCHITECTURE.md` § 12 | ⬜ |
+| H27 | Assign R1–R4 to people | Club | Update this file and `docs/system/ARCHITECTURE.md` § 12 | ⬜ |
 
 ---
 
@@ -62,4 +62,4 @@ Status: ⬜ open · 🟨 in progress · ✅ done
 - Never put passwords, tokens, e-mail addresses or phone numbers in the repo; it is public.
 - Never push to `main`. Work on `özgürünkurabiyedeposu`.
 - Run `npm run check` before pushing. If CI goes red, read the failing step; content errors name the exact field.
-- When you finish a task here, tell Claude, so that the docs and `docs/ARCHITECTURE.md` § 14 are updated.
+- When you finish a task here, tell Claude, so that the docs and `docs/system/ARCHITECTURE.md` § 14 are updated.

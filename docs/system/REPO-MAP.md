@@ -1,6 +1,6 @@
 # Repository Map
 
-Every tracked path, what it is, and what it affects when changed. Keep this file updated when files are added, moved or removed (Claude does this as part of logging in `docs/ARCHITECTURE.md` § 14).
+Every tracked path, what it is, and what it affects when changed. Keep this file updated when files are added, moved or removed (Claude does this as part of logging in `docs/system/ARCHITECTURE.md` § 14).
 
 Legend for **Affects**: 🌐 the live site · 🧪 CI result · 📦 the build output · 📄 docs only · 🔒 security / privacy
 
@@ -15,10 +15,8 @@ Legend for **Affects**: 🌐 the live site · 🧪 CI result · 📦 the build o
 | `.nvmrc` | Node 24 | 🧪 CI uses this version |
 | `.gitignore` | Ignores `node_modules`, `dist`, `.env*` (except the examples), `INSPIRATION.md`, `.lighthouseci/` | 🔒 What can leak into the public repo |
 | `lighthouserc.json` | Lighthouse CI: 3 runs; accessibility ≥ 0.95 blocking; performance ≥ 0.90 warning; Chrome flags | 🧪 CI pass/fail |
-| `README.md` | Start guide and where to put content and media | 📄 |
-| `CLAUDE.md` | Rules for Claude in this repo (branch, stack, design, tools) | 📄 How AI-assisted work behaves |
-| `SKILLS.md` | Installed skills/plugins and their role per workflow step | 📄 |
-| `DESIGN-REFERENCES.md` | Design traits from inspiration sites, **without names or addresses** | 📄 Must never name sources |
+| `README.md` | Start guide and where to put content and media. Root, so GitHub shows it | 📄 |
+| `CLAUDE.md` | Rules for Claude in this repo (branch, stack, design, tools). Must stay at the root: Claude Code reads it there | 📄 How AI-assisted work behaves |
 | `INSPIRATION.md` | Local only, gitignored: the source list | 🔒 Never commit |
 
 ## `.github/workflows/`
@@ -28,17 +26,28 @@ Legend for **Affects**: 🌐 the live site · 🧪 CI result · 📦 the build o
 | `ci.yml` | On every push/PR: `npm ci` → lint → typecheck → content validation → media budget → build → panel-leak check → Lighthouse | 🧪 Red/green on every commit |
 | `deploy-pages.yml` | Manual: build with phase 1 env → upload `frontend/dist` → deploy to GitHub Pages | 🌐 What `preview.turanteam.tr` serves |
 
-## `docs/`
+## `docs/` — all documentation, grouped by purpose
+
+Start at `docs/README.md`. Naming rules: `docs/system/CONVENTIONS.md`.
 
 | Path | What it is | Affects |
 |---|---|---|
-| `ARCHITECTURE.md` | **Binding** system design: decisions, layout, data model, API, hosting, CI, toolchain, plan, implementation log (§ 14) | 📄 Source of truth for every technical change |
-| `ROADMAP.md` | Week-by-week plan: how each step integrates and when it counts as done | 📄 |
-| `HUMAN-TASKS.md` | Tasks only people can do (H1…H27) | 📄 |
-| `REPO-MAP.md` | This file | 📄 |
-| `PRODUCT.md` | Audience, purpose, constraints, tone | 📄 Design decisions follow it |
-| `DESIGN.md` | Design system source of truth: direction, type, colour roles, spacing, motion, bans | 🌐 via `tokens.css`; every visual decision |
-| `HANDOFF.md` | Original planning conversation (historical) | 📄 |
+| `docs/README.md` | Index: which document to read for what, by role | 📄 |
+| **`docs/project/`** | *Planning and people* | |
+| `docs/project/ROADMAP.md` | Week-by-week plan, integration points, done criteria | 📄 |
+| `docs/project/HUMAN-TASKS.md` | Tasks only people can do (H1…H27) | 📄 |
+| **`docs/system/`** | *How the system is built* | |
+| `docs/system/ARCHITECTURE.md` | **Binding** system design and implementation log (§ 14) | 📄 Source of truth for technical changes |
+| `docs/system/REPO-MAP.md` | This file | 📄 |
+| `docs/system/CONVENTIONS.md` | Naming and file-layout format for the whole repo | 📄 How new files are named |
+| **`docs/design/`** | *How it looks and for whom* | |
+| `docs/design/PRODUCT.md` | Audience, purpose, constraints, tone | 📄 |
+| `docs/design/DESIGN.md` | Design system source of truth | 🌐 via `tokens.css` |
+| `docs/design/DESIGN-REFERENCES.md` | Inspiration traits, **without names or addresses** | 📄 Must never name sources |
+| **`docs/ai/`** | *AI tooling* | |
+| `docs/ai/SKILLS.md` | Installed skills/plugins and their role per step | 📄 |
+| **`docs/archive/`** | *Historical, read-only* | |
+| `docs/archive/HANDOFF.md` | Original planning conversation | 📄 |
 
 ## `packages/shared/` — data contract
 
@@ -154,7 +163,7 @@ Run with Node 24 directly (TypeScript type stripping, no build step).
 | I want to… | Edit | Then |
 |---|---|---|
 | Add a project | `content/projects/index.json` + photo in `public/images/projects/` | `npm run check`, push, deploy |
-| Change a colour | `styles/tokens.css` (and record it in `docs/DESIGN.md`) | Check contrast in light and dark |
+| Change a colour | `styles/tokens.css` (and record it in `docs/design/DESIGN.md`) | Check contrast in light and dark |
 | Change UI text | `lib/i18n/locales/tr/common.json` and `en/common.json` | Both languages, always |
 | Add a page | `pages/NewPage.tsx`, route in `app/router.tsx`, nav key in `Layout.tsx` + locales, path in `scripts/generate-sitemap.ts` | Log in ARCHITECTURE § 14, update this map |
 | Add a content field | `packages/shared/src/*.ts` → `content/*.json` → the page | CI validates both |

@@ -1,6 +1,6 @@
 # TURAN UAV — System Architecture
 
-Source: `docs/HANDOFF.md` (planning conversation, 5 Dec 2026). This file turns that conversation into the system's binding structure. Explanations are in Turkish elsewhere; code, file names and commit messages are in English.
+Source: `docs/archive/HANDOFF.md` (planning conversation, 5 Dec 2026). This file turns that conversation into the system's binding structure. Explanations are in Turkish elsewhere; code, file names and commit messages are in English.
 
 Status: week 1 infrastructure is in place (see § 14). The site has no design or content yet.
 
@@ -45,7 +45,7 @@ Change one only with a written reason and the team's approval.
 
 ---
 
-## 3. Repository layout
+## 3. Repository layout (naming rules: `docs/system/CONVENTIONS.md`)
 
 ```
 turanweb/
@@ -69,8 +69,9 @@ turanweb/
 │   └── src/{projects,team,history,sponsors,agenda,auth,meta}.ts
 ├── content/                real content as JSON/MD, validated in CI
 │   └── {projects,team,history,sponsors}/
-├── docs/                   ARCHITECTURE.md, HANDOFF.md, PRODUCT.md, DESIGN.md
-├── CLAUDE.md, SKILLS.md, DESIGN-REFERENCES.md
+├── docs/                   README.md (index), project/, system/, design/, ai/, archive/
+├── design/                 design source files (not shipped)
+├── CLAUDE.md, README.md
 └── package.json            "workspaces": ["frontend", "backend", "packages/*"]
 ```
 
@@ -125,7 +126,7 @@ When `VITE_ENABLE_PANEL=false`, panel routes are not in the bundle: lazy import 
 
 ## 5. Data model
 
-Each text field exists as `_tr` / `_en`; there is no translations table. Full Prisma schema: `docs/HANDOFF.md` § 5.
+Each text field exists as `_tr` / `_en`; there is no translations table. Full Prisma schema: `docs/archive/HANDOFF.md` § 5.
 
 | Model | Key fields | Phase |
 |---|---|---|
@@ -166,7 +167,7 @@ Security:
 
 ## 7. Design system and anti-slop rules
 
-1. **Decisions first.** `docs/PRODUCT.md` (audience, purpose, constraints) and `docs/DESIGN.md` (type scale, color roles, spacing rhythm, motion rules, bans) are written before the hero. They are the source for every visual decision; if a decision is missing, add it there and do not invent it in code.
+1. **Decisions first.** `docs/design/PRODUCT.md` (audience, purpose, constraints) and `docs/design/DESIGN.md` (type scale, color roles, spacing rhythm, motion rules, bans) are written before the hero. They are the source for every visual decision; if a decision is missing, add it there and do not invent it in code.
 2. **Three facts rule.** Every page carries at least 3 verifiable facts (date, measurement, competition result, flight time). Every image is the team's own or has a documented license. No number is published without a source.
 3. **Missing content** is marked `TODO(content): …`, never invented.
 4. **Banned:**
@@ -176,12 +177,12 @@ Security:
    - Inter on its own;
    - decorative 01/02/03 numbering;
    - stock photos, invented stats, empty marketing phrases.
-5. **Fonts:** not chosen yet. The proposal is Space Grotesk (display) + IBM Plex Sans (body) + JetBrains Mono (figures only), but Space Grotesk is a known cliché, so either justify it in `DESIGN.md` or pick an alternative (§ 10). Every candidate must pass the Turkish glyph test `Iğdır Şişli Öğün İstanbul ıığşçöü`.
+5. **Fonts:** not chosen yet. The proposal is Space Grotesk (display) + IBM Plex Sans (body) + JetBrains Mono (figures only), but Space Grotesk is a known cliché, so either justify it in `docs/design/DESIGN.md` or pick an alternative (§ 10). Every candidate must pass the Turkish glyph test `Iğdır Şişli Öğün İstanbul ıığşçöü`.
 6. **Hero video:**
    - `hero.webm` (VP9) + `hero.mp4` (H.264) + `hero-poster.avif`, < 2 MB in total;
    - `muted playsinline loop preload="metadata"`;
    - poster only under `prefers-reduced-motion` and on mobile.
-7. **Interaction ideas** from `DESIGN-REFERENCES.md` (boot-log intro, mission-control tone) are allowed only as one signature moment, short, skippable and off under reduced motion.
+7. **Interaction ideas** from `docs/design/DESIGN-REFERENCES.md` (boot-log intro, mission-control tone) are allowed only as one signature moment, short, skippable and off under reduced motion.
 8. **Breakpoints** to verify: 360 / 768 / 1280 / 1920.
 
 ---
@@ -238,7 +239,7 @@ VPS cut-over:
 | 3 | DNS | Managed in **Cloudflare**. Add `CNAME preview → turaniha26.github.io`, **DNS only** (grey cloud) until Pages issues the certificate |
 | 4 | Planka | The team holds the API token. Board IDs and list → status mapping are collected in phase 2; the token goes only in VPS env, never in the repo |
 | 5 | Roles R1–R4 | Not assigned yet and may change. Keep using codes |
-| 6 | Font | Space Grotesk (display) + IBM Plex Sans (body) + JetBrains Mono (figures) kept for now. Reason in `docs/DESIGN.md` |
+| 6 | Font | Space Grotesk (display) + IBM Plex Sans (body) + JetBrains Mono (figures) kept for now. Reason in `docs/design/DESIGN.md` |
 | 7 | Hero | Pre-rendered video in phase 1, **made by the team**. The site provides the slot (§ 7, item 6) |
 | 8 | Design tools | Use several, each in its own layer: see § 11 |
 | 9 | Sponsors | Real sponsors exist; the team adds them to `content/sponsors/` when ready. Until then the page shows the "on its way" state, never placeholders |
@@ -249,15 +250,15 @@ The handoff's rule stays: one tool per layer, so no two tools give direction at 
 
 | Layer | Tool | Used for | Why this one |
 |---|---|---|---|
-| A. Direction (system) | **Impeccable** | `PRODUCT.md`, `DESIGN.md`, `critique`, `audit`, `polish` | The handoff's core tool. Its docs are read every session, which keeps the design stable |
+| A. Direction (system) | **Impeccable** | `docs/design/PRODUCT.md`, `docs/design/DESIGN.md`, `critique`, `audit`, `polish` | The handoff's core tool. Its docs are read every session, which keeps the design stable |
 | A. Direction (genre) | **design-taste + `brutalist-industrial` pack** | Type/colour system, grid, the "engineering blueprint" voice | Matches the ideology: no gradients or cards, a visible grid, one signal colour, data-first. Fits the mission-control references |
-| A'. Hero art direction | **Hallmark, custom mode** | The hero and signature moment only | Builds the hero first and reviews it early. Custom mode keeps our own `DESIGN.md` instead of dealing a theme |
+| A'. Hero art direction | **Hallmark, custom mode** | The hero and signature moment only | Builds the hero first and reviews it early. Custom mode keeps our own `docs/design/DESIGN.md` instead of dealing a theme |
 | B. Gate | **Hallmark Floor + `sloplint`** | Checks every page before it is called done; CI gate in week 4 | Installed now; covers what Gesso would. Gesso can be added later as the CI tool |
 | C. Craft | **taste-typography, taste-color, taste-motion, taste-accessibility, taste-web-performance, taste-ux-copy** | Detail work on type, contrast, motion, a11y, performance, TR/EN copy | Narrow modules that do not set direction, so they do not conflict |
 | — | Superdesign | **Not used** (needs an external account; handoff marked it skip) | |
 | — | Taste full-site builder (`taste-skill:design-taste-frontend`) | **Not used** for direction (it would compete with Impeccable). Its craft modules are used | |
 
-Priority when tools disagree: user's words > `docs/DESIGN.md` > Hallmark Floor > `brutalist-industrial` > other skills.
+Priority when tools disagree: user's words > `docs/design/DESIGN.md` > Hallmark Floor > `brutalist-industrial` > other skills.
 
 Notes:
 - Emil Kowalski motion skills are not installed; `taste-motion` covers that layer.
@@ -266,15 +267,15 @@ Notes:
 
 ## 12. Roles and plan
 
-Roles: **R1** infrastructure (repo, CI, deploy, DNS, Docker) · **R2** interface (React, routing, data layer) · **R3** design (tokens, `DESIGN.md`, Illustrator assets, hero) · **R4** content (TR/EN copy, `content/*.json`, photos).
+Roles: **R1** infrastructure (repo, CI, deploy, DNS, Docker) · **R2** interface (React, routing, data layer) · **R3** design (tokens, `docs/design/DESIGN.md`, Illustrator assets, hero) · **R4** content (TR/EN copy, `content/*.json`, photos).
 
-Order of work: repo/CI → tokens + `DESIGN.md` → data adapter → hero → pages → quality gate → launch. The design system must be done before the hero, or the hero is built twice.
+Order of work: repo/CI → tokens + `docs/design/DESIGN.md` → data adapter → hero → pages → quality gate → launch. The design system must be done before the hero, or the hero is built twice.
 
 **Phase 1:**
 
 | Week | Focus | Done when |
 |---|---|---|
-| 1 | Workspaces skeleton, CI, Router + i18n, data adapter, `tokens.css`, `PRODUCT.md` + `DESIGN.md`, content schema + first real entries | CI green; `npm run dev` shows routes in TR/EN with static data |
+| 1 | Workspaces skeleton, CI, Router + i18n, data adapter, `tokens.css`, `docs/design/PRODUCT.md` + `docs/design/DESIGN.md`, content schema + first real entries | CI green; `npm run dev` shows routes in TR/EN with static data |
 | 2 | Hero video + component, home page sections, all TR copy + EN | Hero < 2 MB, reduced-motion works, Impeccable critique fixed |
 | 3 | All content pages, language switch + `hreflang`, responsive pass, Pages deploy | Every route works at 360 / 768 / 1280 / 1920 on `preview.` |
 | 4 | Anti-slop gate, ~~Lighthouse CI~~ (done), axe-core, SEO (~~sitemap~~, ~~meta/hreflang~~ done; OG images left), polish, three-facts check | Gates pass in CI; site live on `preview.turanteam.tr` |
@@ -286,7 +287,7 @@ Order of work: repo/CI → tokens + `DESIGN.md` → data adapter → hero → pa
 - Backups and basic monitoring.
 - DNS switch.
 
-Detailed plan with integration points: `docs/ROADMAP.md`. Human-only tasks: `docs/HUMAN-TASKS.md`. Original checklist: `docs/HANDOFF.md` § 10.
+Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tasks: `docs/project/HUMAN-TASKS.md`. Original checklist: `docs/archive/HANDOFF.md` § 10.
 
 ---
 
@@ -308,9 +309,22 @@ Detailed plan with integration points: `docs/ROADMAP.md`. Human-only tasks: `doc
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-05 — Docs reorganized, naming conventions
+
+| Before | After |
+|---|---|
+| `docs/ROADMAP.md`, `docs/HUMAN-TASKS.md` | `docs/project/` |
+| `docs/ARCHITECTURE.md`, `docs/REPO-MAP.md` | `docs/system/` |
+| `docs/DESIGN.md`, `docs/PRODUCT.md`, `DESIGN-REFERENCES.md` (root) | `docs/design/` |
+| `SKILLS.md` (root) | `docs/ai/` |
+| `docs/HANDOFF.md` | `docs/archive/` |
+| — | New: `docs/README.md` (index by role), `docs/system/CONVENTIONS.md` (naming and layout format) |
+
+The root now holds only `README.md`, `CLAUDE.md` (tool requirement), the folders and config files. All references were updated. No code paths changed.
+
 ### 2026-12-05 — Planning docs
 
-Added `docs/HUMAN-TASKS.md` (human-only tasks H1–H27), `docs/ROADMAP.md` (weeks 1–7: integration points and done criteria) and `docs/REPO-MAP.md` (every path and what it affects). `README.md` and `CLAUDE.md` link them.
+Added `docs/project/HUMAN-TASKS.md` (human-only tasks H1–H27), `docs/project/ROADMAP.md` (weeks 1–7: integration points and done criteria) and `docs/system/REPO-MAP.md` (every path and what it affects). `README.md` and `CLAUDE.md` link them.
 
 ### 2026-12-05 — CI fix and bundle trim
 

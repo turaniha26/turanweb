@@ -1,6 +1,6 @@
 /*
  * Design tokens: the only place colours, fonts, sizes and motion values are declared.
- * TODO(brand): replace the colour values with the club's official palette (docs/DESIGN.md § Colour).
+ * TODO(brand): replace the colour values with the club's official palette (docs/design/DESIGN.md § Colour).
  */
 :root {
   /* Colour roles */
