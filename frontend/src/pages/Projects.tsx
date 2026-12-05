@@ -1,3 +1,4 @@
+// Projects list page (/projects): every published project from content/projects.
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { localizedPath, useLang } from '../app/paths';

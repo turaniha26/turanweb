@@ -1,3 +1,4 @@
+// The DataSource contract: the list of data functions every data source must provide.
 import type { HistoryEvent, Meta, Project, Sponsor, TeamMember } from '@turan/shared';
 
 /** One interface, two adapters (static JSON / API). Components never know which. */

@@ -1,3 +1,4 @@
+// Search-engine info for each page: title, description, language and links to the other-language page.
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';

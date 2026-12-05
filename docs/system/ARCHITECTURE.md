@@ -309,6 +309,16 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-05 — Beginner documentation and convention check
+
+- New `docs/guide/` (Turkish, for apprentices and non-technical members): `BASLANGIC-REHBERI.md` (concepts, setup, adding content, what never to do, troubleshooting) and `DOSYA-REHBERI.md` (every file with a "touch level" 🟢🟡🔴).
+- Every `.ts`, `.tsx` and `.css` source file now starts with a one-line plain-English explanation.
+- Folder READMEs added: `design/`, `scripts/`, `frontend/`, `packages/shared/`.
+- Convention check:
+  - `CLAUDE.md` and `PRODUCT.md` now open with a title and one purpose sentence.
+  - `CONVENTIONS.md` gained rules for the `guide/` folder (Turkish, ASCII names), folder READMEs, header comments, `hooks.ts` for a set of hooks, and no README in `public/`.
+  - All other files already matched the conventions.
+
 ### 2026-12-05 — Docs reorganized, naming conventions
 
 | Before | After |

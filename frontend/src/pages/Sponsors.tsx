@@ -1,3 +1,4 @@
+// Sponsors page (/sponsors): sponsors from content/sponsors.
 import { useTranslation } from 'react-i18next';
 import { QueryState } from '../components/QueryState';
 import { useSponsors } from '../lib/data/hooks';

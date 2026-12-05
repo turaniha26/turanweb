@@ -1,3 +1,4 @@
+/* Site-wide base styles: loads fonts, tokens and reset, then sets body text, headings, links and the keyboard focus ring. */
 /* Latin + Latin Extended only: covers Turkish (ğ ş ı İ ç ö ü). */
 @import '@fontsource/space-grotesk/latin-500.css';
 @import '@fontsource/space-grotesk/latin-ext-500.css';

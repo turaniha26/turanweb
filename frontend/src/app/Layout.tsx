@@ -1,3 +1,4 @@
+// Page frame shown on every page: skip link, header with menu and language switch, footer.
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';

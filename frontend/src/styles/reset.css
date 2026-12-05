@@ -1,3 +1,4 @@
+/* Browser reset: removes default margins, fixes sizing, and turns off animation for people who ask for reduced motion. */
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 html, body { overflow-x: clip; }

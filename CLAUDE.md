@@ -1,4 +1,6 @@
-# Frontend Design Guidelines
+# Claude rules for turanweb
+
+Rules Claude follows in this repo: project context, design philosophy, tool usage and workflow. People new to the repo should read `docs/guide/BASLANGIC-REHBERI.md` instead.
 
 ## Project
 - Repo: turanweb (website). Work branch: `özgürünkurabiyedeposu` — never commit or push to `main`.
@@ -8,12 +10,12 @@
 - **System architecture: `docs/system/ARCHITECTURE.md` is binding** (17 decisions, monorepo layout, data adapter, phases, gates). Full planning context: `docs/archive/HANDOFF.md`.
 - Stack: Vite + React + TS, React Router, react-i18next, TanStack Query, react-hook-form + Zod, CSS Modules + tokens (no UI library); backend Express 5 + Prisma + Postgres (phase 2). npm workspaces monorepo.
 - Current state: week 1 infrastructure done (see `docs/system/ARCHITECTURE.md` § 14). Open decisions are answered (§ 10).
-- Naming and file layout: follow `docs/system/CONVENTIONS.md`; docs index in `docs/README.md`.
+- Naming and file layout: follow `docs/system/CONVENTIONS.md` (every new code file starts with a one-line plain explanation); docs index in `docs/README.md`.
 - Layout: `frontend/` (app), `packages/shared/` (Zod contract), `content/` (real content JSON), `scripts/`, `backend/` (phase 2), `docs/`.
 - Node 24 (nvm default). Where content and media files go: `README.md` § Where to put your files.
 - Commands (repo root): `npm run dev`, `npm run check` (lint + typecheck + content validation + media budget + build + sitemap). Run `check` before every commit.
 - Design source of truth: `docs/design/DESIGN.md` and `docs/design/PRODUCT.md`. All colours/fonts via tokens in `frontend/src/styles/tokens.css`.
-- **Record every infrastructure change in `docs/system/ARCHITECTURE.md` § 14 (implementation log)**, and keep `docs/system/REPO-MAP.md` (file map), `docs/README.md` (docs index), `docs/project/ROADMAP.md` (plan) and `docs/project/HUMAN-TASKS.md` (human-only tasks) in step.
+- **Record every infrastructure change in `docs/system/ARCHITECTURE.md` § 14 (implementation log)**, and keep `docs/system/REPO-MAP.md` (file map), `docs/README.md` (docs index), `docs/guide/DOSYA-REHBERI.md` (plain Turkish file guide), `docs/project/ROADMAP.md` (plan) and `docs/project/HUMAN-TASKS.md` (human-only tasks) in step.
 - Secrets (Planka token, DB, session keys) never go in the repo; the repo is public.
 - Phase 1 = public site only. Panel/auth/Planka code must not enter the build while `VITE_ENABLE_PANEL=false`.
 - Missing content → `TODO(content): …`. Every page needs 3 verifiable facts. Explain in Turkish; code, file names and commits in English. One step at a time: what, why, which file, how to test.

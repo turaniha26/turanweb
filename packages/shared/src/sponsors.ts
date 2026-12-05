@@ -1,3 +1,4 @@
+// Rules for one sponsor in content/sponsors/index.json, including the tier.
 import { z } from 'zod';
 import { asset, url } from './common.ts';
 

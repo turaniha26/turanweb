@@ -1,3 +1,4 @@
+// Picks the Turkish or English version of a content field (titleTr / titleEn) for the current language.
 import { useTranslation } from 'react-i18next';
 
 /** Picks the `_tr` / `_en` field of a content record for the active language. */

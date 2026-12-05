@@ -1,3 +1,4 @@
+// Chooses where data comes from: bundled JSON (phase 1) or the API (phase 2), via VITE_DATA_MODE.
 import { staticAdapter } from './static';
 import type { DataSource } from './types';
 

@@ -4,6 +4,7 @@ Pick your role, read the first document in its row, then follow the links.
 
 | I am… | Read first | Then |
 |---|---|---|
+| New, or not technical (çırak) | `guide/BASLANGIC-REHBERI.md` (Türkçe) | `guide/DOSYA-REHBERI.md` |
 | New to the project | `../README.md` | `project/ROADMAP.md` |
 | Adding content or photos (R4) | `../README.md` § Where to put your files | `system/CONVENTIONS.md` § 4–5 (names) |
 | Working on design (R3) | `design/DESIGN.md` | `design/PRODUCT.md`, `design/DESIGN-REFERENCES.md` |
@@ -25,4 +26,6 @@ Pick your role, read the first document in its row, then follow the links.
 | | `DESIGN.md` | Design system: type, colour, spacing, motion, bans |
 | | `DESIGN-REFERENCES.md` | Inspiration traits (no names or addresses) |
 | `ai/` | `SKILLS.md` | Installed AI skills and when each one is used |
+| `guide/` | `BASLANGIC-REHBERI.md` | Türkçe başlangıç rehberi: kavramlar, kurulum, içerik ekleme, sorun çözme |
+| | `DOSYA-REHBERI.md` | Türkçe dosya rehberi: her dosya ne, kim dokunur, dokunursam ne olur |
 | `archive/` | `HANDOFF.md` | Original planning conversation (historical) |

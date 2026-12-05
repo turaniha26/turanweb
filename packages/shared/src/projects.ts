@@ -1,3 +1,4 @@
+// Rules for one project entry in content/projects/index.json (fields, types, allowed status values).
 import { z } from 'zod';
 import { asset, slug, url } from './common.ts';
 

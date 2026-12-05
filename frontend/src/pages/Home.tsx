@@ -1,3 +1,4 @@
+// Home page (/ and /en). The hero and home sections are added in week 2.
 import { useTranslation } from 'react-i18next';
 import { useDocumentMeta } from '../lib/seo/useDocumentMeta';
 

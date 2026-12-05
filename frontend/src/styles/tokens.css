@@ -1,5 +1,5 @@
 /*
- * Design tokens: the only place colours, fonts, sizes and motion values are declared.
+ * Design tokens: the only place colours, fonts, sizes and motion values are declared. Change the look of the whole site here.
  * TODO(brand): replace the colour values with the club's official palette (docs/design/DESIGN.md § Colour).
  */
 :root {

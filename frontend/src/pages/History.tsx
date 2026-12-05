@@ -1,3 +1,4 @@
+// History page (/history): dated milestones from content/history, oldest first.
 import { useTranslation } from 'react-i18next';
 import { QueryState } from '../components/QueryState';
 import { useHistory } from '../lib/data/hooks';

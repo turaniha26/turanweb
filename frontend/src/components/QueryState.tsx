@@ -1,3 +1,4 @@
+// Shows "loading", "error" or "nothing yet" for a list, and the list itself when data is ready.
 import type { UseQueryResult } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';

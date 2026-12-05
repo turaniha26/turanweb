@@ -1,3 +1,4 @@
+// Rules for one team member in content/team/index.json. No e-mail/phone fields on purpose: the repo is public.
 import { z } from 'zod';
 import { asset, slug, url } from './common.ts';
 

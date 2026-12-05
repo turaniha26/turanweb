@@ -1,3 +1,4 @@
+// Rules for one history event in content/history/index.json, including the "source" of the fact.
 import { z } from 'zod';
 import { asset } from './common.ts';
 

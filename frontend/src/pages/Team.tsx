@@ -1,3 +1,4 @@
+// Team page (/team): active members from content/team.
 import { useTranslation } from 'react-i18next';
 import { QueryState } from '../components/QueryState';
 import { useTeam } from '../lib/data/hooks';

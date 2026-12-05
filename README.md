@@ -2,6 +2,8 @@
 
 Website of the Turan İHA (UAV) Club, Hacı Şöhret Demiröz Science High School. Domain: `turanteam.tr`, preview at `preview.turanteam.tr`.
 
+> **Yeni misin ya da yazılım bilmiyor musun?** `docs/guide/BASLANGIC-REHBERI.md` ile başla. Her dosyanın basit açıklaması: `docs/guide/DOSYA-REHBERI.md`.
+
 ## Start
 
 ```bash
@@ -92,4 +94,5 @@ All documentation is in `docs/`. **Start at `docs/README.md`**, which points eac
 | `docs/system/` | Architecture, repo map, naming conventions |
 | `docs/design/` | Product, design system, design references |
 | `docs/ai/` | AI skills and tools |
+| `docs/guide/` | Türkçe rehberler: başlangıç ve dosya rehberi |
 | `docs/archive/` | Historical planning |

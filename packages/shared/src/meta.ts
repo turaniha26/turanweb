@@ -1,3 +1,4 @@
+// Rules for site summary info: last update time and item counts.
 import { z } from 'zod';
 
 export const meta = z.object({

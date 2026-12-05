@@ -1,3 +1,4 @@
+/* Styles for Layout.tsx only (header, menu, footer). Values come from tokens.css. */
 .skip {
   position: absolute;
   inset-inline-start: var(--space-4);

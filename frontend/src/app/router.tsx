@@ -1,3 +1,4 @@
+// Route list: which URL shows which page. Add a line here when you add a page. TR lives at /, EN at /en.
 import { createBrowserRouter, type RouteObject } from 'react-router';
 import Home from '../pages/Home';
 import NotFound from '../pages/NotFound';

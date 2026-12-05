@@ -1,5 +1,7 @@
 # Product
 
+Who the site is for, what it must achieve, and the tone it speaks in. Design decisions in `docs/design/DESIGN.md` follow from this.
+
 > Written from the planning handoff and the team's answers. Refine it with `/impeccable` (init) when the team reviews it.
 
 ## Who

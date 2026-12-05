@@ -1,3 +1,4 @@
+// Small building blocks reused by every schema: slug, url, asset path, language.
 import { z } from 'zod';
 
 export const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'kebab-case slug');

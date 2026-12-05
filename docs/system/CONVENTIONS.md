@@ -8,7 +8,7 @@ One format for every file in the repo, so anyone can guess where something is an
 
 ```
 turanweb/
-├── README.md            start here (GitHub shows it)
+├── README.md            start here (GitHub shows it); beginners: docs/guide/
 ├── CLAUDE.md            rules for Claude (must stay at the root)
 ├── docs/                all documentation, grouped by purpose
 ├── content/             real site content (JSON)
@@ -31,12 +31,15 @@ Rule: a new top-level folder needs a reason recorded in `docs/system/ARCHITECTUR
 | `docs/design/` | Product, design system, references | How does it look, and for whom? |
 | `docs/ai/` | Skills and AI tooling | Which tools does Claude use? |
 | `docs/archive/` | Historical documents, read-only | What was decided before? |
+| `docs/guide/` | Plain-language guides for apprentices and non-technical members, **in Turkish** | Where do I start, and what is this file? |
 
 - `docs/README.md` is the index. Every new document gets a line there.
 - File names are `UPPER-KEBAB-CASE.md` (`HUMAN-TASKS.md`), so they are easy to tell apart from code.
 - Fixed names that tools look for stay exactly as they are: `README.md`, `CLAUDE.md`, `DESIGN.md`, `PRODUCT.md`.
 - Each document starts with a `# Title` and one sentence that says what it is for.
-- Write in English; explanations to the team in chat are in Turkish.
+- Write in English, except `docs/guide/`, which is in Turkish for beginners. Explanations to the team in chat are in Turkish.
+- File names stay ASCII even for Turkish documents: `BASLANGIC-REHBERI.md`, not `BAŞLANGIÇ-REHBERİ.md`.
+- Main folders (`content/`, `frontend/`, `packages/shared/`, `scripts/`, `design/`, `backend/`) each have a short `README.md`. Never put a README in `frontend/public/`, because everything there is published.
 - Move superseded documents to `docs/archive/`. Do not delete them.
 
 ## 3. Code (`frontend/`, `packages/`, `scripts/`, `backend/`)
@@ -46,7 +49,7 @@ Rule: a new top-level folder needs a reason recorded in `docs/system/ARCHITECTUR
 | Folders | `kebab-case` | `project-grid/`, `lib/data/` |
 | React component file | `PascalCase.tsx`, one component per file, named export (pages: default export for lazy routes) | `Container.tsx`, `pages/Team.tsx` |
 | Component styles | Same name + `.module.css`, next to the component | `Container.module.css` |
-| Hooks | `useCamelCase.ts` | `useDocumentMeta.ts`, `useLocalized.ts` |
+| Hooks | `useCamelCase.ts` for one hook; `hooks.ts` for a set of related hooks | `useDocumentMeta.ts`, `lib/data/hooks.ts` |
 | Other TS modules | `camelCase.ts` or a short noun | `paths.ts`, `static.ts`, `types.ts` |
 | Scripts | `verb-noun.ts`, `kebab-case` | `validate-content.ts`, `check-budgets.ts` |
 | Shared schemas | Plural domain file, `camelCase` schema, `PascalCase` type | `projects.ts` → `project`, `Project` |
@@ -54,6 +57,8 @@ Rule: a new top-level folder needs a reason recorded in `docs/system/ARCHITECTUR
 | CSS Module classes | `camelCase` | `.footerRow` |
 | Env variables | `VITE_UPPER_SNAKE` (frontend), `UPPER_SNAKE` (scripts/backend) | `VITE_DATA_MODE`, `SITE_URL` |
 | Translation keys | `camelCase`, nested by area | `nav.projects`, `pages.team.title` |
+
+Every source file (`.ts`, `.tsx`, `.css`) starts with a one-line comment in plain English: what the file does, and when you would edit it. JSON cannot hold comments; `docs/guide/DOSYA-REHBERI.md` explains those.
 
 Where code goes:
 - `frontend/src/app/`: app shell (router, layout, providers, paths).
@@ -108,5 +113,6 @@ Rules: lowercase, `kebab-case`, ASCII, no spaces, no dates in the name unless it
 
 1. Does it fit a folder in § 1–6? If not, add a rule here first.
 2. Name it in the format above.
-3. Add it to `docs/system/REPO-MAP.md` (and to `docs/README.md` if it is a document).
-4. Log infrastructure changes in `docs/system/ARCHITECTURE.md` § 14.
+3. Start it with a one-line explanation (code) or a title + one sentence (docs).
+4. Add it to `docs/system/REPO-MAP.md` and `docs/guide/DOSYA-REHBERI.md` (and to `docs/README.md` if it is a document).
+5. Log infrastructure changes in `docs/system/ARCHITECTURE.md` § 14.

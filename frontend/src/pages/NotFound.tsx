@@ -1,3 +1,4 @@
+// "Page not found" (404) page for any unknown address.
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { localizedPath, useLang } from '../app/paths';

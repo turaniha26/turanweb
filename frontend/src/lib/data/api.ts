@@ -1,3 +1,4 @@
+// Phase 2 data source: fetches from the backend /api and checks each answer with the shared schemas.
 import { historyEvent, meta, project, sponsor, teamMember } from '@turan/shared';
 import { z } from 'zod';
 import type { DataSource } from './types';

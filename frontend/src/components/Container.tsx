@@ -1,3 +1,4 @@
+// Centred, width-limited box that keeps content from stretching across wide screens.
 import type { ReactNode } from 'react';
 import styles from './Container.module.css';
 

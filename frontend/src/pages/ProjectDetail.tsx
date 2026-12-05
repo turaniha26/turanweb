@@ -1,3 +1,4 @@
+// One project page (/projects/<slug>). Unknown slug → "page not found".
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import { localizedPath, useLang } from '../app/paths';

@@ -1,3 +1,4 @@
+// Type declarations: tells TypeScript which VITE_* environment variables exist and their allowed values.
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {

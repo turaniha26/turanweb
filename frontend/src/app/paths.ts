@@ -1,3 +1,4 @@
+// URL helpers: build links for the current language and the "same page in the other language" link.
 import { useLocation } from 'react-router';
 import { defaultLanguage, type Language } from '../lib/i18n';
 

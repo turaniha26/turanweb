@@ -1,6 +1,6 @@
 # Repository Map
 
-Every tracked path, what it is, and what it affects when changed. Keep this file updated when files are added, moved or removed (Claude does this as part of logging in `docs/system/ARCHITECTURE.md` § 14).
+Every tracked path, what it is, and what it affects when changed. Plain Turkish version for beginners: `docs/guide/DOSYA-REHBERI.md`. Keep this file updated when files are added, moved or removed (Claude does this as part of logging in `docs/system/ARCHITECTURE.md` § 14).
 
 Legend for **Affects**: 🌐 the live site · 🧪 CI result · 📦 the build output · 📄 docs only · 🔒 security / privacy
 
@@ -13,6 +13,7 @@ Legend for **Affects**: 🌐 the live site · 🧪 CI result · 📦 the build o
 | `package.json` | npm workspaces (`frontend`, `packages/*`), Node `>=24`, root scripts `dev`, `build`, `lint`, `typecheck`, `validate:content`, `check:budgets`, `check` | 🧪 📦 Every command and CI step |
 | `package-lock.json` | Exact dependency versions | 🧪 📦 `npm ci` in CI; commit it with every dependency change |
 | `.nvmrc` | Node 24 | 🧪 CI uses this version |
+| `design/README.md`, `scripts/README.md`, `frontend/README.md`, `packages/shared/README.md` | Short folder introductions | 📄 |
 | `.gitignore` | Ignores `node_modules`, `dist`, `.env*` (except the examples), `INSPIRATION.md`, `.lighthouseci/` | 🔒 What can leak into the public repo |
 | `lighthouserc.json` | Lighthouse CI: 3 runs; accessibility ≥ 0.95 blocking; performance ≥ 0.90 warning; Chrome flags | 🧪 CI pass/fail |
 | `README.md` | Start guide and where to put content and media. Root, so GitHub shows it | 📄 |
@@ -46,6 +47,9 @@ Start at `docs/README.md`. Naming rules: `docs/system/CONVENTIONS.md`.
 | `docs/design/DESIGN-REFERENCES.md` | Inspiration traits, **without names or addresses** | 📄 Must never name sources |
 | **`docs/ai/`** | *AI tooling* | |
 | `docs/ai/SKILLS.md` | Installed skills/plugins and their role per step | 📄 |
+| **`docs/guide/`** | *Turkish guides for beginners* | |
+| `docs/guide/BASLANGIC-REHBERI.md` | Start guide: concepts, setup, adding content, troubleshooting | 📄 |
+| `docs/guide/DOSYA-REHBERI.md` | Plain-language guide to every file, with "touch level" | 📄 Keep in step with this map |
 | **`docs/archive/`** | *Historical, read-only* | |
 | `docs/archive/HANDOFF.md` | Original planning conversation | 📄 |
 

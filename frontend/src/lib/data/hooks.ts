@@ -1,3 +1,4 @@
+// Data hooks used by pages (useProjects, useTeam, …). They add caching and loading states.
 import { useQuery } from '@tanstack/react-query';
 import { data } from './index';
 
