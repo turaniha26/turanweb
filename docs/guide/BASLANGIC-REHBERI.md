@@ -93,6 +93,6 @@ Git kullanmak istemiyorsan dosyaları altyapı sorumlusuna (R1) gönder, o ekler
 |---|---|
 | Hangi dosya ne işe yarıyor (basit anlatım) | `docs/guide/DOSYA-REHBERI.md` |
 | Dosyalara nasıl isim verilir | `docs/system/CONVENTIONS.md` |
-| Sırada hangi işler var | `docs/project/ROADMAP.md`, `docs/project/HUMAN-TASKS.md` |
+| Sırada hangi işler var (önem sırasına göre) | `docs/project/ROADMAP.md`, `docs/project/HUMAN-TASKS.md` |
 | Site şu an çalışıyor mu, test sonuçları | `docs/guide/TEST-RAPORU.md` |
 | Tüm belgelerin listesi | `docs/README.md` |

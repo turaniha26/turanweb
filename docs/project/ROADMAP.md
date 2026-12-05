@@ -1,6 +1,6 @@
 # Roadmap
 
-How the remaining weeks are built, how each step plugs into what already exists, and how we know it is done. Human-only steps are referenced by their ID in `docs/project/HUMAN-TASKS.md` (H1…H27). Binding decisions: `docs/system/ARCHITECTURE.md`.
+How the remaining weeks are built, how each step plugs into what already exists, and how we know it is done. Human-only steps are referenced by their ID in `docs/project/HUMAN-TASKS.md` (H1…H27). The overall order is in **Priority order** below. Binding decisions: `docs/system/ARCHITECTURE.md`.
 
 Every step follows the same loop:
 
@@ -21,6 +21,40 @@ branch özgürünkurabiyedeposu → change → npm run check → commit → push
 | Tokens, reset, fonts, base accessibility | Hero video (H13) |
 | SEO meta, hreflang, sitemap, robots | Pages live (H1, H3, H4) |
 | CI: lint, typecheck, content, media budget, build, panel leak, Lighthouse | Performance ≥ 0.90 (currently 0.82–0.84, warning only) |
+
+---
+
+## Priority order: everything left, people and Claude
+
+One list for the whole team. Do the top first. **H…** are human tasks (`docs/project/HUMAN-TASKS.md`); **C…** are Claude's tasks, which start once the step before them is done.
+
+| # | Priority | Task | Who | Waits for |
+|---|---|---|---|---|
+| 1 | 🔴 P0 | H1 Turn on GitHub Pages | R1 | — |
+| 2 | 🔴 P0 | H3 Cloudflare `preview` → DNS only | R1 | Cloudflare access |
+| 3 | 🔴 P0 | H4 First deploy, then H5 Enforce HTTPS | R1 | 1, 2 |
+| 4 | 🔴 P0 | C1 Verify the live preview, update `TEST-RAPORU.md` | Claude | 3 |
+| 5 | 🟠 P1 | H27 Assign roles R1–R4 | Club | — |
+| 6 | 🟠 P1 | H7 Brand colours, H8 logo | R3 | — |
+| 7 | 🟠 P1 | C2 Brand into tokens + contrast check (step 1.2) | Claude | 6 |
+| 8 | 🟠 P1 | H22 KVKK consent, then H9–H11 first content, H12 copy | Advisor, R4 | — |
+| 9 | 🟠 P1 | C3 Review and load content (step 1.3) | Claude | 8 |
+| 10 | 🟠 P1 | C4 Design system pass (step 2.1) | Claude, R3 approves | 7 |
+| 11 | 🟠 P1 | H13 Hero video | R3 | 10 (so it matches the design) |
+| 12 | 🟠 P1 | C5 Hero + home sections + review (steps 2.2–2.5) | Claude | 9, 10, 11 |
+| 13 | 🟠 P1 | H15 How students join | R4, advisor | — |
+| 14 | 🟡 P2 | H17 Approve the design direction | Team | 12 |
+| 15 | 🟡 P2 | C6 Content pages, language polish, responsive pass (week 3) | Claude | 14 |
+| 16 | 🟡 P2 | C7 Performance ≥ 90 with prerendering (step 4.1) | Claude | 15 |
+| 17 | 🟡 P2 | C8 axe tests, anti-slop gate, OG cards, JS budget (steps 4.2–4.5) | Claude | 15 |
+| 18 | 🟡 P2 | H14 YouTube videos, H19 three facts check, H18 proofreading | R4 | 15 |
+| 19 | 🟡 P2 | H20a + H20 Test on the live site and on real phones | Team | 16, 17 |
+| 20 | 🟡 P2 | H21 Choose the release branch → launch (step 4.7) | R1 + team | 19 |
+| 21 | 🟢 P3 | H16 Sponsors, when ready | R4 | — |
+| 22 | 🟢 P3 | Phase 2: H23 VPS, H24 Planka, then C9 backend/panel (steps 5.1–5.9), H26 admin, H25 DNS cut-over | R1, Claude | 20 |
+| 23 | 🟢 P3 | H6 Claude GitHub App (optional) | R1 | — |
+
+Rows 1–4 and 5–13 can run in parallel: content and brand work does not have to wait for the deploy.
 
 ---
 

@@ -127,6 +127,8 @@ Google'ın ücretsiz test aracı. Bir sayfayı açar ve dört konuda 0–100 ara
 
 ## 6. Çalışmayan / bekleyen
 
+Öncelik sırasına göre tam liste: `docs/project/ROADMAP.md` → "Priority order".
+
 | Konu | Durum | Neden? | Kim çözer? |
 |---|---|---|---|
 | `preview.turanteam.tr` açılmıyor | ⏳ Cloudflare hata 525 veriyor | Cloudflare kaydı "proxy" modunda; GitHub sertifika veremiyor | R1: `docs/project/HUMAN-TASKS.md` H3 |

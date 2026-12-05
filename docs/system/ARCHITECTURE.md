@@ -309,6 +309,13 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-05 — Tasks sorted by priority
+
+- `docs/project/HUMAN-TASKS.md` is now ordered by priority, P0 urgent to P3 later. IDs are unchanged.
+- H22 (KVKK consent) moved before H10 (team photos), because the members are minors.
+- H27 (role assignment) moved up, since every task needs an owner.
+- `docs/project/ROADMAP.md` has a new "Priority order" table that merges human (H) and Claude (C1–C9) tasks with their dependencies.
+
 ### 2026-12-05 — Final checks before launch
 
 Full results in plain Turkish: `docs/guide/TEST-RAPORU.md`.
