@@ -261,7 +261,7 @@ Priority when tools disagree: user's words > `docs/DESIGN.md` > Hallmark Floor >
 
 Notes:
 - Emil Kowalski motion skills are not installed; `taste-motion` covers that layer.
-- Node is v22.23.5 locally, while the decision is Node 24. `.nvmrc` = 24 (CI uses it) and `engines` = `>=22.18`, so local work keeps running. Upgrade with `nvm install 24` before backend work.
+- Node 24 is installed locally and in CI (`.nvmrc`); `engines` = `>=24`.
 - Linter: oxlint (from the scaffold). No ESLint, to avoid an extra dependency.
 
 ## 12. Roles and plan
@@ -308,13 +308,22 @@ Detailed checklist: `docs/HANDOFF.md` § 10.
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-05 — Environment: Node 24, CI, asset folders
+
+| Change | Detail |
+|---|---|
+| Node | Node **v24.23.0** (npm 11.21.3) installed via nvm and set as the nvm default. `engines.node` raised to `>=24`. `npm run check` passes on 24 |
+| CI | GitHub Actions enabled. First `CI` run on `özgürünkurabiyedeposu` **succeeded** |
+| Pages | Not live yet: the Pages API returns 404 (Pages not enabled in repo settings), and `preview.turanteam.tr` returns Cloudflare **525** because the record is proxied (orange cloud). Fix: Settings → Pages → Source: GitHub Actions, set the Cloudflare record to DNS only, then run "Deploy preview" |
+| Asset folders | `frontend/public/{brand, media/hero, images/projects, images/team, images/history, sponsors}` and `design/` (sources, not shipped), with `.gitkeep`. Upload guide in `README.md` |
+
 ### 2026-12-05 — Week 1 infrastructure
 
 | Area | What exists | Where |
 |---|---|---|
 | Monorepo | npm workspaces: `frontend`, `packages/*`. `backend/` is a phase 2 placeholder, not a workspace yet | `package.json` |
 | Root scripts | `dev`, `build`, `lint`, `typecheck`, `validate:content`, `check` (all four in a row) | `package.json` |
-| Node | `.nvmrc` = 24; `engines` `>=22.18` (TS files run natively for scripts) | `.nvmrc` |
+| Node | `.nvmrc` = 24 (engines later raised to `>=24`) | `.nvmrc` |
 | Shared contract | Zod 4 schemas: `project`, `teamMember`, `historyEvent` (+ `source` field for the three-facts rule), `sponsor`, `meta`. Team schema has **no e-mail** (public repo) | `packages/shared/src/` |
 | Content | Empty `index.json` per collection plus rules | `content/` |
 | Validation | `npm run validate:content` parses every collection with the shared schemas | `scripts/validate-content.ts` |

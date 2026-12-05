@@ -1,6 +1,6 @@
 # Installed Skills & Plugins
 
-Environment: Claude Code, Node v22, Linux. Last checked: 2026-12-05.
+Environment: Claude Code, Node v24, Linux. Last checked: 2026-12-05.
 
 ## Plugins
 
