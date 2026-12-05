@@ -1,19 +1,46 @@
 {
   "skipToContent": "Skip to content",
-  "nav": { "home": "Home", "projects": "Projects", "team": "Team", "history": "History", "sponsors": "Sponsors" },
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "team": "Team",
+    "history": "History",
+    "sponsors": "Sponsors"
+  },
   "langSwitch": "Türkçe",
   "langSwitchLabel": "Türkçeye geç",
   "loading": "Loading",
   "error": "Content could not be loaded.",
   "empty": "Content for this section is on its way.",
-  "notFound": { "title": "Page not found", "back": "Back to home" },
-  "pages": {
-    "home": { "title": "Turan UAV Team" },
-    "projects": { "title": "Projects" },
-    "project": { "back": "All projects" },
-    "team": { "title": "Team" },
-    "history": { "title": "History" },
-    "sponsors": { "title": "Sponsors" }
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to home"
   },
-  "footer": { "school": "Hacı Şöhret Demiröz Science High School", "instagram": "Instagram" }
+  "pages": {
+    "home": {
+      "title": "Turan UAV Team"
+    },
+    "projects": {
+      "title": "Projects"
+    },
+    "project": {
+      "back": "All projects"
+    },
+    "team": {
+      "title": "Team"
+    },
+    "history": {
+      "title": "History"
+    },
+    "sponsors": {
+      "title": "Sponsors"
+    }
+  },
+  "footer": {
+    "school": "Hacı Şöhret Demiröz Science High School",
+    "instagram": "Instagram"
+  },
+  "meta": {
+    "description": "Turan UAV Club of Hacı Şöhret Demiröz Science High School: projects, team, history and sponsors."
+  }
 }

@@ -221,9 +221,9 @@ VPS cut-over:
 2. Lint (oxlint) and typecheck (`tsc -b`) across all workspaces
 3. Validate `content/**` against the `shared` Zod schemas
 4. `npm run build -w frontend`; fail if any `VITE_ENABLE_PANEL=false` build contains panel code
-5. Size budget: hero media < 2 MB; JS budget set in week 4
+5. Size budget: hero media < 2 MB (`check:budgets`, live); JS budget set in week 4
 6. Anti-slop gate on `dist/` (week 4)
-7. Lighthouse CI: performance ≥ 90, accessibility ≥ 95; axe-core checks (week 4)
+7. Lighthouse CI: performance ≥ 90, accessibility ≥ 95 (live); axe-core checks (week 4)
 
 `deploy-pages.yml` runs the build with phase 1 env, copies `404.html` and publishes to Pages. It is triggered from the release branch the team picks; per the repo rule, never from `main` without the team's approval.
 
@@ -277,7 +277,7 @@ Order of work: repo/CI → tokens + `DESIGN.md` → data adapter → hero → pa
 | 1 | Workspaces skeleton, CI, Router + i18n, data adapter, `tokens.css`, `PRODUCT.md` + `DESIGN.md`, content schema + first real entries | CI green; `npm run dev` shows routes in TR/EN with static data |
 | 2 | Hero video + component, home page sections, all TR copy + EN | Hero < 2 MB, reduced-motion works, Impeccable critique fixed |
 | 3 | All content pages, language switch + `hreflang`, responsive pass, Pages deploy | Every route works at 360 / 768 / 1280 / 1920 on `preview.` |
-| 4 | Anti-slop gate, Lighthouse CI, axe-core, SEO (sitemap, OG, meta), polish, three-facts check | Gates pass in CI; site live on `preview.turanteam.tr` |
+| 4 | Anti-slop gate, ~~Lighthouse CI~~ (done), axe-core, SEO (~~sitemap~~, ~~meta/hreflang~~ done; OG images left), polish, three-facts check | Gates pass in CI; site live on `preview.turanteam.tr` |
 
 **Phase 2 (weeks 5–7):**
 - Postgres + backend containers, nginx.
@@ -307,6 +307,22 @@ Detailed checklist: `docs/HANDOFF.md` § 10.
 ## 14. Implementation log
 
 Each change to the system's infrastructure is recorded here (newest first).
+
+### 2026-12-05 — SEO base, budgets, Lighthouse gate (pulled forward from weeks 3–4)
+
+| Change | Detail | Where |
+|---|---|---|
+| Page meta | `useDocumentMeta(title, description)` now sets title, `<html lang>`, meta description, canonical, `hreflang` tr/en/x-default; TR/EN `meta.description` strings; static description in `index.html` for no-JS crawlers | `frontend/src/lib/seo/`, locales |
+| Sitemap + robots | Generated after every build from the routes + `content/projects` slugs, both languages with `xhtml:link` alternates. `SITE_URL` env overrides the base (default `https://preview.turanteam.tr`) | `scripts/generate-sitemap.ts` → `dist/sitemap.xml`, `dist/robots.txt` |
+| Media budget | `npm run check:budgets` fails if `public/media/hero/` > 2 MB; part of `npm run check` and CI | `scripts/check-budgets.ts` |
+| Lighthouse CI | Runs on the built site in CI: performance ≥ 0.90 and accessibility ≥ 0.95 are errors; best practices and SEO ≥ 0.90 are warnings. No local dependency (`npx @lhci/cli`) | `lighthouserc.json`, `ci.yml` |
+
+Repo status at this point:
+- `CI` is green on every push.
+- Pages is still not enabled (public API 404).
+- `preview.turanteam.tr` returns Cloudflare 525 (record proxied; the team will switch it to DNS only).
+- `/install-github-app` failed with "Couldn't access repository": the Claude GitHub App needs installing by a repo admin on GitHub, see the manual setup guide in the claude-code-action repository's `docs/setup.md`.
+- `main` is untouched (still `db86c34 first commit`).
 
 ### 2026-12-05 — GitHub environment
 

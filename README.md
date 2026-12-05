@@ -8,7 +8,7 @@ Website of the Turan İHA (UAV) Club, Hacı Şöhret Demiröz Science High Schoo
 nvm use            # Node 24 (required)
 npm install
 npm run dev        # http://localhost:5173
-npm run check      # lint + typecheck + content validation + build
+npm run check      # lint + typecheck + content + media budget + build
 ```
 
 ## Layout

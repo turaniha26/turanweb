@@ -1,19 +1,46 @@
 {
   "skipToContent": "İçeriğe geç",
-  "nav": { "home": "Ana sayfa", "projects": "Projeler", "team": "Ekip", "history": "Geçmiş", "sponsors": "Sponsorlar" },
+  "nav": {
+    "home": "Ana sayfa",
+    "projects": "Projeler",
+    "team": "Ekip",
+    "history": "Geçmiş",
+    "sponsors": "Sponsorlar"
+  },
   "langSwitch": "English",
   "langSwitchLabel": "Switch to English",
   "loading": "Yükleniyor",
   "error": "İçerik yüklenemedi.",
   "empty": "Bu bölümün içeriği hazırlanıyor.",
-  "notFound": { "title": "Sayfa bulunamadı", "back": "Ana sayfaya dön" },
-  "pages": {
-    "home": { "title": "Turan İHA Takımı" },
-    "projects": { "title": "Projeler" },
-    "project": { "back": "Tüm projeler" },
-    "team": { "title": "Ekip" },
-    "history": { "title": "Geçmiş" },
-    "sponsors": { "title": "Sponsorlar" }
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "back": "Ana sayfaya dön"
   },
-  "footer": { "school": "Hacı Şöhret Demiröz Fen Lisesi", "instagram": "Instagram" }
+  "pages": {
+    "home": {
+      "title": "Turan İHA Takımı"
+    },
+    "projects": {
+      "title": "Projeler"
+    },
+    "project": {
+      "back": "Tüm projeler"
+    },
+    "team": {
+      "title": "Ekip"
+    },
+    "history": {
+      "title": "Geçmiş"
+    },
+    "sponsors": {
+      "title": "Sponsorlar"
+    }
+  },
+  "footer": {
+    "school": "Hacı Şöhret Demiröz Fen Lisesi",
+    "instagram": "Instagram"
+  },
+  "meta": {
+    "description": "Hacı Şöhret Demiröz Fen Lisesi Turan İHA Kulübü: projeler, ekip, geçmiş ve sponsorlar."
+  }
 }

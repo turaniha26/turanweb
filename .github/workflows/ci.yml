@@ -17,9 +17,12 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run validate:content
+      - run: npm run check:budgets
       - run: npm run build
         env:
           VITE_DATA_MODE: static
           VITE_ENABLE_PANEL: 'false'
       - name: Panel code must not ship in phase 1
         run: '! grep -rqi "member-panel" frontend/dist/assets'
+      - name: Lighthouse (performance >= 90, accessibility >= 95)
+        run: npx --yes @lhci/cli@0.15 autorun

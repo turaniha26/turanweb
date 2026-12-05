@@ -10,7 +10,7 @@
 - Current state: week 1 infrastructure done (see `docs/ARCHITECTURE.md` § 14). Open decisions are answered (§ 10).
 - Layout: `frontend/` (app), `packages/shared/` (Zod contract), `content/` (real content JSON), `scripts/`, `backend/` (phase 2), `docs/`.
 - Node 24 (nvm default). Where content and media files go: `README.md` § Where to put your files.
-- Commands (repo root): `npm run dev`, `npm run check` (lint + typecheck + content validation + build). Run `check` before every commit.
+- Commands (repo root): `npm run dev`, `npm run check` (lint + typecheck + content validation + media budget + build + sitemap). Run `check` before every commit.
 - Design source of truth: `docs/DESIGN.md` and `docs/PRODUCT.md`. All colours/fonts via tokens in `frontend/src/styles/tokens.css`.
 - **Record every infrastructure change in `docs/ARCHITECTURE.md` § 14 (implementation log).**
 - Secrets (Planka token, DB, session keys) never go in the repo; the repo is public.
