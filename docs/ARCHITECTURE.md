@@ -233,7 +233,7 @@ VPS cut-over:
 
 | # | Question | Known so far |
 |---|---|---|
-| 1 | GitHub org/repo name, public? | Currently `turaniha26/turanweb`; Pages needs public |
+| 1 | GitHub org/repo name, public? | **Answered:** `turaniha26/turanweb`, public |
 | 2 | Subdomain | `preview.turanteam.tr` proposed |
 | 3 | Who manages DNS (Cloudflare or registrar)? | — |
 | 4 | Planka: version, board IDs, API token owner, list → status mapping | phase 2 |
