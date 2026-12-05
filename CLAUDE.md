@@ -2,7 +2,11 @@
 
 ## Project
 - Repo: turanweb (website). Work branch: `özgürünkurabiyedeposu` — never commit or push to `main`.
-- Stack: not chosen yet. Decide with the user before scaffolding; prefer static HTML/CSS or a light framework (Astro/Vite) with no unnecessary dependencies.
+- Client: Turan İHA (UAV) Club of Hacı Şöhret Demiröz Science High School. Domain: turanteam.tr.
+- Content source: the club's Instagram account (turan.havacilik). Never invent members, awards, numbers or quotes.
+- Site language: Turkish (`lang="tr"`).
+- Stack: TypeScript + React 19 + Vite on Node.js 22. App lives in `site/` (`npm run dev`, `npm run build`).
+- Design references: see `DESIGN-REFERENCES.md`. Never name, link or cite the source sites anywhere in the repo or the site; use only their extracted traits.
 - Installed skills/plugins and which workflow step uses each: see `SKILLS.md`. Keep it updated when plugins change.
 
 ## Design Philosophy
