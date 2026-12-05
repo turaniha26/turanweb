@@ -13,7 +13,7 @@ Teknik ve daha ayrıntılı sürümü: `docs/system/REPO-MAP.md` (İngilizce).
 
 | Dosya / klasör | Ne? | Kim dokunur? | Seviye |
 |---|---|---|---|
-| `README.md` | Repo'nun giriş sayfası. GitHub'da ilk görünen yazı. Fotoğraf ve içeriklerin nereye konacağını anlatır | Herkes okur | 🟡 |
+| `README.md` | Repo'nun giriş sayfası, GitHub'da ilk görünen yazı. 🧭 tablosundaki tek tıkla açılan bağlantılarla fotoğraf yüklenir, içerik düzenlenir. Renkli klasör haritası da burada | Herkes okur | 🟡 |
 | `CLAUDE.md` | Yapay zekâ asistanı Claude'un bu projede uyduğu kurallar | R1 | 🔴 |
 | `package.json` | Projenin kimlik kartı: hangi komutlar var, hangi Node sürümü gerekiyor | R1, R2 | 🔴 |
 | `package-lock.json` | İndirilen kütüphanelerin tam sürüm listesi. Otomatik oluşur | Hiç kimse elle | 🔴 |

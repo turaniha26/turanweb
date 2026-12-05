@@ -1,59 +1,98 @@
-# turanweb
+# ✈️ TURAN İHA Kulübü Web Sitesi
 
-Website of the Turan İHA (UAV) Club, Hacı Şöhret Demiröz Science High School. Domain: `turanteam.tr`, preview at `preview.turanteam.tr`.
+**Hacı Şöhret Demiröz Fen Lisesi, Turan İHA Kulübü.** Web sitemizin bütün dosyaları burada.
 
-> **Yeni misin ya da yazılım bilmiyor musun?** `docs/guide/BASLANGIC-REHBERI.md` ile başla. Her dosyanın basit açıklaması: `docs/guide/DOSYA-REHBERI.md`.
+🌐 Önizleme adresi: `preview.turanteam.tr` (yakında) · 🏠 Asıl adres: `turanteam.tr` (2. fazda) · 📸 İçerik kaynağı: Instagram `turan.havacilik`
 
-## Start
+> 👋 **Yazılım bilmiyor musun? Sorun değil.** Aşağıdaki tablodan yapmak istediğin işi bul ve 🔗 bağlantıya tıkla. Bilgisayarına hiçbir şey kurman gerekmez; her şey GitHub sitesinden yapılabilir.
+>
+> 📘 Her şeyi baştan öğrenmek istersen: [Başlangıç Rehberi](docs/guide/BASLANGIC-REHBERI.md)
 
-```bash
-nvm use            # Node 24 (required)
-npm install
-npm run dev        # http://localhost:5173
-npm run check      # lint + typecheck + content + media budget + build
+---
+
+## 🧭 Ne yapmak istiyorsun?
+
+Bağlantılar doğrudan doğru klasöre, doğru dala (`özgürünkurabiyedeposu`) açılır. Önce GitHub'a giriş yapmış olman gerekir.
+
+| | Yapmak istediğim | 🔗 Tıkla | Sonra |
+|---|---|---|---|
+| 📷 | **Proje fotoğrafı** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/public/images/projects) | Dosyaları sürükle bırak → **Commit changes** |
+| 👤 | **Ekip fotoğrafı** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/public/images/team) | ⚠️ Önce kişinin (ve velisinin) iznini al |
+| 🗓️ | **Geçmiş / etkinlik fotoğrafı** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/public/images/history) | Sürükle bırak → **Commit changes** |
+| 🎬 | **Ana sayfa videosu** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/public/media/hero) | Toplam 2 MB'ı geçmesin |
+| 🎨 | **Logo** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/public/brand) | `logo.svg`, `favicon.svg` |
+| 🤝 | **Sponsor logosu** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/public/sponsors) | ⚠️ Sponsorun yazılı izni olmalı |
+| ✏️ | **Proje bilgisi** eklemek / düzeltmek | [Düzenle](https://github.com/turaniha26/turanweb/edit/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/content/projects/index.json) | Aşağıdaki örneği kopyala → **Commit changes** |
+| ✏️ | **Ekip üyesi** eklemek | [Düzenle](https://github.com/turaniha26/turanweb/edit/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/content/team/index.json) | ❌ E-posta ya da telefon yazma |
+| ✏️ | **Geçmiş / başarı** eklemek | [Düzenle](https://github.com/turaniha26/turanweb/edit/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/content/history/index.json) | Kaynağını (`source`) mutlaka yaz |
+| ✏️ | **Sponsor** eklemek | [Düzenle](https://github.com/turaniha26/turanweb/edit/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/content/sponsors/index.json) | Logoyu önce yükle |
+| 💬 | **Sitedeki Türkçe yazıları** değiştirmek | [Düzenle](https://github.com/turaniha26/turanweb/edit/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/src/lib/i18n/locales/tr/common.json) | Sadece `"..."` içindeki yazıyı değiştir |
+| 💬 | **Sitedeki İngilizce yazıları** değiştirmek | [Düzenle](https://github.com/turaniha26/turanweb/edit/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/src/lib/i18n/locales/en/common.json) | Türkçesini de değiştirdiysen bunu da değiştir |
+| 🖌️ | **Tasarım kaynak dosyası** (Illustrator) saklamak | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/design) | Sitede yayınlanmaz, sadece saklanır |
+| ✅ | **Yaptığım değişiklik sorunsuz mu?** | [Kontrollere bak](https://github.com/turaniha26/turanweb/actions) | En üstteki satır 🟢 yeşilse tamam, 🔴 kırmızıysa sor |
+| 📋 | **Sırada ne iş var?** | [Görev listesi](docs/project/HUMAN-TASKS.md) | En üstteki 🔴 işler en acil olanlar |
+| 📊 | **Site şu an çalışıyor mu?** | [Test raporu](docs/guide/TEST-RAPORU.md) | |
+| 🗂️ | **Bu dosya ne işe yarıyor?** | [Dosya rehberi](docs/guide/DOSYA-REHBERI.md) | Her dosya için 🟢🟡🔴 dokunma seviyesi |
+
+🎥 **Uzun uçuş videoları** buraya yüklenmez: kulübün YouTube kanalına yükle, linki projenin bilgisine ekle.
+
+---
+
+## 🗺️ Repo'nun haritası
+
+Renkler, o klasörde ne kadar rahat çalışabileceğini gösterir: 🟢 rahatça ekle/düzenle · 🟡 bilerek düzenle · 🔴 sorumlusuna sor
+
+```
+turanweb/
+│
+├── 🟢 content/                  ← 📝 SİTENİN İÇERİĞİ (yazılar, bilgiler)
+│   ├── projects/index.json         ✈️  Projeler ve uçaklar
+│   ├── team/index.json             👤 Ekip üyeleri
+│   ├── history/index.json          🗓️  Geçmiş ve başarılar
+│   └── sponsors/index.json         🤝 Sponsorlar
+│
+├── 🟡 frontend/                 ← 🌐 WEB SİTESİNİN KENDİSİ
+│   ├── 🟢 public/                  🖼️  SİTEDE GÖRÜNEN DOSYALAR
+│   │   ├── images/projects/            📷 Proje fotoğrafları
+│   │   ├── images/team/                👤 Ekip fotoğrafları
+│   │   ├── images/history/             🗓️  Etkinlik fotoğrafları
+│   │   ├── media/hero/                 🎬 Ana sayfa videosu
+│   │   ├── brand/                      🎨 Logo
+│   │   └── sponsors/                   🤝 Sponsor logoları
+│   └── 🔴 src/                     ⚙️  Sitenin kodu
+│       └── 🟢 lib/i18n/locales/        💬 Sitedeki yazılar (tr/ ve en/)
+│
+├── 🟢 design/                   ← 🖌️  Tasarım kaynakları (yayınlanmaz)
+├── 🟡 docs/                     ← 📚 BÜTÜN BELGELER VE REHBERLER
+│   ├── guide/                      📘 Türkçe rehberler (buradan başla)
+│   ├── project/                    📋 Plan ve görev listesi
+│   ├── design/                     🎨 Tasarım kuralları
+│   ├── system/                     🏗️  Teknik mimari
+│   ├── ai/                         🤖 Yapay zekâ araçları
+│   └── archive/                    🗄️  Eski kayıtlar
+│
+├── 🔴 packages/shared/          ← 📐 İçerik kuralları (yanlış yazımı yakalar)
+├── 🔴 scripts/                  ← 🔧 Otomatik kontrol programları
+├── 🔴 backend/                  ← 🖥️  Üye paneli sunucusu (2. faz, şimdilik boş)
+└── 🔴 .github/workflows/        ← 🤖 GitHub'ın otomatik kontrolleri ve yayın
 ```
 
-## Layout
+---
 
-| Path | What |
-|---|---|
-| `frontend/` | Vite + React + TypeScript site |
-| `packages/shared/` | Zod schemas: the data contract |
-| `content/` | Real content (JSON), validated in CI |
-| `backend/` | Phase 2 API (Express + Prisma) |
-| `docs/` | All documentation; index in `docs/README.md` |
+## 📝 İçerik nasıl yazılır? (kopyala, değiştir, yapıştır)
 
-## Where to put your files
+İçerik dosyaları `[` ile başlar, `]` ile biter. Her kayıt `{ }` arasındadır. **Kayıtların arasına virgül koy**, sonuncudan sonra koyma.
 
-Everything you add must be real: the club's own photos, results and texts. Never invent numbers, people or quotes. The repo is **public**, so no e-mail addresses, phone numbers, passwords or tokens anywhere.
-
-| What | Where | Format and limits |
-|---|---|---|
-| Projects / aircraft | `content/projects/index.json` | One object per project (schema below) |
-| Team members | `content/team/index.json` | Name, role TR/EN, optional bio and LinkedIn/GitHub. **No e-mail or phone** |
-| History (milestones, results) | `content/history/index.json` | Date `YYYY-MM-DD`, title TR/EN, `source` for every fact |
-| Sponsors | `content/sponsors/index.json` | Name, logo path, link, tier: `platinum` `gold` `silver` `supporter` |
-| Project photos | `frontend/public/images/projects/` | `.avif` or `.webp`, max 2000 px wide, < 400 kB |
-| Team photos | `frontend/public/images/team/` | Square, 800×800, `.avif` or `.webp`, < 150 kB, with the person's consent |
-| History photos | `frontend/public/images/history/` | Same as project photos |
-| Sponsor logos | `frontend/public/sponsors/` | `.svg` preferred (or transparent `.png`), file name = sponsor id |
-| Hero video | `frontend/public/media/hero/` | `hero.webm` (VP9) + `hero.mp4` (H.264) + `hero-poster.avif`, **< 2 MB in total**, silent loop |
-| Logo and brand files for the site | `frontend/public/brand/` | `logo.svg`, `logo-mono.svg`, `favicon.svg` |
-| Brand colours | Send to the design role (R3) → `docs/design/DESIGN.md` + `frontend/src/styles/tokens.css` | Hex or OKLCH values |
-| Illustrator / source files | `design/` | `.ai`, `.svg` sources. Not published on the site |
-| Long flight videos | **YouTube**, not the repo | Put the link in the project's `links.youtube` |
-
-File names follow `docs/system/CONVENTIONS.md` § 5 (for example `images/projects/<slug>.avif`). Image paths in JSON start at `public/`: a file at `frontend/public/images/team/ali.avif` is written as `/images/team/ali.avif`.
-
-### Example entries
+✈️ **Proje örneği** (`content/projects/index.json`):
 
 ```json
-// content/projects/index.json
 [
   {
     "slug": "turan-1",
-    "titleTr": "TURAN-1", "titleEn": "TURAN-1",
-    "summaryTr": "Kısa açıklama.", "summaryEn": "Short description.",
+    "titleTr": "TURAN-1",
+    "titleEn": "TURAN-1",
+    "summaryTr": "Kısa açıklama.",
+    "summaryEn": "Short description.",
     "year": 2026,
     "status": "prototype",
     "tags": ["sabit kanat"],
@@ -64,35 +103,86 @@ File names follow `docs/system/CONVENTIONS.md` § 5 (for example `images/project
 ]
 ```
 
+🗓️ **Geçmiş örneği** (`content/history/index.json`):
+
 ```json
-// content/history/index.json
 [
   {
     "id": "2026-team-founded",
     "date": "2026-09-15",
-    "titleTr": "Takım kuruldu", "titleEn": "Team founded",
-    "source": "Instagram post, 15 Sep 2026",
+    "titleTr": "Takım kuruldu",
+    "titleEn": "Team founded",
+    "source": "Instagram gönderisi, 15 Eylül 2026",
     "sort": 1
   }
 ]
 ```
 
-`status` is one of `concept`, `prototype`, `flight-tested`. After editing, run `npm run validate:content`. It tells you exactly which field is wrong. CI runs the same check on every push.
-
-### How to submit
-1. Work on the `özgürünkurabiyedeposu` branch (never `main`).
-2. Add the files above, run `npm run check`.
-3. Commit and push. If you don't use git, send the files to the infrastructure role (R1).
-
-## Docs
-
-All documentation is in `docs/`. **Start at `docs/README.md`**, which points each role to the right file.
-
-| Folder | For |
+| Alan | Ne yazılır? |
 |---|---|
-| `docs/project/` | Roadmap and human tasks |
-| `docs/system/` | Architecture, repo map, naming conventions |
-| `docs/design/` | Product, design system, design references |
-| `docs/ai/` | AI skills and tools |
-| `docs/guide/` | Türkçe rehberler: başlangıç ve dosya rehberi |
-| `docs/archive/` | Historical planning |
+| `slug` / `id` | Kısa isim: küçük harf, Türkçe karakter yok, boşluk yerine `-` (örnek: `turan-1`, `ayse-yilmaz`) |
+| `status` | Sadece şunlardan biri: `concept` (fikir), `prototype` (prototip), `flight-tested` (uçtu) |
+| `date` | `YIL-AY-GÜN` biçiminde: `2026-09-15` |
+| `coverImage` | Yüklediğin fotoğrafın adı, başında `/images/...` ile: `/images/projects/turan-1.avif` |
+| `source` | Bilginin kaynağı: Instagram gönderisi, yarışma sonuç listesi, vb. |
+
+📷 **Fotoğraf adları** içerikteki kısa isimle aynı olsun: projesi `turan-1` ise fotoğrafı `turan-1.avif`. Ayrıntılar: [Adlandırma kuralları](docs/system/CONVENTIONS.md).
+
+| Dosya türü | Biçim | En fazla |
+|---|---|---|
+| 📷 Proje / geçmiş fotoğrafı | `.avif` ya da `.webp`, en fazla 2000 px genişlik | 400 kB |
+| 👤 Ekip fotoğrafı | Kare, 800×800, `.avif` ya da `.webp` | 150 kB |
+| 🤝 Sponsor logosu | `.svg` (yoksa arka planı şeffaf `.png`) | |
+| 🎬 Ana sayfa videosu | `hero.webm` + `hero.mp4` + `hero-poster.avif`, sessiz, döngülü | **Toplam 2 MB** |
+
+Bir yazım hatası yaparsan 🤖 GitHub'ın otomatik kontrolü kırmızı olur ve [Actions](https://github.com/turaniha26/turanweb/actions) sayfasında **hangi alanın** yanlış olduğunu yazar.
+
+---
+
+## 🚫 Asla yapma
+
+| | |
+|---|---|
+| ❌ | `main` dalına bir şey yükleme. Her zaman `özgürünkurabiyedeposu` dalında çalış (yukarıdaki bağlantılar zaten oraya açılır) |
+| ❌ | E-posta, telefon, şifre ya da token yazma. **Bu repo herkese açık** |
+| ❌ | Sayı, başarı, alıntı ya da kişi uydurma. Her bilginin bir kaynağı olsun |
+| ❌ | İzinsiz fotoğraf yükleme (öğrenciler reşit değil, veli izni gerekir) |
+| ❌ | 🔴 işaretli klasörlerdeki dosyaları silme ya da değiştirme |
+
+❓ **Takıldın mı?** Sor. Soru sormak, bir şeyi bozmaktan iyidir.
+
+---
+
+## 👩‍💻 Geliştiriciler için
+
+<details>
+<summary>Kurulum, komutlar ve teknik belgeler (tıkla)</summary>
+
+```bash
+nvm use            # Node 24 (gerekli)
+npm install
+npm run dev        # http://localhost:5173
+npm run check      # lint + typecheck + content + media budget + build
+```
+
+| Path | What |
+|---|---|
+| `frontend/` | Vite + React + TypeScript site |
+| `packages/shared/` | Zod schemas: the data contract |
+| `content/` | Real content (JSON), validated in CI |
+| `scripts/` | Content validation, budgets, sitemap |
+| `backend/` | Phase 2 API (Express + Prisma) |
+| `docs/` | All documentation; index in [`docs/README.md`](docs/README.md) |
+
+| Document | For |
+|---|---|
+| [`docs/system/ARCHITECTURE.md`](docs/system/ARCHITECTURE.md) | Binding decisions, implementation log |
+| [`docs/project/ROADMAP.md`](docs/project/ROADMAP.md) | Plan and priority order |
+| [`docs/system/REPO-MAP.md`](docs/system/REPO-MAP.md) | Every file and what it affects |
+| [`docs/system/CONVENTIONS.md`](docs/system/CONVENTIONS.md) | Naming and layout rules |
+| [`docs/design/DESIGN.md`](docs/design/DESIGN.md) | Design system |
+| [`CLAUDE.md`](CLAUDE.md) | Rules for Claude |
+
+Work on `özgürünkurabiyedeposu`, never `main`. Run `npm run check` before every push.
+
+</details>

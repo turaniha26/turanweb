@@ -16,7 +16,7 @@ Legend for **Affects**: 🌐 the live site · 🧪 CI result · 📦 the build o
 | `design/README.md`, `scripts/README.md`, `frontend/README.md`, `packages/shared/README.md` | Short folder introductions | 📄 |
 | `.gitignore` | Ignores `node_modules`, `dist`, `.env*` (except the examples), `INSPIRATION.md`, `.lighthouseci/` | 🔒 What can leak into the public repo |
 | `lighthouserc.json` | Lighthouse CI: 3 runs; accessibility ≥ 0.95 blocking; performance ≥ 0.90 warning; Chrome flags | 🧪 CI pass/fail |
-| `README.md` | Start guide and where to put content and media. Root, so GitHub shows it | 📄 |
+| `README.md` | Front door, in Turkish: 🧭 one-click upload/edit links to the work branch, coloured folder map, content examples, rules; developer section collapsed. Root, so GitHub shows it | 📄 Links break if folders move |
 | `CLAUDE.md` | Rules for Claude in this repo (branch, stack, design, tools). Must stay at the root: Claude Code reads it there | 📄 How AI-assisted work behaves |
 | `INSPIRATION.md` | Local only, gitignored: the source list | 🔒 Never commit |
 

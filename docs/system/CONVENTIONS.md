@@ -37,7 +37,9 @@ Rule: a new top-level folder needs a reason recorded in `docs/system/ARCHITECTUR
 - File names are `UPPER-KEBAB-CASE.md` (`HUMAN-TASKS.md`), so they are easy to tell apart from code.
 - Fixed names that tools look for stay exactly as they are: `README.md`, `CLAUDE.md`, `DESIGN.md`, `PRODUCT.md`.
 - Each document starts with a `# Title` and one sentence that says what it is for.
-- Write in English, except `docs/guide/`, which is in Turkish for beginners. Explanations to the team in chat are in Turkish.
+- The root `README.md` is the front door for non-technical members: **Turkish first**, emoji markers, a 🧭 "what do you want to do?" table with one-click GitHub upload/edit links to the work branch, a coloured folder map (🟢🟡🔴 = touch level), and a collapsed English section for developers. Keep these links working when folders move.
+- Paths that a reader should open are written as clickable links (`[name](path)`), not only as code.
+- Write in English, except `docs/guide/` and the root `README.md`, which are in Turkish for beginners. Explanations to the team in chat are in Turkish.
 - File names stay ASCII even for Turkish documents: `BASLANGIC-REHBERI.md`, not `BAŞLANGIÇ-REHBERİ.md`.
 - Main folders (`content/`, `frontend/`, `packages/shared/`, `scripts/`, `design/`, `backend/`) each have a short `README.md`. Never put a README in `frontend/public/`, because everything there is published.
 - Move superseded documents to `docs/archive/`. Do not delete them.

@@ -1,18 +1,18 @@
 # Documentation index
 
-Pick your role, read the first document in its row, then follow the links.
+Pick your role, click the first document in its row, then follow the links. Not technical? Go back to the [main page](../README.md): its 🧭 table does most jobs in one click.
 
 | I am… | Read first | Then |
 |---|---|---|
-| New, or not technical (çırak) | `guide/BASLANGIC-REHBERI.md` (Türkçe) | `guide/DOSYA-REHBERI.md` |
-| New to the project | `../README.md` | `project/ROADMAP.md` |
-| Adding content or photos (R4) | `../README.md` § Where to put your files | `system/CONVENTIONS.md` § 4–5 (names) |
-| Working on design (R3) | `design/DESIGN.md` | `design/PRODUCT.md`, `design/DESIGN-REFERENCES.md` |
-| Writing code (R2) | `system/ARCHITECTURE.md` | `system/REPO-MAP.md`, `system/CONVENTIONS.md` |
-| Infrastructure, DNS, deploy (R1) | `project/HUMAN-TASKS.md` | `system/ARCHITECTURE.md` § 8–9 |
-| Is everything working? (Türkçe) | `guide/TEST-RAPORU.md` | `project/HUMAN-TASKS.md` |
-| Checking what is left to do | `project/HUMAN-TASKS.md` | `project/ROADMAP.md` |
-| Working with Claude | `../CLAUDE.md` | `ai/SKILLS.md` |
+| New, or not technical (çırak) | [`guide/BASLANGIC-REHBERI.md`](guide/BASLANGIC-REHBERI.md) (Türkçe) | [`guide/DOSYA-REHBERI.md`](guide/DOSYA-REHBERI.md) |
+| New to the project | [`../README.md`](../README.md) | [`project/ROADMAP.md`](project/ROADMAP.md) |
+| Adding content or photos (R4) | [`../README.md`](../README.md) § Where to put your files | [`system/CONVENTIONS.md`](system/CONVENTIONS.md) § 4–5 (names) |
+| Working on design (R3) | [`design/DESIGN.md`](design/DESIGN.md) | [`design/PRODUCT.md`](design/PRODUCT.md), [`design/DESIGN-REFERENCES.md`](design/DESIGN-REFERENCES.md) |
+| Writing code (R2) | [`system/ARCHITECTURE.md`](system/ARCHITECTURE.md) | [`system/REPO-MAP.md`](system/REPO-MAP.md), [`system/CONVENTIONS.md`](system/CONVENTIONS.md) |
+| Infrastructure, DNS, deploy (R1) | [`project/HUMAN-TASKS.md`](project/HUMAN-TASKS.md) | [`system/ARCHITECTURE.md`](system/ARCHITECTURE.md) § 8–9 |
+| Is everything working? (Türkçe) | [`guide/TEST-RAPORU.md`](guide/TEST-RAPORU.md) | [`project/HUMAN-TASKS.md`](project/HUMAN-TASKS.md) |
+| Checking what is left to do | [`project/HUMAN-TASKS.md`](project/HUMAN-TASKS.md) | [`project/ROADMAP.md`](project/ROADMAP.md) |
+| Working with Claude | [`../CLAUDE.md`](../CLAUDE.md) | [`ai/SKILLS.md`](ai/SKILLS.md) |
 
 ## All documents
 

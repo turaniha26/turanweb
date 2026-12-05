@@ -309,6 +309,17 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-05 — Front-door README for non-technical members
+
+- The root `README.md` was rewritten in Turkish with emoji markers. It has:
+  - a 🧭 "what do you want to do?" table: one-click GitHub web **upload** links (`/upload/<branch>/<folder>`) and **edit** links (`/edit/<branch>/<file>`) to the work branch, so no install is needed;
+  - a coloured folder map (🟢🟡🔴 touch level);
+  - copy-paste content examples with a field table, file-size limits and "never do" rules;
+  - developer setup in a collapsed section.
+- `docs/README.md` paths became clickable.
+- The beginner guide gained a "no install" path.
+- `CONVENTIONS.md` records the README format and the clickable-links rule.
+
 ### 2026-12-05 — Tasks sorted by priority
 
 - `docs/project/HUMAN-TASKS.md` is now ordered by priority, P0 urgent to P3 later. IDs are unchanged.

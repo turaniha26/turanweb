@@ -37,7 +37,19 @@ Burası **Turan İHA Kulübü web sitesinin** bütün dosyalarının durduğu ye
 | **i18n** | Sitenin çok dilli olması (Türkçe + İngilizce) |
 | **Slug** | Adres çubuğundaki kısa isim: `/projects/turan-1` içindeki `turan-1` |
 
-## 3. Bilgisayarını hazırla (bir kerelik)
+## 3. En kolay yol: bilgisayarına hiçbir şey kurmadan
+
+Fotoğraf yüklemek, içerik eklemek ya da yazı düzeltmek için **hiçbir program kurman gerekmez**:
+
+1. GitHub'a giriş yap.
+2. Repo'nun [ana sayfasındaki](../../README.md) 🧭 **"Ne yapmak istiyorsun?"** tablosundan işini bul.
+3. 🔗 bağlantıya tıkla. Doğru klasör, doğru dalda (`özgürünkurabiyedeposu`) açılır.
+4. Dosyanı sürükle bırak ya da metni düzenle, sonra yeşil **Commit changes** düğmesine bas.
+5. Birkaç dakika sonra [Actions](https://github.com/turaniha26/turanweb/actions) sayfasında en üst satır 🟢 yeşilse iş tamam.
+
+Aşağıdaki kurulum sadece bilgisayarında siteyi görmek ya da kod yazmak isteyenler için.
+
+## 3b. Bilgisayarını hazırla (bir kerelik, isteğe bağlı)
 
 1. **Git'i kur:** <https://git-scm.com>
 2. **Node 24'ü kur:** Önce nvm'i kur (Linux/Mac), sonra terminalde `nvm install 24` yaz. Windows kullanıyorsan Node 24 kurulum dosyasını indir.
