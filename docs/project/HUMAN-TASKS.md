@@ -27,7 +27,7 @@ Do these in this order; each one needs the previous one.
 | 2 | H3 | Cloudflare record for the preview | R1 (whoever has Cloudflare access) | Guide step 2: `CNAME preview → turaniha26.github.io`, **DNS only (grey cloud)** | ✅ 2026-12-07: `preview` is a `CNAME` to `turaniha26.github.io`, DNS only (GitHub IPs 185.199.108–111.153) |
 | 3 | H4 | First deploy | R1 | Automatic now: every push to `özgürünkurabiyedeposu` deploys. Only H1 (Source = **GitHub Actions**) is needed; then check ▶ Actions → "Deploy preview to GitHub Pages" is green and tell Claude | ✅ 2026-12-07: first deploy green (run 47888210411); site live over HTTP |
 | 4 | H5 | Enforce HTTPS | R1 | Settings → Pages → Enforce HTTPS, once the certificate is issued (minutes to an hour after H4) | ✅ 2026-12-07: Enforce HTTPS on; `http://` redirects 301 to `https://` |
-| — | H28 | (Optional) Make `özgürünkurabiyedeposu` the default branch | R1 (admin) | Settings → General → Default branch. The new README is shown on the repo front page, and the "Run workflow" button appears. `main` is not changed | ⬜ |
+| — | H28 | ~~Make `özgürünkurabiyedeposu` the default branch~~ | Team | **Decided 2026-12-07: no.** `main` stays the default branch. Consequence: the repo front page on GitHub shows `main`'s README; share the branch link `github.com/turaniha26/turanweb/tree/özgürünkurabiyedeposu` with the team | ✖️ closed |
 | — | H0 | (Recommended) Verify `turanteam.tr` in GitHub account Pages settings with a TXT record | R1 | Guide step 0 | ⬜ |
 | — | H2 | Allow the work branch to deploy | R1 | Settings → Environments → `github-pages` → Deployment branches: No restriction | ✅ 2026-12-05 |
 

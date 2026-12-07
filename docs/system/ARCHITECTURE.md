@@ -309,6 +309,12 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-07 — Default branch stays `main`
+
+The team decided not to change the default branch (H28 closed).
+- The deploy keeps running on push to `özgürünkurabiyedeposu`; the "Run workflow" button stays hidden.
+- The GitHub repo front page shows `main`'s README, so the team uses the branch link instead.
+
 ### 2026-12-07 — Launch checks on the live preview
 
 | Check | Result |

@@ -139,7 +139,7 @@ Kontrol etmek için:
 
 > ℹ️ **"Run workflow" düğmesi neden yok?** GitHub bu düğmeyi sadece **varsayılan daldaki** (`main`) iş akışları için gösterir. Bizim iş akışımız `özgürünkurabiyedeposu` dalında, bu yüzden düğme görünmez. Elle çalıştırmaya gerek de yok: **New workflow** ile yeni bir dosya oluşturma. Yeniden yayınlatmak istersen bu dalda herhangi bir dosyada küçük bir değişiklik yapıp kaydetmen yeterli.
 >
-> Düğmenin görünmesi istenirse: Settings → General → **Default branch** → `özgürünkurabiyedeposu` (bu `main`'i değiştirmez). Görev listesinde H28.
+> Ekip kararı (7 Aralık 2026): varsayılan dal `main` olarak kalacak, bu yüzden düğme görünmeyecek. Yayın her push'ta kendiliğinden çalışıyor.
 
 ---|---|
 | **Use workflow from** | Branch: **`özgürünkurabiyedeposu`** (`main` değil!) |
