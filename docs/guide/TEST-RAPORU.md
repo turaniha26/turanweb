@@ -19,7 +19,7 @@ Sitenin ve repo'nun şu an ne kadar çalıştığını gösteren son kontrolün 
 | Hız: bilgisayarda | ✅ | 100/100 |
 | Hız: telefonda | ⚠️ | 82–85/100. Hedef 90. Planlı çözüm 4. haftada |
 | Güvenlik açığı taraması | ✅ | Kullanılan kütüphanelerde bilinen açık yok |
-| Sitenin internette yayında olması | ⏳ | DNS tamam; GitHub Pages kaynağı ve ilk yayın bekleniyor (§ 5b) |
+| Sitenin internette yayında olması | ✅ / ⏳ | `preview.turanteam.tr` yayında; HTTPS sertifikası bekleniyor (§ 5b) |
 
 Not: Sitede henüz tasarım ve gerçek içerik yok; bunlar bilerek bekletiliyor. Bu testler sitenin **altyapısının** sağlam olduğunu gösteriyor. Puanlar tasarım ve içerik eklendikçe yeniden ölçülecek.
 
@@ -125,18 +125,23 @@ Google'ın ücretsiz test aracı. Bir sayfayı açar ve dört konuda 0–100 ara
 | Gizli bilgi | Repo'da şifre, token ya da e-posta var mı? | ✅ Yok; ekip kayıtlarında e-posta alanı bile yok |
 | İlham siteleri | Repo'da adları ya da adresleri geçiyor mu? | ✅ Geçmiyor; liste sadece yerel bilgisayarda |
 
-## 5b. Canlı adres kontrolü (7 Aralık 2026)
+## 5b. Canlı adres kontrolü (7 Aralık 2026, ilk yayından sonra)
 
 | Kontrol | Sonuç | Durum |
 |---|---|---|
-| Cloudflare `preview` kaydı | `CNAME` → `turaniha26.github.io`, DNS only; GitHub IP'leri dönüyor | ✅ |
-| `http://preview.turanteam.tr` açılıyor mu? | Açılıyor, sunucu GitHub | ✅ |
-| Açılan şey bizim site mi? | **Hayır.** README dosyası Jekyll ile sayfaya çevrilmiş halde görünüyor. Derlenmiş React sitesi değil | ❌ |
-| `https://` (kilit simgesi) | Sertifika henüz yok; tarayıcı uyarı verir | ⏳ |
-| `turaniha26.github.io` → "Merhaba" | Ayrı bir repo (kullanıcı sitesi), bizim siteyle ilgisi yok | ℹ️ |
-| Bizim yayın iş akışı ("Deploy preview") | Henüz hiç çalışmamış | ⏳ |
+| Cloudflare `preview` kaydı | `CNAME` → `turaniha26.github.io`, DNS only | ✅ |
+| Yayın iş akışı ("Deploy preview") | İlk çalışma yeşil | ✅ |
+| `preview.turanteam.tr` bizim siteyi gösteriyor mu? | **Evet**: başlık "TURAN", sitenin derlenmiş kodu yükleniyor | ✅ |
+| Ana sayfa `/` | "Turan İHA Takımı", dil `tr` | ✅ |
+| Projeler `/projects` | "Projeler" sayfası açılıyor | ✅ |
+| İngilizce ekip `/en/team` | "Team", dil `en` | ✅ |
+| Olmayan sayfa `/yok` | "Sayfa bulunamadı" | ✅ |
+| `sitemap.xml`, `robots.txt` | İkisi de yayında | ✅ |
+| **HTTPS** (kilit simgesi 🔒) | Henüz yok: GitHub hâlâ genel `*.github.io` sertifikasını gösteriyor, tarayıcı "bağlantı gizli değil" uyarısı verebilir | ⏳ |
+| Alt sayfaların durum kodu | `/projects` gibi adresler sayfayı doğru gösteriyor ama sunucu arka planda "404" kodu dönüyor (GitHub Pages'in tek sayfalı sitelerdeki bilinen davranışı). Ziyaretçi fark etmez; Google için 4. haftadaki ön-üretim (prerender) ile düzelecek | ⚠️ |
+| `turaniha26.github.io` → "Merhaba" | Ayrı bir repo, bizimle ilgisi yok | ℹ️ |
 
-Çözüm: GitHub → Settings → Pages → Source: **GitHub Actions**, sonra Actions → "Deploy preview" → Run workflow. Ayrıntılar: [DNS ve Yayın Rehberi](DNS-VE-YAYIN-REHBERI.md).
+**Kalan:** GitHub → Settings → Pages → Custom domain kutusunda `preview.turanteam.tr` yazdığından ve "DNS check successful" göründüğünden emin olun. Sertifika çıkınca **Enforce HTTPS**'i işaretleyin (H5).
 
 ## 6. Çalışmayan / bekleyen
 
@@ -144,7 +149,7 @@ Google'ın ücretsiz test aracı. Bir sayfayı açar ve dört konuda 0–100 ara
 
 | Konu | Durum | Neden? | Kim çözer? |
 |---|---|---|---|
-| `preview.turanteam.tr` site yerine README gösteriyor | ❌ | Pages kaynağı "Deploy from a branch"; DNS artık doğru ✅ | R1: H1 (Source → GitHub Actions), H4 |
+| HTTPS sertifikası | ⏳ | GitHub sertifikayı çıkarmadı; Custom domain kutusunun `preview.turanteam.tr` olduğu doğrulanmalı | R1: H1, H5 |
 | GitHub Pages | ⏳ Kapalı görünüyor | Settings → Pages ayarı seçilmemiş ya da kaydedilmemiş | R1: H1 |
 | İlk yayın | ⏳ | Yukarıdaki ikisinden sonra | R1: H4, sonra Claude kontrol eder |
 | Tasarım ve içerik | ⏳ Bilerek bekliyor | Marka renkleri, logo ve gerçek içerik gelmeden tasarım yapılmıyor | R3, R4: H7–H13 |

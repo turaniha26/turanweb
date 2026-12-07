@@ -93,7 +93,7 @@ Tools (see `docs/system/ARCHITECTURE.md` § 11): `brutalist-industrial` pack for
 
 | Step | Integrates with | Who | Done when |
 |---|---|---|---|
-| 4.1 Performance ≥ 0.90 | Prerender every route to static HTML at build (script in `scripts/`, run after `vite build`); inline critical CSS | Claude | Lighthouse performance is **blocking** again in `lighthouserc.json` and passes |
+| 4.1 Performance ≥ 0.90 and real 200s | Prerender every route to static HTML at build (script in `scripts/`, run after `vite build`); inline critical CSS. This also stops GitHub Pages from answering deep links like `/projects` with status 404 | Claude | Lighthouse performance is **blocking** again in `lighthouserc.json` and passes; every route returns 200 |
 | 4.2 Accessibility tests | axe-core against the built pages in CI (headless Chrome is already on the runner) | Claude | 0 serious/critical violations on all routes |
 | 4.3 Anti-slop gate | Hallmark `sloplint --render` on the built pages; Gesso optional | Claude | 0 FAIL; Reflex items fixed or waived with a reason |
 | 4.4 Social previews | OG/Twitter meta in `useDocumentMeta`, OG images in `public/og/` | Claude + R3 | Links show a correct card when shared |
