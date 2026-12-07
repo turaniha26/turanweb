@@ -118,7 +118,7 @@ Run with Node 24 directly (TypeScript type stripping, no build step).
 | `brand/` | Logo files | 🌐 |
 | `media/hero/` | Hero video and poster | 🌐 · 🧪 2 MB budget |
 | `images/{projects,team,history}/` | Content photos, referenced as `/images/...` from JSON | 🌐 |
-| `sponsors/` | Sponsor logos | 🌐 |
+| `images/sponsors/` | Sponsor logos | 🌐 |
 
 ### `src/`
 

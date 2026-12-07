@@ -91,10 +91,12 @@ File name = the `slug` / `id` of the content it belongs to, plus a suffix when t
 | More project photos | `images/projects/<slug>-<nn>.avif` | `images/projects/turan-1-02.avif` |
 | Team photo | `images/team/<slug>.avif` | `images/team/ayse-yilmaz.avif` |
 | History photo | `images/history/<id>.avif` | `images/history/2026-team-founded.avif` |
-| Sponsor logo | `sponsors/<id>.svg` | `sponsors/acme-savunma.svg` |
+| Sponsor logo | `images/sponsors/<id>.svg` | `sponsors/acme-savunma.svg` |
 | Hero | `media/hero/hero.webm`, `hero.mp4`, `hero-poster.avif` | (fixed names) |
 | Brand | `brand/logo.svg`, `logo-mono.svg`, `favicon.svg` | (fixed names) |
 | Social cards | `og/<page>.png` | `og/home.png` |
+
+**A folder in `public/` must never have the same name as a page route** (`projects`, `team`, `history`, `sponsors`, `en`): GitHub Pages would redirect `/sponsors` to the folder and break the page. That is why every image lives under `images/`.
 
 Rules: lowercase, `kebab-case`, ASCII, no spaces, no dates in the name unless it is part of the id. Prefer `.avif`/`.webp` for photos and `.svg` for logos. Size limits are in `README.md`.
 

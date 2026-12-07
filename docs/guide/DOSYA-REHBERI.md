@@ -94,7 +94,7 @@ Bu klasöre koyduğun her dosya sitede aynı adla görünür. İsim kuralları: 
 | `images/projects/` | Proje fotoğrafları |
 | `images/team/` | Ekip fotoğrafları |
 | `images/history/` | Geçmiş fotoğrafları |
-| `sponsors/` | Sponsor logoları |
+| `images/sponsors/` | Sponsor logoları |
 | `CNAME` 🔴 | Sitenin adresi (`preview.turanteam.tr`). Yanlış değiştirilirse site açılmaz |
 | `favicon.svg` | Tarayıcı sekmesindeki küçük simge (geçici) |
 

@@ -21,7 +21,7 @@ Bağlantılar doğrudan doğru klasöre, doğru dala (`özgürünkurabiyedeposu`
 | 🗓️ | **Geçmiş / etkinlik fotoğrafı** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/public/images/history) | Sürükle bırak → **Commit changes** |
 | 🎬 | **Ana sayfa videosu** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/public/media/hero) | Toplam 2 MB'ı geçmesin |
 | 🎨 | **Logo** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/public/brand) | `logo.svg`, `favicon.svg` |
-| 🤝 | **Sponsor logosu** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/public/sponsors) | ⚠️ Sponsorun yazılı izni olmalı |
+| 🤝 | **Sponsor logosu** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/public/images/sponsors) | ⚠️ Sponsorun yazılı izni olmalı |
 | ✏️ | **Proje bilgisi** eklemek / düzeltmek | [Düzenle](https://github.com/turaniha26/turanweb/edit/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/content/projects/index.json) | Aşağıdaki örneği kopyala → **Commit changes** |
 | ✏️ | **Ekip üyesi** eklemek | [Düzenle](https://github.com/turaniha26/turanweb/edit/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/content/team/index.json) | ❌ E-posta ya da telefon yazma |
 | ✏️ | **Geçmiş / başarı** eklemek | [Düzenle](https://github.com/turaniha26/turanweb/edit/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/content/history/index.json) | Kaynağını (`source`) mutlaka yaz |
@@ -59,7 +59,7 @@ turanweb/
 │   │   ├── images/history/             🗓️  Etkinlik fotoğrafları
 │   │   ├── media/hero/                 🎬 Ana sayfa videosu
 │   │   ├── brand/                      🎨 Logo
-│   │   └── sponsors/                   🤝 Sponsor logoları
+│   │   └── images/sponsors/            🤝 Sponsor logoları
 │   └── 🔴 src/                     ⚙️  Sitenin kodu
 │       └── 🟢 lib/i18n/locales/        💬 Sitedeki yazılar (tr/ ve en/)
 │
