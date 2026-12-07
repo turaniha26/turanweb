@@ -321,6 +321,10 @@ Each change to the system's infrastructure is recorded here (newest first).
 
 The guide's error table gained the two new symptoms.
 
+GitHub itself committed a root `CNAME` file containing `turanteam.tr` to **both** `özgürünkurabiyedeposu` (`86b6b08`) and `main` (`349cc59`), authored by `turaniha26`, when the custom domain was saved in branch-deploy mode. This is the only change on `main` since the first commit; Claude did not touch `main`.
+- In GitHub Actions mode, the root `CNAME` is not used; `frontend/public/CNAME` (`preview.turanteam.tr`) is.
+- After the team switches Source to GitHub Actions and sets the domain to `preview.turanteam.tr`, the root `CNAME` can be deleted from the work branch. Left in place for now, so the team's ongoing setup is not disturbed.
+
 ### 2026-12-07 — DNS check and setup guide
 
 | Check | Result |
