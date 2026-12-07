@@ -11,3 +11,6 @@ INSPIRATION.md
 !frontend/.env.example
 !frontend/.env.production
 .lighthouseci/
+
+# Local screenshots shared with Claude, never committed
+/Screenshot*

@@ -205,6 +205,7 @@ TXT kaydı silinmemeli; doğrulama onunla devam eder.
 | Actions'ta adı dosya yolu olan (örnek `.github/workflows/main.yml`) kırmızı çalışma | **New workflow** ile boş bir dosya oluşturulmuş | Dosyayı sil; yayın için yeni dosya gerekmez |
 | Actions'a girince **General, Runners, Policies, Policy insights, OIDC** görünüyor | Settings'in içindeki Actions ayar sayfasındasın | Repo'nun üst sekmelerindeki **▶ Actions**'a git (Adım 4) |
 | `turaniha26.github.io` "Merhaba" yazıyor | O adres **ayrı bir repo** (`turaniha26.github.io` adlı kullanıcı sitesi), bizim siteyle ilgisi yok | Bir şey yapma. Bizim site `preview.turanteam.tr`'de açılacak |
+| **Enforce HTTPS** gri; yanında "certificate has not yet been issued" yazıyor | Sertifika üretiliyor ya da ayar sayfası geç güncelleniyor. Sertifika çoğu zaman 1 saat içinde çıkar; GitHub en fazla 24 saat diyor | Sayfayı yenile (`F5`). 24 saatten uzun sürerse: Custom domain → **Remove** → aynı adresi yazıp **Save** (sertifika yeniden istenir) |
 | Tarayıcı "Bağlantınız gizli değil" diyor | GitHub sertifikayı henüz çıkarmadı (şu an `*.github.io` sertifikası gösteriliyor) | Bekle; sonra Adım 5 (Enforce HTTPS) |
 | `github.io` adresi `turanteam.tr`'ye yönleniyor | Custom domain kutusuna çıplak alan adı yazılmış | Adım 3: kutuya `preview.turanteam.tr` yaz |
 | **Error 525** (Cloudflare sayfası) | Bulut hâlâ turuncu (proxy açık) | Adım 2: Proxy status → DNS only |

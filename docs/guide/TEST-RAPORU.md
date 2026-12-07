@@ -137,11 +137,12 @@ Google'ın ücretsiz test aracı. Bir sayfayı açar ve dört konuda 0–100 ara
 | İngilizce ekip `/en/team` | "Team", dil `en` | ✅ |
 | Olmayan sayfa `/yok` | "Sayfa bulunamadı" | ✅ |
 | `sitemap.xml`, `robots.txt` | İkisi de yayında | ✅ |
-| **HTTPS** (kilit simgesi 🔒) | Henüz yok: GitHub hâlâ genel `*.github.io` sertifikasını gösteriyor, tarayıcı "bağlantı gizli değil" uyarısı verebilir | ⏳ |
+| **HTTPS** (kilit simgesi 🔒) | Sertifika çıktı: Let's Encrypt, `preview.turanteam.tr`, 7 Mart 2027'ye kadar geçerli (GitHub kendiliğinden yeniler). `https://` adresi açılıyor | ✅ |
+| HTTPS zorunlu mu? | GitHub ayar sayfası sertifikayı biraz geç görüyor; **Enforce HTTPS** işaretlenince ✅ olacak | ⏳ |
 | Alt sayfaların durum kodu | `/projects` gibi adresler sayfayı doğru gösteriyor ama sunucu arka planda "404" kodu dönüyor (GitHub Pages'in tek sayfalı sitelerdeki bilinen davranışı). Ziyaretçi fark etmez; Google için 4. haftadaki ön-üretim (prerender) ile düzelecek | ⚠️ |
 | `turaniha26.github.io` → "Merhaba" | Ayrı bir repo, bizimle ilgisi yok | ℹ️ |
 
-**Kalan:** GitHub → Settings → Pages → Custom domain kutusunda `preview.turanteam.tr` yazdığından ve "DNS check successful" göründüğünden emin olun. Sertifika çıkınca **Enforce HTTPS**'i işaretleyin (H5).
+**Kalan:** GitHub → Settings → Pages sayfasını yenileyip **Enforce HTTPS**'i işaretleyin (H5). Custom domain ✅ `preview.turanteam.tr`, DNS check successful.
 
 ## 6. Çalışmayan / bekleyen
 
@@ -149,7 +150,7 @@ Google'ın ücretsiz test aracı. Bir sayfayı açar ve dört konuda 0–100 ara
 
 | Konu | Durum | Neden? | Kim çözer? |
 |---|---|---|---|
-| HTTPS sertifikası | ⏳ | GitHub sertifikayı çıkarmadı; Custom domain kutusunun `preview.turanteam.tr` olduğu doğrulanmalı | R1: H1, H5 |
+| Enforce HTTPS | ⏳ | Sertifika hazır; ayar sayfası yenilenip kutu işaretlenecek | R1: H5 |
 | GitHub Pages | ⏳ Kapalı görünüyor | Settings → Pages ayarı seçilmemiş ya da kaydedilmemiş | R1: H1 |
 | İlk yayın | ⏳ | Yukarıdaki ikisinden sonra | R1: H4, sonra Claude kontrol eder |
 | Tasarım ve içerik | ⏳ Bilerek bekliyor | Marka renkleri, logo ve gerçek içerik gelmeden tasarım yapılmıyor | R3, R4: H7–H13 |
