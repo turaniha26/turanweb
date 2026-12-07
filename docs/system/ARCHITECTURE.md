@@ -309,6 +309,14 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-07 — HTTPS certificate issued
+
+- From the team's screenshot: custom domain `preview.turanteam.tr`, "DNS check successful"; "Enforce HTTPS" still unavailable ("certificate has not yet been issued").
+- Live check right after: the site already serves a **Let's Encrypt** certificate for `preview.turanteam.tr` (issuer YR1, valid until 2027-03-07, verify ok, HTTP/2 200). The settings page simply lagged.
+- No CAA records exist on the zone, so nothing blocks issuance.
+- H1 ✅; H5 pending (reload the page, tick the box).
+- `.gitignore` now ignores root `Screenshot*` files shared with Claude.
+
 ### 2026-12-07 — Preview live
 
 | Check | Result |
