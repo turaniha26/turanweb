@@ -309,6 +309,13 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-07 — Task guides: guide while open, archive when done
+
+- New rule (`CONVENTIONS.md` § 2): open human tasks get a guide at `docs/guide/GOREV-<ID>-<SHORT-NAME>.md`, which moves to `docs/archive/` when the task is done.
+- Added `docs/guide/GOREV-H0-ALAN-ADI-DOGRULAMA.md` (H0, open).
+- Moved `docs/guide/DNS-VE-YAYIN-REHBERI.md` to `docs/archive/` (its tasks H1–H5 are done) with an archive note.
+- All links were updated.
+
 ### 2026-12-07 — Default branch stays `main`
 
 The team decided not to change the default branch (H28 closed).

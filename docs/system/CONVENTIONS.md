@@ -42,6 +42,9 @@ Rule: a new top-level folder needs a reason recorded in `docs/system/ARCHITECTUR
 - Write in English, except `docs/guide/` and the root `README.md`, which are in Turkish for beginners. Explanations to the team in chat are in Turkish.
 - File names stay ASCII even for Turkish documents: `BASLANGIC-REHBERI.md`, not `BAŞLANGIÇ-REHBERİ.md`.
 - Main folders (`content/`, `frontend/`, `packages/shared/`, `scripts/`, `design/`, `backend/`) each have a short `README.md`. Never put a README in `frontend/public/`, because everything there is published.
+- **Task guides:** a human task that needs step-by-step help gets its own guide in `docs/guide/`, named `GOREV-<ID>-<SHORT-NAME>.md` (example `GOREV-H0-ALAN-ADI-DOGRULAMA.md`). Its header table lists the task ID, owner, time and status.
+- **When the task is done:** move the guide to `docs/archive/` with `git mv`. Add an "🗄️ Arşiv (date)" note at the top, and update every link to it (README, `docs/README.md`, `HUMAN-TASKS.md`, `DOSYA-REHBERI.md`, `REPO-MAP.md`).
+- `docs/guide/` therefore holds only living guides: the beginner guide, the file guide, the test report and open-task guides.
 - Move superseded documents to `docs/archive/`. Do not delete them.
 
 ## 3. Code (`frontend/`, `packages/`, `scripts/`, `backend/`)

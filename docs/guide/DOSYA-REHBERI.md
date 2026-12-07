@@ -4,6 +4,8 @@ Repo'daki her klasörün ve dosyanın ne işe yaradığını, teknik bilgi gerek
 
 Teknik ve daha ayrıntılı sürümü: `docs/system/REPO-MAP.md` (İngilizce).
 
+**Kural:** Açık bir görevin rehberi `docs/guide/GOREV-<numara>-<kısa-ad>.md` olarak durur; görev bitince `docs/archive/`'e taşınır.
+
 **Dokunma seviyeleri:**
 🟢 Rahatça düzenleyebilirsin (içerik, metin, fotoğraf) · 🟡 Ne yaptığını biliyorsan düzenle · 🔴 Sorumlusuna sormadan dokunma
 
@@ -43,7 +45,7 @@ Teknik ve daha ayrıntılı sürümü: `docs/system/REPO-MAP.md` (İngilizce).
 | `docs/README.md` | Belgelerin dizini: "Ben şuyum, neyi okumalıyım?" | Herkes |
 | `docs/guide/BASLANGIC-REHBERI.md` | Yeni başlayanlar için adım adım rehber (Türkçe) | Çıraklar |
 | `docs/guide/DOSYA-REHBERI.md` | Bu dosya | Çıraklar |
-| `docs/guide/DNS-VE-YAYIN-REHBERI.md` | Siteyi yayına almak için GitHub ve Cloudflare'de hangi ekranda hangi kutuya ne yazılacağı | R1 |
+| `docs/guide/GOREV-H0-ALAN-ADI-DOGRULAMA.md` | Açık görev H0'ın adım adım rehberi. Görev bitince arşive taşınır | R1 |
 | `docs/guide/TEST-RAPORU.md` | Son kontrolün sonuçları: neler çalışıyor, hız ve erişilebilirlik puanları, hedefler | Herkes |
 | `docs/project/ROADMAP.md` | Haftalara göre iş planı | Herkes |
 | `docs/project/HUMAN-TASKS.md` | Sadece insanların yapabileceği işlerin listesi (H1–H27). Bir iş bitince işaretlenir | Herkes |
@@ -55,6 +57,7 @@ Teknik ve daha ayrıntılı sürümü: `docs/system/REPO-MAP.md` (İngilizce).
 | `docs/design/DESIGN-REFERENCES.md` | İlham alınan sitelerden çıkarılan özellikler (isimsiz) | R3 |
 | `docs/ai/SKILLS.md` | Claude'un kullandığı yapay zekâ araçları | R1 |
 | `docs/archive/HANDOFF.md` | İlk planlama konuşması. Eski kayıt, değiştirilmez | Merak eden |
+| `docs/archive/DNS-VE-YAYIN-REHBERI.md` | Biten yayın görevlerinin (H1–H5) rehberi. Yayın bozulursa hata tablosuna bakılır | R1 |
 
 ## `content/`: sitenin içeriği 🟢
 

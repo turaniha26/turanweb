@@ -29,7 +29,8 @@ Bağlantılar doğrudan doğru klasöre, doğru dala (`özgürünkurabiyedeposu`
 | 💬 | **Sitedeki Türkçe yazıları** değiştirmek | [Düzenle](https://github.com/turaniha26/turanweb/edit/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/src/lib/i18n/locales/tr/common.json) | Sadece `"..."` içindeki yazıyı değiştir |
 | 💬 | **Sitedeki İngilizce yazıları** değiştirmek | [Düzenle](https://github.com/turaniha26/turanweb/edit/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/src/lib/i18n/locales/en/common.json) | Türkçesini de değiştirdiysen bunu da değiştir |
 | 🖌️ | **Tasarım kaynak dosyası** (Illustrator) saklamak | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/design) | Sitede yayınlanmaz, sadece saklanır |
-| 🌐 | **Siteyi yayına almak** (GitHub Pages + Cloudflare ayarı) | [DNS ve Yayın Rehberi](docs/guide/DNS-VE-YAYIN-REHBERI.md) | Her ekran ve kutu adım adım anlatılıyor |
+| 🛡️ | **Alan adını GitHub'da doğrulamak** (görev H0) | [Görev rehberi](docs/guide/GOREV-H0-ALAN-ADI-DOGRULAMA.md) | Her ekran ve kutu adım adım |
+| 🌐 | Yayın ayarları nasıl yapılmıştı? (tamamlandı) | [Arşiv: DNS ve Yayın Rehberi](docs/archive/DNS-VE-YAYIN-REHBERI.md) | Yayın bozulursa hata tablosuna bak |
 | ✅ | **Yaptığım değişiklik sorunsuz mu?** | [Kontrollere bak](https://github.com/turaniha26/turanweb/actions) | En üstteki satır 🟢 yeşilse tamam, 🔴 kırmızıysa sor |
 | 📋 | **Sırada ne iş var?** | [Görev listesi](docs/project/HUMAN-TASKS.md) | En üstteki 🔴 işler en acil olanlar |
 | 📊 | **Site şu an çalışıyor mu?** | [Test raporu](docs/guide/TEST-RAPORU.md) | |
@@ -65,12 +66,12 @@ turanweb/
 │
 ├── 🟢 design/                   ← 🖌️  Tasarım kaynakları (yayınlanmaz)
 ├── 🟡 docs/                     ← 📚 BÜTÜN BELGELER VE REHBERLER
-│   ├── guide/                      📘 Türkçe rehberler (buradan başla)
+│   ├── guide/                      📘 Türkçe rehberler + açık görevlerin rehberleri
 │   ├── project/                    📋 Plan ve görev listesi
 │   ├── design/                     🎨 Tasarım kuralları
 │   ├── system/                     🏗️  Teknik mimari
 │   ├── ai/                         🤖 Yapay zekâ araçları
-│   └── archive/                    🗄️  Eski kayıtlar
+│   └── archive/                    🗄️  Biten görevlerin rehberleri, eski kayıtlar
 │
 ├── 🔴 packages/shared/          ← 📐 İçerik kuralları (yanlış yazımı yakalar)
 ├── 🔴 scripts/                  ← 🔧 Otomatik kontrol programları

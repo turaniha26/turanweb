@@ -1,5 +1,7 @@
 # DNS ve Yayın Rehberi
 
+> 🗄️ **Arşiv (7 Aralık 2026).** Bu rehberin görevleri (H1, H2, H3, H4, H5) tamamlandı; site `https://preview.turanteam.tr` adresinde yayında. Sadece kayıt için saklanıyor. İçindeki "Adım 0" (H0) hâlâ açık ve ayrı rehberine taşındı: `docs/guide/GOREV-H0-ALAN-ADI-DOGRULAMA.md`. Hata tablosu, ileride aynı sorunlar çıkarsa hâlâ işe yarar.
+
 Sitenin `preview.turanteam.tr` adresinde açılması için GitHub ve Cloudflare'de yapılacak ayarlar. Her ekran, her sekme ve her kutu tek tek anlatılır. Görev listesindeki H1, H3, H4 ve H5'e karşılık gelir.
 
 **Kimin yapması gerekir?** GitHub'da repo yöneticisi (admin) olan biri ve Cloudflare hesabına erişimi olan biri.
