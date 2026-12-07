@@ -23,8 +23,8 @@ Do these in this order; each one needs the previous one.
 
 | Order | # | Task | Owner | How | Status |
 |---|---|---|---|---|---|
-| 1 | H1 | Turn on GitHub Pages and set the custom domain | R1 (repo admin) | Step by step: [DNS ve Yayın Rehberi](../guide/DNS-VE-YAYIN-REHBERI.md) steps 1 and 3. Custom domain must be **`preview.turanteam.tr`**, not `turanteam.tr` | 🟨 2026-12-07: the team entered `turanteam.tr`; change it to `preview.turanteam.tr` |
-| 2 | H3 | Cloudflare record for the preview | R1 (whoever has Cloudflare access) | Guide step 2: `CNAME preview → turaniha26.github.io`, **DNS only (grey cloud)** | 🟨 2026-12-07 check: Cloudflare still answers proxied `A` records (104.21.10.46, 172.67.189.238) for `preview`, so not effective yet |
+| 1 | H1 | Turn on GitHub Pages and set the custom domain | R1 (repo admin) | Step by step: [DNS ve Yayın Rehberi](../guide/DNS-VE-YAYIN-REHBERI.md) steps 1 and 3. Custom domain must be **`preview.turanteam.tr`**, not `turanteam.tr` | 🟨 2026-12-07 (2nd check): Pages is on, but **Source = Deploy from a branch** (the "pages build and deployment" runs) and **custom domain = `turanteam.tr`**. Change Source to **GitHub Actions** and the domain to `preview.turanteam.tr` |
+| 2 | H3 | Cloudflare record for the preview | R1 (whoever has Cloudflare access) | Guide step 2: `CNAME preview → turaniha26.github.io`, **DNS only (grey cloud)** | 🟨 2026-12-07 (2nd check): still proxied `A` records (104.21.10.46, 172.67.189.238) for `preview`; no `CNAME` yet |
 | 3 | H4 | First deploy | R1 | Actions → "Deploy preview to GitHub Pages" → Run workflow (branch `özgürünkurabiyedeposu`). Then tell Claude, who checks the routes and logs the result | ⬜ after H1 + H3 |
 | 4 | H5 | Enforce HTTPS | R1 | Settings → Pages → Enforce HTTPS, once the certificate is issued (minutes to an hour after H4) | ⬜ after H4 |
 | — | H0 | (Recommended) Verify `turanteam.tr` in GitHub account Pages settings with a TXT record | R1 | Guide step 0 | ⬜ |

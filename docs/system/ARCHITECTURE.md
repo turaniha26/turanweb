@@ -309,6 +309,18 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-07 — Second DNS / Actions check
+
+| Check | Result | Needed |
+|---|---|---|
+| `preview.turanteam.tr`, authoritative + 1.1.1.1 + 8.8.8.8 | Proxied `A` 104.21.10.46 / 172.67.189.238 → still **525** | `CNAME preview → turaniha26.github.io`, DNS only (H3) |
+| GitHub Actions runs | Three **"pages build and deployment"** runs on `özgürünkurabiyedeposu` (2 cancelled, 1 success). Our `Deploy preview to GitHub Pages` workflow has not run. CI green | — |
+| What that means | Pages is enabled with **Source = Deploy from a branch**. That publishes the raw repo through Jekyll, not the built `frontend/dist` | Source → **GitHub Actions** (H1), then run our deploy workflow (H4) |
+| Pages custom domain | `turaniha26.github.io/turanweb/` → 301 → `turanteam.tr`, so the domain is set to the **apex** | Change it to `preview.turanteam.tr` |
+| `turanteam.tr` today | Serves "Sitemiz yapım aşamasındadır" from a non-GitHub origin behind Cloudflare | Keep untouched; this confirms the apex must not go to Pages now |
+
+The guide's error table gained the two new symptoms.
+
 ### 2026-12-07 — DNS check and setup guide
 
 | Check | Result |

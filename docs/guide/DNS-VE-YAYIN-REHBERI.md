@@ -181,6 +181,8 @@ TXT kaydı silinmemeli; doğrulama onunla devam eder.
 
 | Gördüğün | Anlamı | Çözüm |
 |---|---|---|
+| Actions'ta **"pages build and deployment"** adlı çalışmalar görünüyor | Pages kaynağı (Source) yanlışlıkla **Deploy from a branch** seçilmiş. Bu mod siteyi derlemez, repo dosyalarını olduğu gibi yayınlar | Adım 1: Source → **GitHub Actions** |
+| `github.io` adresi `turanteam.tr`'ye yönleniyor | Custom domain kutusuna çıplak alan adı yazılmış | Adım 3: kutuya `preview.turanteam.tr` yaz |
 | **Error 525** (Cloudflare sayfası) | Bulut hâlâ turuncu (proxy açık) | Adım 2: Proxy status → DNS only |
 | **"DNS check unsuccessful"** | GitHub, `preview` kaydını kendine yönlenmiş göremiyor | Target `turaniha26.github.io` mı? Bulut gri mi? 10 dk bekle |
 | **404 "There isn't a GitHub Pages site here"** | Yayın daha hiç çalışmamış ya da Custom domain farklı yazılmış | Adım 3 ve 4 |
