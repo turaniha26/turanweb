@@ -25,7 +25,7 @@ Legend for **Affects**: 🌐 the live site · 🧪 CI result · 📦 the build o
 | Path | What it is | Affects |
 |---|---|---|
 | `ci.yml` | On every push/PR: `npm ci` → lint → typecheck → content validation → media budget → build → panel-leak check → Lighthouse | 🧪 Red/green on every commit |
-| `deploy-pages.yml` | Manual: build with phase 1 env → upload `frontend/dist` → deploy to GitHub Pages | 🌐 What `preview.turanteam.tr` serves |
+| `deploy-pages.yml` | On every push to `özgürünkurabiyedeposu` (and manual): validate → budget → build with phase 1 env → upload `frontend/dist` → deploy to GitHub Pages | 🌐 What `preview.turanteam.tr` serves |
 
 ## `docs/` — all documentation, grouped by purpose
 

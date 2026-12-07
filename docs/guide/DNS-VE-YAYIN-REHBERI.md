@@ -127,12 +127,21 @@ Type `A` ise ve değiştirilemiyorsa: satırı **Delete** ile sil, sonra 4a'yı 
 >
 > Settings → Actions → **General** sayfasında yalnızca şunu kontrol et: **Actions permissions** = "Allow all actions and reusable workflows" (ya da GitHub'ın kendi action'larına izin veren bir seçenek). Diğer alt sayfalara (Runners, Policies, OIDC) dokunma.
 
-1. Repo'nun ana sayfasına dön (`https://github.com/turaniha26/turanweb`). **Code** sekmesinin sağındaki **▶ Actions** sekmesine tıkla. Settings'in içindeki "Actions" değil!
-2. Soldaki listede **Deploy preview to GitHub Pages**'e tıkla.
-3. Sağda **Run workflow** düğmesine bas. Açılan küçük pencerede:
+**Yayın artık kendiliğinden çalışır.** `özgürünkurabiyedeposu` dalına her push'ta (README'deki bağlantılarla GitHub sitesinden yapılan her **Commit changes** dahil) site yeniden derlenip yayınlanır. Bir düğmeye basman gerekmez.
 
-| Kutu | Ne seçilecek? |
-|---|---|
+Kontrol etmek için:
+1. Repo'nun üst sekmelerinden **▶ Actions**'a tıkla.
+2. Soldaki listede **Deploy preview to GitHub Pages**'e tıkla.
+3. En üstteki satır:
+   - 🟡 sarı = çalışıyor,
+   - ✅ yeşil = yayınlandı,
+   - ❌ kırmızı = hata. Satıra tıkla, kırmızı adımı aç ve hatayı Claude'a gönder.
+
+> ℹ️ **"Run workflow" düğmesi neden yok?** GitHub bu düğmeyi sadece **varsayılan daldaki** (`main`) iş akışları için gösterir. Bizim iş akışımız `özgürünkurabiyedeposu` dalında, bu yüzden düğme görünmez. Elle çalıştırmaya gerek de yok: **New workflow** ile yeni bir dosya oluşturma. Yeniden yayınlatmak istersen bu dalda herhangi bir dosyada küçük bir değişiklik yapıp kaydetmen yeterli.
+>
+> Düğmenin görünmesi istenirse: Settings → General → **Default branch** → `özgürünkurabiyedeposu` (bu `main`'i değiştirmez). Görev listesinde H28.
+
+---|---|
 | **Use workflow from** | Branch: **`özgürünkurabiyedeposu`** (`main` değil!) |
 
 4. Yeşil **Run workflow**'a bas.
@@ -192,6 +201,8 @@ TXT kaydı silinmemeli; doğrulama onunla devam eder.
 |---|---|---|
 | Actions'ta **"pages build and deployment"** adlı çalışmalar görünüyor | Pages kaynağı (Source) yanlışlıkla **Deploy from a branch** seçilmiş. Bu mod siteyi derlemez, repo dosyalarını olduğu gibi yayınlar | Adım 1: Source → **GitHub Actions** |
 | Adreste site yerine **README yazıları** görünüyor ("Ne yapmak istiyorsun?" tablosu, başlıkta "turanweb") | GitHub, repo dosyalarını Jekyll ile sayfaya çevirip yayınlıyor; bizim derlenmiş siteyi değil. Source hâlâ **Deploy from a branch** | Adım 1: Source → **GitHub Actions**, sonra Adım 4 |
+| **Run workflow** düğmesi görünmüyor | Düğme sadece varsayılan daldaki (`main`) iş akışlarında çıkar | Gerek yok: bu dala her push yayını başlatır (Adım 4) |
+| Actions'ta adı dosya yolu olan (örnek `.github/workflows/main.yml`) kırmızı çalışma | **New workflow** ile boş bir dosya oluşturulmuş | Dosyayı sil; yayın için yeni dosya gerekmez |
 | Actions'a girince **General, Runners, Policies, Policy insights, OIDC** görünüyor | Settings'in içindeki Actions ayar sayfasındasın | Repo'nun üst sekmelerindeki **▶ Actions**'a git (Adım 4) |
 | `turaniha26.github.io` "Merhaba" yazıyor | O adres **ayrı bir repo** (`turaniha26.github.io` adlı kullanıcı sitesi), bizim siteyle ilgisi yok | Bir şey yapma. Bizim site `preview.turanteam.tr`'de açılacak |
 | Tarayıcı "Bağlantınız gizli değil" diyor | GitHub sertifikayı henüz çıkarmadı (şu an `*.github.io` sertifikası gösteriliyor) | Bekle; sonra Adım 5 (Enforce HTTPS) |

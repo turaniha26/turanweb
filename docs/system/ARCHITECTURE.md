@@ -226,7 +226,7 @@ VPS cut-over:
 6. Anti-slop gate on `dist/` (week 4)
 7. Lighthouse CI: accessibility ≥ 95 blocking; performance ≥ 90 warning until week 4 (live); axe-core checks (week 4)
 
-`deploy-pages.yml` runs the build with phase 1 env, copies `404.html` and publishes to Pages. It is triggered from the release branch the team picks; per the repo rule, never from `main` without the team's approval.
+`deploy-pages.yml` runs content validation, the media budget and the build with phase 1 env, copies `404.html` and publishes to Pages. Since 2026-12-07 it is triggered on **every push to `özgürünkurabiyedeposu`** (plus `workflow_dispatch`). Reason: GitHub only offers the manual "Run workflow" button for workflows on the default branch (`main`), and `main` is not used. The preview is a staging site, so auto-deploy is acceptable; the production trigger is decided with H21.
 
 ---
 
@@ -308,6 +308,16 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 ## 14. Implementation log
 
 Each change to the system's infrastructure is recorded here (newest first).
+
+### 2026-12-07 — Deploy on push
+
+| Change | Why |
+|---|---|
+| `deploy-pages.yml` gets `on: push: branches: [özgürünkurabiyedeposu]` (keeps `workflow_dispatch`), and `npm run check:budgets` is added before the build | The team could not find "Run workflow": GitHub shows it only for workflows on the default branch (`main`) |
+| Removed `.github/workflows/main.yml` | Created empty from GitHub's "New workflow" (`0820e53`, `turaniha26`); it failed on every push and was not needed |
+| New optional H28: default branch → `özgürünkurabiyedeposu` | Shows the new README on the repo page and the manual button; `main` is untouched |
+
+The deploy job still needs Pages Source = **GitHub Actions** (H1); in branch mode the deploy step fails.
 
 ### 2026-12-07 — Third check: DNS done, Pages source still wrong
 

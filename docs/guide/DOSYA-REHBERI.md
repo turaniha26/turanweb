@@ -34,7 +34,7 @@ Teknik ve daha ayrıntılı sürümü: `docs/system/REPO-MAP.md` (İngilizce).
 | Dosya | Ne yapar? | Seviye |
 |---|---|---|
 | `ci.yml` | Her push'ta her şeyi kontrol eder: kod hatası, içerik hatası, dosya boyutu, derleme, hız testi. Sonuç GitHub Actions'ta yeşil ✓ ya da kırmızı ✗ olarak görünür | 🔴 |
-| `deploy-pages.yml` | Siteyi `preview.turanteam.tr` adresine yayınlar. Elle başlatılır: Actions → "Deploy preview" → Run workflow | 🔴 |
+| `deploy-pages.yml` | Siteyi `preview.turanteam.tr` adresine yayınlar. `özgürünkurabiyedeposu` dalına her kayıtta kendiliğinden çalışır | 🔴 |
 
 ## `docs/`: belgeler
 

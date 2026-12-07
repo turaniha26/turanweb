@@ -1,7 +1,11 @@
 name: Deploy preview to GitHub Pages
 
-# Manual only until the team picks the release branch (never main without approval).
+# Runs on every push to the work branch, and by hand from the Actions tab.
+# Note: GitHub only shows the "Run workflow" button for workflows on the default branch (main),
+# so the push trigger is what makes deploys work from özgürünkurabiyedeposu.
 on:
+  push:
+    branches: [özgürünkurabiyedeposu]
   workflow_dispatch:
 
 permissions:
@@ -24,6 +28,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run validate:content
+      - run: npm run check:budgets
       - run: npm run build
         env:
           VITE_DATA_MODE: static

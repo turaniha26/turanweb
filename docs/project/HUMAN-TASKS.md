@@ -25,8 +25,9 @@ Do these in this order; each one needs the previous one.
 |---|---|---|---|---|---|
 | 1 | H1 | Turn on GitHub Pages and set the custom domain | R1 (repo admin) | Step by step: [DNS ve Yayın Rehberi](../guide/DNS-VE-YAYIN-REHBERI.md) steps 1 and 3. Custom domain must be **`preview.turanteam.tr`**, not `turanteam.tr` | 🟨 2026-12-07 (3rd check): `preview.turanteam.tr` is served by GitHub, but it shows the **README rendered by Jekyll**, not the website. So Source is still **Deploy from a branch**. Switch Source to **GitHub Actions**, then H4 |
 | 2 | H3 | Cloudflare record for the preview | R1 (whoever has Cloudflare access) | Guide step 2: `CNAME preview → turaniha26.github.io`, **DNS only (grey cloud)** | ✅ 2026-12-07: `preview` is a `CNAME` to `turaniha26.github.io`, DNS only (GitHub IPs 185.199.108–111.153) |
-| 3 | H4 | First deploy | R1 | Actions → "Deploy preview to GitHub Pages" → Run workflow (branch `özgürünkurabiyedeposu`). Then tell Claude, who checks the routes and logs the result | ⬜ after H1 + H3 |
+| 3 | H4 | First deploy | R1 | Automatic now: every push to `özgürünkurabiyedeposu` deploys. Only H1 (Source = **GitHub Actions**) is needed; then check ▶ Actions → "Deploy preview to GitHub Pages" is green and tell Claude | ⬜ after H1 |
 | 4 | H5 | Enforce HTTPS | R1 | Settings → Pages → Enforce HTTPS, once the certificate is issued (minutes to an hour after H4) | ⬜ after H4 |
+| — | H28 | (Optional) Make `özgürünkurabiyedeposu` the default branch | R1 (admin) | Settings → General → Default branch. The new README is shown on the repo front page, and the "Run workflow" button appears. `main` is not changed | ⬜ |
 | — | H0 | (Recommended) Verify `turanteam.tr` in GitHub account Pages settings with a TXT record | R1 | Guide step 0 | ⬜ |
 | — | H2 | Allow the work branch to deploy | R1 | Settings → Environments → `github-pages` → Deployment branches: No restriction | ✅ 2026-12-05 |
 
@@ -55,7 +56,7 @@ Do these in this order; each one needs the previous one.
 | 18 | H18 | Proofread TR and EN | R4 + a teacher | Spelling, Turkish characters, names, titles | ⬜ |
 | 19 | H20a | Re-run the checks in `docs/guide/TEST-RAPORU.md` § 7 on the live address | R1 + one apprentice | Compare with the report; tell Claude about any difference | ⬜ after H4 |
 | 20 | H20 | Test on real phones | Whole team | Android + iPhone, slow connection, rotation | ⬜ |
-| 21 | H21 | Choose the release branch | R1 + team | Which branch deploys the live site; `main` only with the team's approval | ⬜ |
+| 21 | H21 | Choose the release branch | R1 + team | Which branch deploys the **live** site (`turanteam.tr`, phase 2); `main` only with the team's approval. The preview already deploys from `özgürünkurabiyedeposu` | ⬜ |
 
 ## 🟢 P3: Later (phase 2 or optional)
 
