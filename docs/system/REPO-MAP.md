@@ -49,6 +49,7 @@ Start at `docs/README.md`. Naming rules: `docs/system/CONVENTIONS.md`.
 | `docs/ai/SKILLS.md` | Installed skills/plugins and their role per step | 📄 |
 | **`docs/guide/`** | *Turkish guides for beginners* | |
 | `docs/guide/BASLANGIC-REHBERI.md` | Start guide: concepts, setup, adding content, troubleshooting | 📄 |
+| `docs/guide/DNS-VE-YAYIN-REHBERI.md` | Click-by-click GitHub Pages + Cloudflare setup (custom domain `preview.turanteam.tr`, DNS only, TXT verification, errors) | 📄 |
 | `docs/guide/TEST-RAPORU.md` | Latest test results in plain Turkish: checks, routes, Lighthouse scores vs targets, open items | 📄 Update after each test round |
 | `docs/guide/DOSYA-REHBERI.md` | Plain-language guide to every file, with "touch level" | 📄 Keep in step with this map |
 | **`docs/archive/`** | *Historical, read-only* | |

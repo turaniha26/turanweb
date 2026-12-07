@@ -309,6 +309,17 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-07 — DNS check and setup guide
+
+| Check | Result |
+|---|---|
+| Cloudflare authoritative answer for `preview.turanteam.tr` | Proxied `A` records 104.21.10.46 / 172.67.189.238, the same as the apex. No `CNAME` to `turaniha26.github.io` yet, so H3 is not effective |
+| `https://preview.turanteam.tr` | Still Cloudflare 525 |
+| GitHub Pages custom domain | The team entered **`turanteam.tr`** (apex). It must be **`preview.turanteam.tr`** (decision 2, `public/CNAME`); the apex stays reserved for the phase 2 VPS and currently points elsewhere |
+| Deploy workflow | Not run yet |
+
+Added `docs/guide/DNS-VE-YAYIN-REHBERI.md`: a click-by-click Turkish guide covering every GitHub/Cloudflare screen and field, DNS only, TXT domain verification and common errors. It is linked from `README.md`, `docs/README.md` and `HUMAN-TASKS.md` (H0 added as a recommended item).
+
 ### 2026-12-05 — Front-door README for non-technical members
 
 - The root `README.md` was rewritten in Turkish with emoji markers. It has:
