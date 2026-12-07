@@ -309,6 +309,18 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-07 — Preview live
+
+| Check | Result |
+|---|---|
+| Deploy run 47888210411 (push of `e4c3a1a`) | ✅ success, so Pages Source is now GitHub Actions |
+| `preview.turanteam.tr` | Serves the React build (`/assets/index-*.js`, `#root`) |
+| Rendered in headless Chrome | `/` "Turan İHA Takımı" (tr), `/projects`, `/en/team` (en), `/yok` → 404 page: all correct |
+| `sitemap.xml`, `robots.txt` | 200 |
+| Deep links | Content is correct, but the HTTP status is 404 (SPA fallback via `404.html`). Prerendering in week 4 fixes this (ROADMAP 4.1) |
+| HTTPS | Certificate still `*.github.io`; `turaniha26.github.io/turanweb/` still redirects to `turanteam.tr`. Team to confirm the custom domain is `preview.turanteam.tr`, then H5 |
+| Root `CNAME` (`turanteam.tr`, made by GitHub in branch mode) | Removed from the work branch: in Actions mode only `frontend/public/CNAME` matters. `main` untouched |
+
 ### 2026-12-07 — Deploy on push
 
 | Change | Why |
