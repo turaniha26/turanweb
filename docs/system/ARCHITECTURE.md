@@ -309,6 +309,18 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-07 — Launch checks on the live preview
+
+| Check | Result |
+|---|---|
+| HTTPS | Enforced; `http://` → 301 → `https://`; Let's Encrypt cert valid to 2027-03-07 |
+| Routes in headless Chrome | 8/8 correct, TR and EN |
+| Bug found: `/sponsors` → 301 → `/sponsors/` | Caused by the `frontend/public/sponsors/` asset folder, which has the same name as the route. Moved to `public/images/sponsors/`, refs updated, and a CONVENTIONS rule added (no `public/` folder may share a route name). The build now deletes `.gitkeep` files from `dist` |
+| Lighthouse live, home, median of 3 | Desktop 100/100/100/100. Mobile: performance 87 (FCP 1.6 s, LCP 1.6 s, TBT 478 ms, CLS 0), accessibility 100, best practices 100, SEO 100 |
+| Deep-link HTTP status | Still 404 with correct content (SPA fallback); prerendering is planned (ROADMAP 4.1) |
+
+P0 (H1, H3, H4, H5) are all done. Week 2 (design) is next.
+
 ### 2026-12-07 — HTTPS certificate issued
 
 - From the team's screenshot: custom domain `preview.turanteam.tr`, "DNS check successful"; "Enforce HTTPS" still unavailable ("certificate has not yet been issued").

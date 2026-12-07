@@ -17,9 +17,9 @@ Sitenin ve repo'nun şu an ne kadar çalıştığını gösteren son kontrolün 
 | Arama motoru uyumu (SEO) | ✅ | 100/100 |
 | En iyi uygulamalar | ✅ | 100/100 (bu kontrolde bulunan favicon hatası düzeltildi) |
 | Hız: bilgisayarda | ✅ | 100/100 |
-| Hız: telefonda | ⚠️ | 82–85/100. Hedef 90. Planlı çözüm 4. haftada |
+| Hız: telefonda | ⚠️ | Canlı sitede 87/100. Hedef 90. Planlı çözüm 4. haftada |
 | Güvenlik açığı taraması | ✅ | Kullanılan kütüphanelerde bilinen açık yok |
-| Sitenin internette yayında olması | ✅ / ⏳ | `preview.turanteam.tr` yayında; HTTPS sertifikası bekleniyor (§ 5b) |
+| Sitenin internette yayında olması | ✅ | `https://preview.turanteam.tr` yayında, HTTPS zorunlu (§ 5b) |
 
 Not: Sitede henüz tasarım ve gerçek içerik yok; bunlar bilerek bekletiliyor. Bu testler sitenin **altyapısının** sağlam olduğunu gösteriyor. Puanlar tasarım ve içerik eklendikçe yeniden ölçülecek.
 
@@ -125,24 +125,49 @@ Google'ın ücretsiz test aracı. Bir sayfayı açar ve dört konuda 0–100 ara
 | Gizli bilgi | Repo'da şifre, token ya da e-posta var mı? | ✅ Yok; ekip kayıtlarında e-posta alanı bile yok |
 | İlham siteleri | Repo'da adları ya da adresleri geçiyor mu? | ✅ Geçmiyor; liste sadece yerel bilgisayarda |
 
-## 5b. Canlı adres kontrolü (7 Aralık 2026, ilk yayından sonra)
+## 5b. Canlı site testi (7 Aralık 2026, yayından sonra)
+
+Adres: **https://preview.turanteam.tr** 🔒
+
+### Bağlantı ve güvenlik
 
 | Kontrol | Sonuç | Durum |
 |---|---|---|
 | Cloudflare `preview` kaydı | `CNAME` → `turaniha26.github.io`, DNS only | ✅ |
-| Yayın iş akışı ("Deploy preview") | İlk çalışma yeşil | ✅ |
-| `preview.turanteam.tr` bizim siteyi gösteriyor mu? | **Evet**: başlık "TURAN", sitenin derlenmiş kodu yükleniyor | ✅ |
-| Ana sayfa `/` | "Turan İHA Takımı", dil `tr` | ✅ |
-| Projeler `/projects` | "Projeler" sayfası açılıyor | ✅ |
-| İngilizce ekip `/en/team` | "Team", dil `en` | ✅ |
-| Olmayan sayfa `/yok` | "Sayfa bulunamadı" | ✅ |
-| `sitemap.xml`, `robots.txt` | İkisi de yayında | ✅ |
-| **HTTPS** (kilit simgesi 🔒) | Sertifika çıktı: Let's Encrypt, `preview.turanteam.tr`, 7 Mart 2027'ye kadar geçerli (GitHub kendiliğinden yeniler). `https://` adresi açılıyor | ✅ |
-| HTTPS zorunlu mu? | GitHub ayar sayfası sertifikayı biraz geç görüyor; **Enforce HTTPS** işaretlenince ✅ olacak | ⏳ |
-| Alt sayfaların durum kodu | `/projects` gibi adresler sayfayı doğru gösteriyor ama sunucu arka planda "404" kodu dönüyor (GitHub Pages'in tek sayfalı sitelerdeki bilinen davranışı). Ziyaretçi fark etmez; Google için 4. haftadaki ön-üretim (prerender) ile düzelecek | ⚠️ |
-| `turaniha26.github.io` → "Merhaba" | Ayrı bir repo, bizimle ilgisi yok | ℹ️ |
+| GitHub DNS kontrolü | "DNS check successful" | ✅ |
+| HTTPS sertifikası | Let's Encrypt, 7 Mart 2027'ye kadar geçerli, GitHub kendiliğinden yeniler | ✅ |
+| `http://` → `https://` yönlendirmesi | Enforce HTTPS açık; 301 ile güvenli adrese gidiyor | ✅ |
+| Yayın iş akışı ve CI | İkisi de yeşil | ✅ |
 
-**Kalan:** GitHub → Settings → Pages sayfasını yenileyip **Enforce HTTPS**'i işaretleyin (H5). Custom domain ✅ `preview.turanteam.tr`, DNS check successful.
+### Sayfalar (gerçek Chrome'da açıldı)
+
+| Adres | Görünen | Durum |
+|---|---|---|
+| `/` | "Turan İHA Takımı", Türkçe | ✅ |
+| `/projects`, `/team`, `/history`, `/sponsors` | Doğru başlıklar, "hazırlanıyor" mesajı | ✅ |
+| `/en`, `/en/sponsors` | "Turan UAV Team", "Sponsors", İngilizce | ✅ |
+| `/projects/yok` | "Sayfa bulunamadı" | ✅ |
+| `sitemap.xml`, `robots.txt`, `favicon.svg` | Yayında | ✅ |
+| Alt sayfaların arka plandaki durum kodu | Sayfa doğru görünüyor ama sunucu "404" kodu dönüyor (GitHub Pages'in tek sayfalık sitelerdeki bilinen davranışı). Ziyaretçi fark etmez; 4. haftadaki ön-üretimle düzelecek | ⚠️ |
+
+**Bu testte bulunup düzeltilen hata:** `/sponsors` adresi önce `/sponsors/` adresine yönleniyordu, çünkü sponsor logoları için açılan `public/sponsors/` klasörü sayfa adresiyle aynı adı taşıyordu. Klasör `public/images/sponsors/` oldu ve kurallara "`public/` içindeki klasör adı bir sayfa adresiyle aynı olamaz" maddesi eklendi.
+
+### Lighthouse: canlı site (ana sayfa, 3 ölçümün ortası)
+
+| Cihaz | Performans | Erişilebilirlik | En iyi uygulamalar | SEO |
+|---|---|---|---|---|
+| 💻 Bilgisayar | ✅ 100 | ✅ 100 | ✅ 100 | ✅ 100 |
+| 📱 Telefon | ⚠️ 87 | ✅ 100 | ✅ 100 | ✅ 100 |
+| **Hedef** | **≥ 90** | **≥ 95** | **≥ 90** | **≥ 90** |
+
+| Telefon ölçümü | Değer | İyi sayılan | Durum |
+|---|---|---|---|
+| İlk içerik (FCP) | 1,6 sn | ≤ 1,8 sn | ✅ |
+| En büyük içerik (LCP) | 1,6 sn | ≤ 2,5 sn | ✅ |
+| Toplam engellenme (TBT) | 478 ms | ≤ 200 ms | ⚠️ |
+| Kayma (CLS) | 0 | ≤ 0,1 | ✅ |
+
+Canlı sitede telefon puanı 87 (yerelde 84 idi; GitHub'ın sunucusu dosyaları sıkıştırıp hızlı gönderiyor). 90 için 4. haftadaki ön-üretim planı geçerli.
 
 ## 6. Çalışmayan / bekleyen
 
@@ -150,7 +175,6 @@ Google'ın ücretsiz test aracı. Bir sayfayı açar ve dört konuda 0–100 ara
 
 | Konu | Durum | Neden? | Kim çözer? |
 |---|---|---|---|
-| Enforce HTTPS | ⏳ | Sertifika hazır; ayar sayfası yenilenip kutu işaretlenecek | R1: H5 |
 | GitHub Pages | ⏳ Kapalı görünüyor | Settings → Pages ayarı seçilmemiş ya da kaydedilmemiş | R1: H1 |
 | İlk yayın | ⏳ | Yukarıdaki ikisinden sonra | R1: H4, sonra Claude kontrol eder |
 | Tasarım ve içerik | ⏳ Bilerek bekliyor | Marka renkleri, logo ve gerçek içerik gelmeden tasarım yapılmıyor | R3, R4: H7–H13 |

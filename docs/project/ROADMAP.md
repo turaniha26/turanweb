@@ -30,10 +30,10 @@ One list for the whole team. Do the top first. **H…** are human tasks (`docs/p
 
 | # | Priority | Task | Who | Waits for |
 |---|---|---|---|---|
-| 1 | 🔴 P0 | H1 Turn on GitHub Pages | R1 | — |
-| 2 | 🔴 P0 | H3 Cloudflare `preview` → DNS only | R1 | Cloudflare access |
-| 3 | 🔴 P0 | H4 First deploy, then H5 Enforce HTTPS | R1 | 1, 2 |
-| 4 | 🔴 P0 | C1 Verify the live preview, update `TEST-RAPORU.md` | Claude | 3 |
+| 1 | ✅ | H1 Turn on GitHub Pages | R1 | — |
+| 2 | ✅ | H3 Cloudflare `preview` → DNS only | R1 | Cloudflare access |
+| 3 | ✅ | H4 First deploy, then H5 Enforce HTTPS | R1 | 1, 2 |
+| 4 | ✅ | C1 Verify the live preview, update `TEST-RAPORU.md` (done 2026-12-07) | Claude | 3 |
 | 5 | 🟠 P1 | H27 Assign roles R1–R4 | Club | — |
 | 6 | 🟠 P1 | H7 Brand colours, H8 logo | R3 | — |
 | 7 | 🟠 P1 | C2 Brand into tokens + contrast check (step 1.2) | Claude | 6 |
