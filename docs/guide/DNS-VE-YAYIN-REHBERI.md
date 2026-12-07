@@ -118,7 +118,16 @@ Type `A` ise ve değiştirilemiyorsa: satırı **Delete** ile sil, sonra 4a'yı 
 
 ## Adım 4: Yayını çalıştır (H4)
 
-1. GitHub'da üstteki sekmelerden **▶ Actions**'a tıkla.
+> ⚠️ **İki farklı "Actions" var, karıştırma:**
+>
+> | Nerede? | Ne görürsün? | Ne için? |
+> |---|---|---|
+> | **Repo'nun üst sekmeleri:** Code · Issues · Pull requests · **▶ Actions** · Projects · … | Soldaki listede iş akışları (**CI**, **Deploy preview to GitHub Pages**), ortada çalışma geçmişi | ✅ **Yayını burada çalıştırırsın** |
+> | **⚙️ Settings → sol menü → Actions** | General · Runners · Policies · Policy insights · OIDC gibi alt sayfalar | Sadece izin ayarları. Yayın buradan çalıştırılmaz |
+>
+> Settings → Actions → **General** sayfasında yalnızca şunu kontrol et: **Actions permissions** = "Allow all actions and reusable workflows" (ya da GitHub'ın kendi action'larına izin veren bir seçenek). Diğer alt sayfalara (Runners, Policies, OIDC) dokunma.
+
+1. Repo'nun ana sayfasına dön (`https://github.com/turaniha26/turanweb`). **Code** sekmesinin sağındaki **▶ Actions** sekmesine tıkla. Settings'in içindeki "Actions" değil!
 2. Soldaki listede **Deploy preview to GitHub Pages**'e tıkla.
 3. Sağda **Run workflow** düğmesine bas. Açılan küçük pencerede:
 
@@ -183,6 +192,7 @@ TXT kaydı silinmemeli; doğrulama onunla devam eder.
 |---|---|---|
 | Actions'ta **"pages build and deployment"** adlı çalışmalar görünüyor | Pages kaynağı (Source) yanlışlıkla **Deploy from a branch** seçilmiş. Bu mod siteyi derlemez, repo dosyalarını olduğu gibi yayınlar | Adım 1: Source → **GitHub Actions** |
 | Adreste site yerine **README yazıları** görünüyor ("Ne yapmak istiyorsun?" tablosu, başlıkta "turanweb") | GitHub, repo dosyalarını Jekyll ile sayfaya çevirip yayınlıyor; bizim derlenmiş siteyi değil. Source hâlâ **Deploy from a branch** | Adım 1: Source → **GitHub Actions**, sonra Adım 4 |
+| Actions'a girince **General, Runners, Policies, Policy insights, OIDC** görünüyor | Settings'in içindeki Actions ayar sayfasındasın | Repo'nun üst sekmelerindeki **▶ Actions**'a git (Adım 4) |
 | `turaniha26.github.io` "Merhaba" yazıyor | O adres **ayrı bir repo** (`turaniha26.github.io` adlı kullanıcı sitesi), bizim siteyle ilgisi yok | Bir şey yapma. Bizim site `preview.turanteam.tr`'de açılacak |
 | Tarayıcı "Bağlantınız gizli değil" diyor | GitHub sertifikayı henüz çıkarmadı (şu an `*.github.io` sertifikası gösteriliyor) | Bekle; sonra Adım 5 (Enforce HTTPS) |
 | `github.io` adresi `turanteam.tr`'ye yönleniyor | Custom domain kutusuna çıplak alan adı yazılmış | Adım 3: kutuya `preview.turanteam.tr` yaz |
