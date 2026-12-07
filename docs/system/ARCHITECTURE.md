@@ -238,7 +238,7 @@ VPS cut-over:
 | 2 | Subdomain | `preview.turanteam.tr` approved (`frontend/public/CNAME`) |
 | 3 | DNS | Managed in **Cloudflare**. Add `CNAME preview → turaniha26.github.io`, **DNS only** (grey cloud) until Pages issues the certificate |
 | 4 | Planka | The team holds the API token. Board IDs and list → status mapping are collected in phase 2; the token goes only in VPS env, never in the repo |
-| 5 | Roles R1–R4 | Not assigned yet and may change. Keep using codes |
+| 5 | Roles R1–R4 | **Answered 2026-12-07:** R1 Özgür Kağan Üstün, R2 Muhammet Slek, R3/R4 PR (pending recruitment). See § 12 |
 | 6 | Font | Space Grotesk (display) + IBM Plex Sans (body) + JetBrains Mono (figures) kept for now. Reason in `docs/design/DESIGN.md` |
 | 7 | Hero | Pre-rendered video in phase 1, **made by the team**. The site provides the slot (§ 7, item 6) |
 | 8 | Design tools | Use several, each in its own layer: see § 11 |
@@ -267,7 +267,14 @@ Notes:
 
 ## 12. Roles and plan
 
-Roles: **R1** infrastructure (repo, CI, deploy, DNS, Docker) · **R2** interface (React, routing, data layer) · **R3** design (tokens, `docs/design/DESIGN.md`, Illustrator assets, hero) · **R4** content (TR/EN copy, `content/*.json`, photos).
+| Role | Area | Person |
+|---|---|---|
+| **R1** | Infrastructure: repo, CI, deploy, DNS, Docker | Özgür Kağan Üstün |
+| **R2** | Interface: React, routing, data layer | Muhammet Slek |
+| **R3** | Design: tokens, `DESIGN.md`, Illustrator assets, hero | **PR** (pending recruitment) |
+| **R4** | Content: TR/EN copy, `content/*.json`, photos | **PR** (pending recruitment) |
+
+**PR** = pending recruitment: a member will be chosen later. Until then, R3 and R4 tasks are coordinated by R1.
 
 Order of work: repo/CI → tokens + `docs/design/DESIGN.md` → data adapter → hero → pages → quality gate → launch. The design system must be done before the hero, or the hero is built twice.
 
@@ -308,6 +315,11 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 ## 14. Implementation log
 
 Each change to the system's infrastructure is recorded here (newest first).
+
+### 2026-12-07 — H0 done, roles assigned
+
+- H0 ✅: TXT `_github-pages-challenge-turaniha26.turanteam.tr` is present on Cloudflare (verified from outside). Its guide moved to `docs/archive/GOREV-H0-ALAN-ADI-DOGRULAMA.md`.
+- H27 🟨: R1 Özgür Kağan Üstün, R2 Muhammet Slek, R3 and R4 **PR** (pending recruitment). Role tables in § 12 and `HUMAN-TASKS.md` are updated.
 
 ### 2026-12-07 — Task guides: guide while open, archive when done
 

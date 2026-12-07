@@ -29,8 +29,8 @@ Pick your role, click the first document in its row, then follow the links. Not 
 | `ai/` | `SKILLS.md` | Installed AI skills and when each one is used |
 | `guide/` | *(rule)* | Open-task guides `GOREV-<ID>-….md` live here and move to `archive/` when the task is done |
 | | `BASLANGIC-REHBERI.md` | Türkçe başlangıç rehberi: kavramlar, kurulum, içerik ekleme, sorun çözme |
-| | `GOREV-H0-ALAN-ADI-DOGRULAMA.md` | Açık görev H0'ın adım adım rehberi (Türkçe) |
 | | `TEST-RAPORU.md` | Türkçe test raporu: neler çalışıyor, Lighthouse puanları, hedefler, bekleyenler |
 | | `DOSYA-REHBERI.md` | Türkçe dosya rehberi: her dosya ne, kim dokunur, dokunursam ne olur |
 | `archive/` | `HANDOFF.md` | Original planning conversation (historical) |
+| | `GOREV-H0-ALAN-ADI-DOGRULAMA.md` | Finished task guide (H0): GitHub domain verification via TXT |
 | | `DNS-VE-YAYIN-REHBERI.md` | Finished task guide (H1–H5): GitHub Pages + Cloudflare setup; its error table is still useful |

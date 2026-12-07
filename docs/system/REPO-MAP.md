@@ -49,11 +49,11 @@ Start at `docs/README.md`. Naming rules: `docs/system/CONVENTIONS.md`.
 | `docs/ai/SKILLS.md` | Installed skills/plugins and their role per step | 📄 |
 | **`docs/guide/`** | *Turkish guides for beginners* | |
 | `docs/guide/BASLANGIC-REHBERI.md` | Start guide: concepts, setup, adding content, troubleshooting | 📄 |
-| `docs/guide/GOREV-H0-ALAN-ADI-DOGRULAMA.md` | Open-task guide for H0 (TXT domain verification) | 📄 Moves to `archive/` when H0 is done |
 | `docs/guide/TEST-RAPORU.md` | Latest test results in plain Turkish: checks, routes, Lighthouse scores vs targets, open items | 📄 Update after each test round |
 | `docs/guide/DOSYA-REHBERI.md` | Plain-language guide to every file, with "touch level" | 📄 Keep in step with this map |
 | **`docs/archive/`** | *Historical, read-only* | |
 | `docs/archive/HANDOFF.md` | Original planning conversation | 📄 |
+| `docs/archive/GOREV-H0-ALAN-ADI-DOGRULAMA.md` | Finished guide for H0 (TXT domain verification) | 📄 |
 | `docs/archive/DNS-VE-YAYIN-REHBERI.md` | Finished guide for H1–H5 (Pages + Cloudflare); error table kept for troubleshooting | 📄 |
 
 ## `packages/shared/` — data contract

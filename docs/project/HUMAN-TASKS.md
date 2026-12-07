@@ -2,7 +2,14 @@
 
 Work that only people on the team can do: access, accounts, real content and decisions. Claude cannot do these. The list is sorted by **priority**: do the top first. Tick an item when it is done and note the date.
 
-Roles: **R1** infrastructure · **R2** interface · **R3** design · **R4** content. Names are not assigned yet; use the codes.
+| Role | Area | Person |
+|---|---|---|
+| **R1** | Infrastructure: repo, CI, deploy, DNS, Docker | Özgür Kağan Üstün |
+| **R2** | Interface: React, routing, data layer | Muhammet Slek |
+| **R3** | Design: tokens, `DESIGN.md`, Illustrator assets, hero | **PR** (pending recruitment) |
+| **R4** | Content: TR/EN copy, `content/*.json`, photos | **PR** (pending recruitment) |
+
+**PR** = pending recruitment: a member will be chosen later. Until then, R3 and R4 tasks are coordinated by R1.
 
 Status: ⬜ open · 🟨 in progress · ✅ done · IDs (H1…H27) never change, even when the order does.
 
@@ -28,14 +35,14 @@ Do these in this order; each one needs the previous one.
 | 3 | H4 | First deploy | R1 | Automatic now: every push to `özgürünkurabiyedeposu` deploys. Only H1 (Source = **GitHub Actions**) is needed; then check ▶ Actions → "Deploy preview to GitHub Pages" is green and tell Claude | ✅ 2026-12-07: first deploy green (run 47888210411); site live over HTTP |
 | 4 | H5 | Enforce HTTPS | R1 | Settings → Pages → Enforce HTTPS, once the certificate is issued (minutes to an hour after H4) | ✅ 2026-12-07: Enforce HTTPS on; `http://` redirects 301 to `https://` |
 | — | H28 | ~~Make `özgürünkurabiyedeposu` the default branch~~ | Team | **Decided 2026-12-07: no.** `main` stays the default branch. Consequence: the repo front page on GitHub shows `main`'s README; share the branch link `github.com/turaniha26/turanweb/tree/özgürünkurabiyedeposu` with the team | ✖️ closed |
-| — | H0 | (Recommended) Verify `turanteam.tr` in GitHub account Pages settings with a TXT record | R1 | Step by step: [GOREV-H0-ALAN-ADI-DOGRULAMA.md](../guide/GOREV-H0-ALAN-ADI-DOGRULAMA.md) | ⬜ |
+| — | H0 | Verify `turanteam.tr` in GitHub account Pages settings with a TXT record | R1 (Özgür Kağan Üstün) | Guide (archived): [GOREV-H0-ALAN-ADI-DOGRULAMA.md](../archive/GOREV-H0-ALAN-ADI-DOGRULAMA.md) | ✅ 2026-12-07: TXT `_github-pages-challenge-turaniha26` present; do not delete |
 | — | H2 | Allow the work branch to deploy | R1 | Settings → Environments → `github-pages` → Deployment branches: No restriction | ✅ 2026-12-05 |
 
 ## 🟠 P1: High (design and content are waiting for these)
 
 | Order | # | Task | Owner | Where it goes / how | Status |
 |---|---|---|---|---|---|
-| 5 | H27 | Assign R1–R4 to people | Club | Every other task needs an owner. Update this file and `docs/system/ARCHITECTURE.md` § 12 | ⬜ |
+| 5 | H27 | Assign R1–R4 to people | Club | R1 Özgür Kağan Üstün, R2 Muhammet Slek, R3 and R4 **PR** (pending recruitment). Choose R3 and R4 later and update the role table above and `docs/system/ARCHITECTURE.md` § 12 | 🟨 2026-12-07: R1, R2 assigned; R3, R4 pending |
 | 6 | H7 | Brand colours (official palette) | R3 | Send hex/OKLCH values; Claude writes them into `docs/design/DESIGN.md` + `frontend/src/styles/tokens.css` | ⬜ |
 | 7 | H8 | Logo files | R3 | `frontend/public/brand/logo.svg`, `logo-mono.svg`, `favicon.svg`; Illustrator sources in `design/` | ⬜ |
 | 8 | H22 | KVKK / consent for students (minors) | Club advisor | Written consent for names and photos **before** H10. A short privacy note for the footer | ⬜ |

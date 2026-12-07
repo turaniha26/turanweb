@@ -13,7 +13,7 @@ Teknik ve daha ayrıntılı sürümü: `docs/system/REPO-MAP.md` (İngilizce).
 
 ## Ana klasör (en üst)
 
-| Dosya / klasör | Ne? | Kim dokunur? | Seviye |
+| Dosya / klasör | Ne? | Kim dokunur? (R1 Özgür Kağan Üstün · R2 Muhammet Slek · R3/R4 seçilecek) | Seviye |
 |---|---|---|---|
 | `README.md` | Repo'nun giriş sayfası, GitHub'da ilk görünen yazı. 🧭 tablosundaki tek tıkla açılan bağlantılarla fotoğraf yüklenir, içerik düzenlenir. Renkli klasör haritası da burada | Herkes okur | 🟡 |
 | `CLAUDE.md` | Yapay zekâ asistanı Claude'un bu projede uyduğu kurallar | R1 | 🔴 |
@@ -45,7 +45,6 @@ Teknik ve daha ayrıntılı sürümü: `docs/system/REPO-MAP.md` (İngilizce).
 | `docs/README.md` | Belgelerin dizini: "Ben şuyum, neyi okumalıyım?" | Herkes |
 | `docs/guide/BASLANGIC-REHBERI.md` | Yeni başlayanlar için adım adım rehber (Türkçe) | Çıraklar |
 | `docs/guide/DOSYA-REHBERI.md` | Bu dosya | Çıraklar |
-| `docs/guide/GOREV-H0-ALAN-ADI-DOGRULAMA.md` | Açık görev H0'ın adım adım rehberi. Görev bitince arşive taşınır | R1 |
 | `docs/guide/TEST-RAPORU.md` | Son kontrolün sonuçları: neler çalışıyor, hız ve erişilebilirlik puanları, hedefler | Herkes |
 | `docs/project/ROADMAP.md` | Haftalara göre iş planı | Herkes |
 | `docs/project/HUMAN-TASKS.md` | Sadece insanların yapabileceği işlerin listesi (H1–H27). Bir iş bitince işaretlenir | Herkes |
@@ -57,6 +56,7 @@ Teknik ve daha ayrıntılı sürümü: `docs/system/REPO-MAP.md` (İngilizce).
 | `docs/design/DESIGN-REFERENCES.md` | İlham alınan sitelerden çıkarılan özellikler (isimsiz) | R3 |
 | `docs/ai/SKILLS.md` | Claude'un kullandığı yapay zekâ araçları | R1 |
 | `docs/archive/HANDOFF.md` | İlk planlama konuşması. Eski kayıt, değiştirilmez | Merak eden |
+| `docs/archive/GOREV-H0-ALAN-ADI-DOGRULAMA.md` | Biten H0 görevinin rehberi (alan adı doğrulama). TXT kaydı silinmemeli | R1 |
 | `docs/archive/DNS-VE-YAYIN-REHBERI.md` | Biten yayın görevlerinin (H1–H5) rehberi. Yayın bozulursa hata tablosuna bakılır | R1 |
 
 ## `content/`: sitenin içeriği 🟢

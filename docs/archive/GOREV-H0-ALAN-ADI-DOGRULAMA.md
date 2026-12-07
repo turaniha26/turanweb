@@ -1,5 +1,7 @@
 # Görev H0: Alan Adını GitHub'da Doğrulamak
 
+> 🗄️ **Arşiv (7 Aralık 2026).** Görev tamamlandı: `turanteam.tr` GitHub'da doğrulandı. TXT kaydı `_github-pages-challenge-turaniha26` Cloudflare'de duruyor (dışarıdan kontrol edildi). **Bu kaydı silmeyin.**
+
 `turanteam.tr` alan adını GitHub'da `turaniha26` hesabına ait olarak doğrulamanın adım adım anlatımı. Görev bitince bu dosya `docs/archive/` klasörüne taşınır.
 
 | | |
@@ -8,7 +10,7 @@
 | **Öncelik** | İsteğe bağlı ama önerilir |
 | **Kim yapar?** | `turaniha26` hesabına giriş yapabilen biri + Cloudflare erişimi olan biri (R1) |
 | **Süre** | ~5 dakika (+ en fazla 10 dakika bekleme) |
-| **Durum** | ⬜ Açık |
+| **Durum** | ✅ Tamamlandı (7 Aralık 2026) |
 
 ---
 

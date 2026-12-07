@@ -1,6 +1,6 @@
 # Roadmap
 
-How the remaining weeks are built, how each step plugs into what already exists, and how we know it is done. Human-only steps are referenced by their ID in `docs/project/HUMAN-TASKS.md` (H1…H27). The overall order is in **Priority order** below. Binding decisions: `docs/system/ARCHITECTURE.md`.
+How the remaining weeks are built, how each step plugs into what already exists, and how we know it is done. Roles: R1 Özgür Kağan Üstün · R2 Muhammet Slek · R3, R4 PR (pending recruitment). Human-only steps are referenced by their ID in `docs/project/HUMAN-TASKS.md` (H1…H27). The overall order is in **Priority order** below. Binding decisions: `docs/system/ARCHITECTURE.md`.
 
 Every step follows the same loop:
 
@@ -34,7 +34,7 @@ One list for the whole team. Do the top first. **H…** are human tasks (`docs/p
 | 2 | ✅ | H3 Cloudflare `preview` → DNS only | R1 | Cloudflare access |
 | 3 | ✅ | H4 First deploy, then H5 Enforce HTTPS | R1 | 1, 2 |
 | 4 | ✅ | C1 Verify the live preview, update `TEST-RAPORU.md` (done 2026-12-07) | Claude | 3 |
-| 5 | 🟠 P1 | H27 Assign roles R1–R4 | Club | — |
+| 5 | 🟨 | H27 Assign roles: R1 Özgür Kağan Üstün, R2 Muhammet Slek ✅; R3, R4 PR (pending recruitment) | Club | — |
 | 6 | 🟠 P1 | H7 Brand colours, H8 logo | R3 | — |
 | 7 | 🟠 P1 | C2 Brand into tokens + contrast check (step 1.2) | Claude | 6 |
 | 8 | 🟠 P1 | H22 KVKK consent, then H9–H11 first content, H12 copy | Advisor, R4 | — |
