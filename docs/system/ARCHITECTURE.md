@@ -316,6 +316,14 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-07 — Logo and favicon uploaded (H8, partial)
+
+- The team added `frontend/public/brand/turan-logo.svg` (74 kB) and replaced `frontend/public/favicon.svg` (2.9 kB).
+- Checked: valid SVG, no scripts or event handlers or external links. The logo embeds one PNG as a data URI (the "N").
+- Rendered on light and dark: both are designed for dark backgrounds.
+- Open items for H8 are recorded in `docs/design/DESIGN.md` § Brand assets: a light-background variant, a cropped viewBox and a square favicon.
+- H7: colours extracted (red `#FF0000`, white); the official red is still to be confirmed.
+
 ### 2026-12-07 — H0 done, roles assigned
 
 - H0 ✅: TXT `_github-pages-challenge-turaniha26.turanteam.tr` is present on Cloudflare (verified from outside). Its guide moved to `docs/archive/GOREV-H0-ALAN-ADI-DOGRULAMA.md`.

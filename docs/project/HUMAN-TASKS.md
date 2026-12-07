@@ -43,8 +43,8 @@ Do these in this order; each one needs the previous one.
 | Order | # | Task | Owner | Where it goes / how | Status |
 |---|---|---|---|---|---|
 | 5 | H27 | Assign R1–R4 to people | Club | R1 Özgür Kağan Üstün, R2 Muhammet Slek, R3 and R4 **PR** (pending recruitment). Choose R3 and R4 later and update the role table above and `docs/system/ARCHITECTURE.md` § 12 | 🟨 2026-12-07: R1, R2 assigned; R3, R4 pending |
-| 6 | H7 | Brand colours (official palette) | R3 | Send hex/OKLCH values; Claude writes them into `docs/design/DESIGN.md` + `frontend/src/styles/tokens.css` | ⬜ |
-| 7 | H8 | Logo files | R3 | `frontend/public/brand/logo.svg`, `logo-mono.svg`, `favicon.svg`; Illustrator sources in `design/` | ⬜ |
+| 6 | H7 | Brand colours (official palette) | R3 | Send hex/OKLCH values; Claude writes them into `docs/design/DESIGN.md` + `frontend/src/styles/tokens.css` | 🟨 2026-12-07: from the logo: red `#FF0000` + white on dark. Confirm whether pure `#FF0000` is the official red |
+| 7 | H8 | Logo files | R3 | `frontend/public/brand/logo.svg`, `logo-mono.svg`, `favicon.svg`; Illustrator sources in `design/` | 🟨 2026-12-07: `brand/turan-logo.svg` and `favicon.svg` uploaded. Still needed: a version for light backgrounds (`logo-mono.svg`, dark text), a cropped viewBox, and a square favicon readable at 16 px (see `docs/design/DESIGN.md` § Brand assets) |
 | 8 | H22 | KVKK / consent for students (minors) | Club advisor | Written consent for names and photos **before** H10. A short privacy note for the footer | ⬜ |
 | 9 | H9 | First projects / aircraft | R4 | `content/projects/index.json` (example in `README.md`). Photos in `frontend/public/images/projects/` | ⬜ |
 | 10 | H10 | Team members | R4 | `content/team/index.json`, only with H22 consent. No e-mail or phone. Photos in `frontend/public/images/team/` | ⬜ after H22 |
