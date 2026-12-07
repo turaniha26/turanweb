@@ -182,6 +182,9 @@ TXT kaydı silinmemeli; doğrulama onunla devam eder.
 | Gördüğün | Anlamı | Çözüm |
 |---|---|---|
 | Actions'ta **"pages build and deployment"** adlı çalışmalar görünüyor | Pages kaynağı (Source) yanlışlıkla **Deploy from a branch** seçilmiş. Bu mod siteyi derlemez, repo dosyalarını olduğu gibi yayınlar | Adım 1: Source → **GitHub Actions** |
+| Adreste site yerine **README yazıları** görünüyor ("Ne yapmak istiyorsun?" tablosu, başlıkta "turanweb") | GitHub, repo dosyalarını Jekyll ile sayfaya çevirip yayınlıyor; bizim derlenmiş siteyi değil. Source hâlâ **Deploy from a branch** | Adım 1: Source → **GitHub Actions**, sonra Adım 4 |
+| `turaniha26.github.io` "Merhaba" yazıyor | O adres **ayrı bir repo** (`turaniha26.github.io` adlı kullanıcı sitesi), bizim siteyle ilgisi yok | Bir şey yapma. Bizim site `preview.turanteam.tr`'de açılacak |
+| Tarayıcı "Bağlantınız gizli değil" diyor | GitHub sertifikayı henüz çıkarmadı (şu an `*.github.io` sertifikası gösteriliyor) | Bekle; sonra Adım 5 (Enforce HTTPS) |
 | `github.io` adresi `turanteam.tr`'ye yönleniyor | Custom domain kutusuna çıplak alan adı yazılmış | Adım 3: kutuya `preview.turanteam.tr` yaz |
 | **Error 525** (Cloudflare sayfası) | Bulut hâlâ turuncu (proxy açık) | Adım 2: Proxy status → DNS only |
 | **"DNS check unsuccessful"** | GitHub, `preview` kaydını kendine yönlenmiş göremiyor | Target `turaniha26.github.io` mı? Bulut gri mi? 10 dk bekle |

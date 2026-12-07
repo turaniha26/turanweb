@@ -19,7 +19,7 @@ Sitenin ve repo'nun şu an ne kadar çalıştığını gösteren son kontrolün 
 | Hız: bilgisayarda | ✅ | 100/100 |
 | Hız: telefonda | ⚠️ | 82–85/100. Hedef 90. Planlı çözüm 4. haftada |
 | Güvenlik açığı taraması | ✅ | Kullanılan kütüphanelerde bilinen açık yok |
-| Sitenin internette yayında olması | ⏳ | GitHub Pages ve Cloudflare ayarları bekleniyor |
+| Sitenin internette yayında olması | ⏳ | DNS tamam; GitHub Pages kaynağı ve ilk yayın bekleniyor (§ 5b) |
 
 Not: Sitede henüz tasarım ve gerçek içerik yok; bunlar bilerek bekletiliyor. Bu testler sitenin **altyapısının** sağlam olduğunu gösteriyor. Puanlar tasarım ve içerik eklendikçe yeniden ölçülecek.
 
@@ -125,13 +125,26 @@ Google'ın ücretsiz test aracı. Bir sayfayı açar ve dört konuda 0–100 ara
 | Gizli bilgi | Repo'da şifre, token ya da e-posta var mı? | ✅ Yok; ekip kayıtlarında e-posta alanı bile yok |
 | İlham siteleri | Repo'da adları ya da adresleri geçiyor mu? | ✅ Geçmiyor; liste sadece yerel bilgisayarda |
 
+## 5b. Canlı adres kontrolü (7 Aralık 2026)
+
+| Kontrol | Sonuç | Durum |
+|---|---|---|
+| Cloudflare `preview` kaydı | `CNAME` → `turaniha26.github.io`, DNS only; GitHub IP'leri dönüyor | ✅ |
+| `http://preview.turanteam.tr` açılıyor mu? | Açılıyor, sunucu GitHub | ✅ |
+| Açılan şey bizim site mi? | **Hayır.** README dosyası Jekyll ile sayfaya çevrilmiş halde görünüyor. Derlenmiş React sitesi değil | ❌ |
+| `https://` (kilit simgesi) | Sertifika henüz yok; tarayıcı uyarı verir | ⏳ |
+| `turaniha26.github.io` → "Merhaba" | Ayrı bir repo (kullanıcı sitesi), bizim siteyle ilgisi yok | ℹ️ |
+| Bizim yayın iş akışı ("Deploy preview") | Henüz hiç çalışmamış | ⏳ |
+
+Çözüm: GitHub → Settings → Pages → Source: **GitHub Actions**, sonra Actions → "Deploy preview" → Run workflow. Ayrıntılar: [DNS ve Yayın Rehberi](DNS-VE-YAYIN-REHBERI.md).
+
 ## 6. Çalışmayan / bekleyen
 
 Öncelik sırasına göre tam liste: `docs/project/ROADMAP.md` → "Priority order".
 
 | Konu | Durum | Neden? | Kim çözer? |
 |---|---|---|---|
-| `preview.turanteam.tr` açılmıyor | ⏳ Cloudflare hata 525 veriyor | Cloudflare kaydı "proxy" modunda; GitHub sertifika veremiyor | R1: `docs/project/HUMAN-TASKS.md` H3 |
+| `preview.turanteam.tr` site yerine README gösteriyor | ❌ | Pages kaynağı "Deploy from a branch"; DNS artık doğru ✅ | R1: H1 (Source → GitHub Actions), H4 |
 | GitHub Pages | ⏳ Kapalı görünüyor | Settings → Pages ayarı seçilmemiş ya da kaydedilmemiş | R1: H1 |
 | İlk yayın | ⏳ | Yukarıdaki ikisinden sonra | R1: H4, sonra Claude kontrol eder |
 | Tasarım ve içerik | ⏳ Bilerek bekliyor | Marka renkleri, logo ve gerçek içerik gelmeden tasarım yapılmıyor | R3, R4: H7–H13 |

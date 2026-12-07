@@ -309,6 +309,20 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-07 — Third check: DNS done, Pages source still wrong
+
+| Check | Result |
+|---|---|
+| Cloudflare `preview` | ✅ `CNAME turaniha26.github.io`, DNS only; resolves to GitHub 185.199.108–111.153 (H3 done) |
+| `http://preview.turanteam.tr` | 200 from GitHub, but the content is **the README rendered by Jekyll 3.10** (title "✈️ TURAN İHA Kulübü Web Sitesi \| turanweb"), not the React build (no `#root`, no `/assets/index-*.js`) |
+| `https://preview.turanteam.tr` | Certificate is still `*.github.io`; not issued for the custom domain yet |
+| Our deploy workflow | Never run; only "pages build and deployment" (branch mode) runs exist |
+| `turaniha26.github.io` → "Merhaba" | A separate user-site repo, unrelated to this project |
+| `turaniha26.github.io/turanweb/` | Still redirects to `turanteam.tr` (old value or cache); the root `CNAME` file in the branch still says `turanteam.tr` |
+| `main` | Unchanged since `349cc59 Create CNAME` |
+
+Remaining: H1 (Source → GitHub Actions; domain `preview.turanteam.tr`), H4 (run deploy), H5 (HTTPS). After that, remove the root `CNAME` from the work branch. Docs updated: `HUMAN-TASKS.md`, `TEST-RAPORU.md` § 5b, the guide's error table.
+
 ### 2026-12-07 — Second DNS / Actions check
 
 | Check | Result | Needed |
