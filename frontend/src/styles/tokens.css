@@ -21,11 +21,11 @@
   --color-signal-text: #d00000;
   --color-signal-contrast: #ffffff;
   --color-focus: #0057ff;
-  /* Inverted band (always dark, used by the hero) */
-  --color-band-bg: #0a0a0a;
-  --color-band-text: #ffffff;
-  --color-band-muted: #a3a3a3;
-  --color-band-line: #2a2a2a;
+  /* Hero band: white on the light theme, near-black on the dark theme */
+  --color-band-bg: #ffffff;
+  --color-band-text: #0a0a0a;
+  --color-band-muted: #5c5c5c;
+  --color-band-line: #dcdcdc;
 
   /* Type families */
   --font-display: 'Space Grotesk', system-ui, sans-serif;
@@ -80,6 +80,8 @@
   --color-signal-text: #ff4d4d;
   --color-focus: #6ea8ff;
   --color-band-bg: #161616;
+  --color-band-text: #ffffff;
+  --color-band-muted: #a3a3a3;
   --color-band-line: #2e2e2e;
   color-scheme: dark;
 }
@@ -96,6 +98,8 @@
     --color-signal-text: #ff4d4d;
     --color-focus: #6ea8ff;
     --color-band-bg: #161616;
+    --color-band-text: #ffffff;
+    --color-band-muted: #a3a3a3;
     --color-band-line: #2e2e2e;
     color-scheme: dark;
   }

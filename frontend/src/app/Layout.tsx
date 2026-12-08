@@ -36,14 +36,13 @@ export function Layout({ lang }: { lang: Language }) {
                     <NavLink to={localizedPath(lang, `/${key}`)} end={key === ''}>{t(`nav.${key || 'home'}`)}</NavLink>
                   </li>
                 ))}
-                <li>
-                  <LangToggle lang={lang} />
-                </li>
-                <li>
-                  <ThemeToggle />
-                </li>
               </ul>
             </nav>
+            {/* Controls keep a fixed place: they never sit in the wrapping menu, so switching language moves nothing */}
+            <div className={styles.controls}>
+              <LangToggle lang={lang} />
+              <ThemeToggle />
+            </div>
           </div>
         </Container>
       </header>

@@ -9,6 +9,7 @@
   min-height: min(88svh, 52rem);
   margin-inline: calc(50% - 50vw); margin-block-start: calc(var(--space-12) * -1);
   background: var(--color-band-bg); color: var(--color-band-text);
+  border-block-end: 1px solid var(--color-band-line);
   --color-line-strong: var(--color-band-muted);
 }
 .heroVideo { position: relative; display: grid; margin: var(--space-4); min-height: 14rem; }

@@ -21,7 +21,7 @@ The source of truth for every visual decision. If a decision is missing, add it 
 
 Palette (official red confirmed): **red `#FF0000`**, **black `#0A0A0A`**, **white**, neutral greys. Red is the only signal colour.
 - Pure red is for marks, large type and fills. Small red text uses `--color-signal-text` (`#D00000` on light, `#FF4D4D` on dark) so it passes AA.
-- Two themes: light (default) and dark. The theme follows the system setting until the visitor uses the header toggle; the choice is stored in `localStorage` and applied before first paint (`index.html`).
+- Two themes: light (default) and dark. The hero band follows the theme: white on light, near-black on dark. The theme follows the system setting until the visitor uses the header toggle; the choice is stored in `localStorage` and applied before first paint (`index.html`).
 - `Logo.tsx` swaps the wordmark file per theme.
 
 ## Type

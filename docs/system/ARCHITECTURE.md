@@ -316,6 +316,14 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-08 — White hero in light mode, stable header controls
+
+- `--color-band-*` tokens: the hero is white with black text on the light theme and stays dark on the dark theme.
+- **Header:** the TR/EN and theme controls moved out of the wrapping menu into a fixed `.controls` slot.
+  - Phone: logo and controls on row 1; the menu on row 2 as one sideways-scrolling line, which no longer wraps by word length.
+  - Desktop: logo, menu, controls.
+  - `ThemeToggle` has a fixed minimum width, so switching language moves nothing.
+
 ### 2026-12-08 — English mode fully English
 
 - Placeholder labels on Home, PagePlan and Slot were Turkish-only.

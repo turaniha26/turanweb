@@ -4,6 +4,8 @@
   align-items: center;
   gap: var(--space-2);
   min-height: 2.5rem;
+  min-width: 5.5rem;
+  justify-content: center;
   padding-inline: var(--space-3);
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
@@ -15,4 +17,4 @@
 .toggle:hover { border-color: var(--color-line-strong); }
 .toggle:active { transform: translateY(1px); }
 .label { font-size: var(--text-sm); }
-@media (max-width: 40rem) { .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 40rem) { .toggle { min-width: 2.5rem; } .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
