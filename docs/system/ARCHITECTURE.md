@@ -316,6 +316,12 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-08 — Home layout plan with labelled slots
+
+- `Home.tsx` now shows the planned layout: hero (video + title + text 1 + button), then 01 facts, 02 about, 03 projects, 04 timeline, 05 sponsors and 06 contact.
+- Every missing item is a dashed `Slot` box (VİDEO / GÖRSEL / METİN) until the real content arrives.
+- The favicon link has `?v=2` so browsers drop the cached old icon.
+
 ### 2026-12-08 — Brand palette and themes (week 2 start)
 
 - New brand files from the team (via `main`, commit `48c0aa4`) are pulled into the work branch.

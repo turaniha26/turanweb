@@ -1,0 +1,10 @@
+/* Styles for Slot.tsx: dashed, clearly temporary placeholder boxes. */
+.slot {
+  display: flex; flex-direction: column; justify-content: center; gap: var(--space-2);
+  padding: var(--space-4); border: 2px dashed var(--color-line-strong); border-radius: var(--radius);
+  font-family: var(--font-mono); color: inherit;
+}
+.video, .image { min-height: 10rem; align-items: center; text-align: center; }
+.tag { font-size: var(--text-sm); font-weight: 700; color: var(--color-signal-text); letter-spacing: 0.08em; }
+.label { font-size: var(--text-base); }
+.note { font-size: var(--text-sm); opacity: 0.7; }
