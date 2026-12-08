@@ -51,7 +51,7 @@ Do these in this order; each one needs the previous one.
 | 11 | H11 | History and results, each with a source | R4 | `content/history/index.json`, `source` field filled in (three facts rule) | ⬜ |
 | 12 | H12 | TR and EN copy: home intro, about, page intros | R4 | Send the text; Claude places it in `frontend/src/lib/i18n/locales/` | ⬜ |
 | 13 | H13 | Hero video | R3 | `frontend/public/media/hero/`: `hero.webm` + `hero.mp4` + `hero-poster.avif`, **< 2 MB in total**, silent loop, 16:9, ~6–10 s. CI rejects files that are too large | ⬜ |
-| 14 | H15 | How students join | R4 / club advisor | Decide the channel (form, e-mail, Instagram DM) so the site can link to it | ⬜ |
+| 14 | H15 | ~~How students join~~ | — | **Decided 2026-12-08:** no open application; the club selects its members. The site has no "join" action | ✖️ closed |
 
 ## 🟡 P2: Medium (before the public launch)
 
@@ -77,6 +77,22 @@ Do these in this order; each one needs the previous one.
 | 27 | H6 | Install the Claude GitHub App (optional) | R1 (repo admin) | `/install-github-app` failed with "Couldn't access repository". Install the app from GitHub as the repo admin and follow the claude-code-action manual setup guide (`docs/setup.md` in that repo) | ⬜ optional |
 | 28 | H29 | Choose the final fonts | R1 → R3 when assigned | Current fonts (Space Grotesk, IBM Plex Sans, JetBrains Mono) are temporary. Send the font names (and licence: must be free for web, e.g. OFL). Claude swaps them in `frontend/src/styles/global.css` and `tokens.css` (`--font-*`); nothing else changes | ⬜ later |
 | 29 | H30 | Team list: ~40 members + alumni | R4 (PR, pending) / R1 | For each person: name, department (mechanical / electronics / software / design / pr), role, lead yes/no, photo with consent. Alumni: graduation year. Plus the advisor teacher and the team captain. No e-mail or phone | ⬜ |
+
+### Site additions and member platform (planned 2026-12-08; plan in `docs/project/ROADMAP.md` § Phase 1+ and § Phase 3)
+
+| Order | # | Task | Owner | Notes | Status |
+|---|---|---|---|---|---|
+| 30 | H31 | Sponsorship deck (PDF) | R4 (PR) + R3 | Who we are, what sponsors get, contact. Put it in `frontend/public/files/sponsorluk-dosyasi.pdf`, under 5 MB | ⬜ |
+| 31 | H32 | Results with sources | R4 | Year, competition, placement and a link to the official results list for each result. Goes into `content/history/` | ⬜ |
+| 32 | H33 | Next competition and date | R1 | Name, date and official link, used for the countdown. Optional | ⬜ optional |
+| 33 | H34 | Press links | R4 | Links to news articles about the team. Optional | ⬜ optional |
+| 34 | H35 | First news / blog posts | R4 + departments | 2–3 posts to start (competition diary, "how we built it"). Can be adapted from Instagram posts | ⬜ |
+| 35 | H36 | Panel roles and permissions | R1 + advisor | Confirm the role list: admin, advisor, department lead, member, alumni. Decide who approves what | ⬜ before phase 2 |
+| 36 | H37 | KVKK rules for member data | Club advisor | What the member platform may store, for how long, and who sees it. No phone numbers or addresses of minors. Photo consent is recorded per person | ⬜ before phase 2 |
+| 37 | H38 | Choose the first member apps | Team | Recommended first: tasks (Planka), announcements, calendar. Confirm or change the order in ROADMAP § Phase 3 | ⬜ |
+| 38 | H39 | Inventory starting list | Electronics + Mechanical leads | Parts (motors, batteries, boards…): name, quantity, who has it. A spreadsheet is fine; Claude imports it | ⬜ phase 3 |
+| 39 | H40 | Knowledge base starting documents | Department leads | Assembly guides, software setup, competition rules: existing files or notes | ⬜ phase 3 |
+| 40 | H41 | Alumni contact consent | R4 (PR) | Which alumni agree to be listed and contacted for mentoring | ⬜ phase 3 |
 
 ---
 

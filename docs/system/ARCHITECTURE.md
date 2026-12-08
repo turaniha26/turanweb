@@ -316,6 +316,14 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-08 — Plan: site additions, panel content management, member apps
+
+The plan only; no code yet.
+- **`ROADMAP.md`**: new § Phase 1+ (steps 3.7–3.11: results ledger, sponsorship page and PDF, news/blog, countdown, press), new Phase 2 steps 5.10–5.13 (roles, content editor, media library, approval and audit log) and new § Phase 3 member apps 6.1–6.8 (tasks, announcements, calendar, inventory, flight log, knowledge base, attendance, alumni). Priority rows 24–28 were added.
+- **`HUMAN-TASKS.md`**: H31–H41 added. H15 is closed (no open application).
+- **Planned data models** (to be added to § 5 when built): `Announcement`, `Event`, `Item`, `Loan`, `FlightLog`, `Doc`, `Attendance`, `AuditLog`, `NewsPost`. `User.role` gains `advisor`, `lead` and `alumni`.
+- Every member app lives in `features/panel/` and stays out of phase 1 builds (`VITE_ENABLE_PANEL=false`).
+
 ### 2026-12-08 — Team page for ~40 members, 5 departments, alumni; equal-height slots
 
 - **Schema** (`packages/shared/src/team.ts`): added `department` (enum `mechanical | electronics | software | design | pr`), `lead` and `graduationYear`. Alumni are `active: false` plus `graduationYear`.

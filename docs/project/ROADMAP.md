@@ -1,6 +1,6 @@
 # Roadmap
 
-How the remaining weeks are built, how each step plugs into what already exists, and how we know it is done. Roles: R1 Özgür Kağan Üstün · R2 Muhammet Slek · R3, R4 PR (pending recruitment). Human-only steps are referenced by their ID in `docs/project/HUMAN-TASKS.md` (H1…H27). The overall order is in **Priority order** below. Binding decisions: `docs/system/ARCHITECTURE.md`.
+How the remaining weeks are built, how each step plugs into what already exists, and how we know it is done. Roles: R1 Özgür Kağan Üstün · R2 Muhammet Slek · R3, R4 PR (pending recruitment). Human-only steps are referenced by their ID in `docs/project/HUMAN-TASKS.md` (H1…H41). The overall order is in **Priority order** below. Binding decisions: `docs/system/ARCHITECTURE.md`.
 
 Every step follows the same loop:
 
@@ -42,7 +42,7 @@ One list for the whole team. Do the top first. **H…** are human tasks (`docs/p
 | 10 | 🟠 P1 | C4 Design system pass (step 2.1) | Claude, R3 approves | 7 |
 | 11 | 🟠 P1 | H13 Hero video | R3 | 10 (so it matches the design) |
 | 12 | 🟠 P1 | C5 Hero + home sections + review (steps 2.2–2.5) | Claude | 9, 10, 11 |
-| 13 | 🟠 P1 | H15 How students join | R4, advisor | — |
+| 13 | ✖️ | ~~H15 How students join~~: closed, members are selected by the club | — | — |
 | 14 | 🟡 P2 | H17 Approve the design direction | Team | 12 |
 | 15 | 🟡 P2 | C6 Content pages, language polish, responsive pass (week 3) | Claude | 14 |
 | 16 | 🟡 P2 | C7 Performance ≥ 90 with prerendering (step 4.1) | Claude | 15 |
@@ -53,6 +53,11 @@ One list for the whole team. Do the top first. **H…** are human tasks (`docs/p
 | 21 | 🟢 P3 | H16 Sponsors, when ready | R4 | — |
 | 22 | 🟢 P3 | Phase 2: H23 VPS, H24 Planka, then C9 backend/panel (steps 5.1–5.9), H26 admin, H25 DNS cut-over | R1, Claude | 20 |
 | 23 | 🟢 P3 | H6 Claude GitHub App (optional) | R1 | — |
+| 24 | 🟡 P2 | H31 sponsorship deck, H32 results → C10 site additions (steps 3.7–3.9) | R4, Claude | 15 |
+| 25 | 🟢 P3 | H35 roles, H37 KVKK rules for member data | R1, advisor | before 22 |
+| 26 | 🟢 P3 | C11 panel content management (steps 5.10–5.13) | Claude | 22 |
+| 27 | 🟢 P3 | H38 choose first member apps → C12 member apps, first wave (steps 6.1–6.3) | Team, Claude | 26 |
+| 28 | 🟢 P3 | H39–H41 → C13 member apps, second wave (steps 6.4–6.8) | Leads, Claude | 27 |
 
 Rows 1–4 and 5–13 can run in parallel: content and brand work does not have to wait for the deploy.
 
@@ -89,6 +94,16 @@ Tools (see `docs/system/ARCHITECTURE.md` § 11): `brutalist-industrial` pack for
 | 3.5 Optional signature | Boot-log intro or countdown (`docs/design/DESIGN-REFERENCES.md`) | Claude, if R3 approves | ≤ 1.5 s, skippable, once per session, off under reduced motion |
 | 3.6 Deploy on every push? | `deploy-pages.yml` trigger | Team decides (H21) | Trigger documented in ARCHITECTURE § 9 |
 
+### Phase 1+ — site additions (weeks 3–4, static, no server)
+
+| Step | Integrates with | Who | Done when |
+|---|---|---|---|
+| 3.7 Results ledger | `content/history/` (`source` link required), Home "Sonuçlar" table, History page | Claude + H32 | Every result has year, competition, placement and an official link |
+| 3.8 Sponsorship page + PDF | `pages/Sponsors.tsx`, `public/files/` | Claude + H31 | Tiers, "why support us" (real outcomes only), download link, contact |
+| 3.9 News / blog | New `content/news/` + `newsPost` schema in `packages/shared`, `pages/News.tsx`, `NewsPost.tsx`, sitemap | Claude + H35 | List + detail pages in TR/EN; dates; category tags |
+| 3.10 Countdown (optional) | Small component on Home, data in `content/meta` | Claude + H33 | Shows the next competition; hides itself after the date |
+| 3.11 Press (optional) | `content/press/` list on History or Sponsors | Claude + H34 | Each item links to the source |
+
 ## Week 4 — quality gates and launch
 
 | Step | Integrates with | Who | Done when |
@@ -114,6 +129,32 @@ Tools (see `docs/system/ARCHITECTURE.md` § 11): `brutalist-industrial` pack for
 | 5.7 Agenda + .ics | `/api/agenda`, `/api/agenda.ics` | Claude | Calendar subscribes in Google/Apple Calendar |
 | 5.8 Planka read-only | `backend/src/services/planka.ts`, 60 s cache, `TaskListMap` | Claude + H24 | Tasks show with deep links; token only in server env |
 | 5.9 Ops | Nightly `pg_dump`, SSH deploy step in a workflow, H25 DNS cut-over | Claude + R1 | Backup restore tested once; `turanteam.tr` on the VPS, `preview.` stays |
+
+### Phase 2 — panel content management (week 8)
+
+| Step | Integrates with | Who | Done when |
+|---|---|---|---|
+| 5.10 Roles and permissions | `User.role` (admin, advisor, lead, member, alumni) + department; route guards in the API | Claude + H35 | Each API route checks role; tests for allow/deny |
+| 5.11 Content editor | Panel forms for projects, members, alumni, results, sponsors, news; the same Zod schemas validate | Claude | Editing in the panel replaces editing JSON; the public site reads the API |
+| 5.12 Media library | Upload → resize → WebP/AVIF; "photo consent recorded" checkbox per person | Claude + H37 | Images under the size budget; no photo of a member without consent |
+| 5.13 Draft → approve → publish, audit log | `status` on content, `AuditLog` table | Claude | A lead approves; every change is logged with who and when |
+
+## Phase 3 — member apps (weeks 9+)
+
+Signed-in members only, inside the panel (`frontend/src/features/panel/`), never in the public build. Order set by H38; recommended order below.
+
+| Step | App | What it does | Data | Who |
+|---|---|---|---|---|
+| 6.1 | **Tasks** | Department boards from Planka; "assigned to me" view | Planka read-only (step 5.8) | Claude + H24 |
+| 6.2 | **Announcements** | Management → whole team or one department; read receipts optional | `Announcement` table | Claude |
+| 6.3 | **Calendar** | Meetings, workshop hours, competition deadlines; `.ics` feed | `Event` table (extends step 5.7) | Claude |
+| 6.4 | **Inventory** | Parts: name, quantity, location, who has it, condition; check out / return | `Item`, `Loan` tables | Claude + H39 |
+| 6.5 | **Flight and test log** | Date, aircraft, pilot, duration, weather, issues, files | `FlightLog` table, files in media library | Claude |
+| 6.6 | **Knowledge base** | Assembly guides, software setup, rules; search; per department | `Doc` table (Markdown) | Claude + H40 |
+| 6.7 | **Attendance** | Workshop and meeting attendance; report for the advisor | `Attendance` table | Claude |
+| 6.8 | **Alumni network** | Alumni who opted in; mentoring volunteers | `User.role = alumni` + consent flags | Claude + H41 |
+
+Rules for every member app: KVKK rules from H37 apply; no phone numbers or addresses of minors; every list has an empty state; TR + EN; keyboard accessible; role checks on the server, not only in the UI.
 
 ---
 
