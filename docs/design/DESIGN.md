@@ -25,6 +25,8 @@ Palette (official red confirmed): **red `#FF0000`**, **black `#0A0A0A`**, **whit
 - `Logo.tsx` swaps the wordmark file per theme.
 
 ## Type
+
+> ⚠️ **Fonts are temporary (2026-12-08).** The team will choose final fonts later (task H29). Always use the `--font-display`, `--font-body` and `--font-mono` tokens, never a font name in a component, so the swap stays a two-file change.
 | Role | Font | Use |
 |---|---|---|
 | Display | Space Grotesk 500/700 | Headings |

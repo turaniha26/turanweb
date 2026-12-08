@@ -1,0 +1,16 @@
+/* Styles for LangToggle.tsx: two-slot switch, the red thumb slides under the active language. */
+.toggle {
+  position: relative; display: inline-grid; grid-template-columns: 1fr 1fr;
+  min-height: 2.5rem; min-width: 5.5rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius);
+  font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 700; text-decoration: none; color: var(--color-text);
+}
+.thumb {
+  position: absolute; inset: 2px auto 2px 2px; width: calc(50% - 2px);
+  background: var(--color-signal); border-radius: 1px;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+.toggle[data-pos='en'] .thumb { transform: translateX(100%); }
+.opt { position: relative; display: grid; place-items: center; padding-inline: var(--space-2); transition: color var(--duration-base) var(--ease-out); }
+.opt[data-active='true'] { color: var(--color-signal-contrast); }
+.toggle:hover { border-color: var(--color-signal); }
+@media (prefers-reduced-motion: reduce) { .thumb, .opt { transition: none; } }

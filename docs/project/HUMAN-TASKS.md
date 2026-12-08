@@ -75,6 +75,7 @@ Do these in this order; each one needs the previous one.
 | 25 | H26 | First admin account | R1 | Created on the server with the seed script; invites are sent from the panel after that | ⬜ after H23 |
 | 26 | H25 | DNS cut-over | R1 (Cloudflare) | Apex `turanteam.tr` → VPS IP; `preview.` stays on Pages as staging | ⬜ last step of phase 2 |
 | 27 | H6 | Install the Claude GitHub App (optional) | R1 (repo admin) | `/install-github-app` failed with "Couldn't access repository". Install the app from GitHub as the repo admin and follow the claude-code-action manual setup guide (`docs/setup.md` in that repo) | ⬜ optional |
+| 28 | H29 | Choose the final fonts | R1 → R3 when assigned | Current fonts (Space Grotesk, IBM Plex Sans, JetBrains Mono) are temporary. Send the font names (and licence: must be free for web, e.g. OFL). Claude swaps them in `frontend/src/styles/global.css` and `tokens.css` (`--font-*`); nothing else changes | ⬜ later |
 
 ---
 

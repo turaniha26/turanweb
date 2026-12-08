@@ -5,6 +5,7 @@ import { localizedPath, useLang } from '../app/paths';
 import { QueryState } from '../components/QueryState';
 import { useProjects } from '../lib/data/hooks';
 import { useLocalized } from '../lib/i18n/useLocalized';
+import { PagePlan } from '../components/PagePlan';
 import { useDocumentMeta } from '../lib/seo/useDocumentMeta';
 
 export default function Projects() {
@@ -27,6 +28,15 @@ export default function Projects() {
           </ul>
         )}
       </QueryState>
+      {/* TODO(content): remove the plan when this page's content exists */}
+      <PagePlan
+        items={[
+        { kind: 'text', label: 'METİN: projeler sayfası giriş cümlesi', wide: true },
+        { kind: 'image', label: 'PROJE KARTI: fotoğraf', ratio: '4 / 3' },
+        { kind: 'text', label: 'PROJE KARTI: ad · durum (fikir / prototip / uçtu) · yarışma ve yıl · özellik etiketleri' },
+        { kind: 'text', label: 'FİLTRE: duruma göre süzme (içerik 4+ proje olunca)', wide: true },
+      ]}
+      />
     </>
   );
 }

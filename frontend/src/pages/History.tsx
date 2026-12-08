@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { QueryState } from '../components/QueryState';
 import { useHistory } from '../lib/data/hooks';
 import { useLocalized } from '../lib/i18n/useLocalized';
+import { PagePlan } from '../components/PagePlan';
 import { useDocumentMeta } from '../lib/seo/useDocumentMeta';
 
 export default function History() {
@@ -25,6 +26,15 @@ export default function History() {
           </ol>
         )}
       </QueryState>
+      {/* TODO(content): remove the plan when this page's content exists */}
+      <PagePlan
+        items={[
+        { kind: 'text', label: 'METİN: kuruluş hikâyesi (kısa paragraf)', wide: true },
+        { kind: 'text', label: 'ZAMAN ÇİZELGESİ: tarih + olay + kaynak bağlantısı', note: 'content/history/index.json', wide: true },
+        { kind: 'image', label: 'GÖRSEL: olaylara ait fotoğraflar', ratio: '4 / 3' },
+        { kind: 'text', label: 'TABLO: yarışma sonuçları (yıl · yarışma · derece · resmi liste)' },
+      ]}
+      />
     </>
   );
 }

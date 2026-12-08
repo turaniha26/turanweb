@@ -136,6 +136,8 @@ Run with Node 24 directly (TypeScript type stripping, no build step).
 | `components/QueryState.tsx` | Loading / error / empty states | 🌐 All list pages |
 | `components/Logo.*` | Club wordmark; swaps black/white file per theme | 🌐 Header |
 | `components/ThemeToggle.*` | Light/dark switch, remembers the choice | 🌐 Header, all pages |
+| `components/LangToggle.*` | TR/EN switch with sliding thumb | 🌐 Header |
+| `components/PagePlan.*` | Temporary "page plan" block of Slot boxes | 🌐 Inner pages (temporary) |
 | `components/Slot.*` | Temporary labelled box (VİDEO / GÖRSEL / METİN) marking where content goes; removed as content arrives | 🌐 Home (temporary) |
 | `features/` | (empty) Hero, project grid, team strip, … from week 2 | 🌐 |
 | `lib/data/types.ts` | `DataSource` interface | 🧪 Both adapters must match |

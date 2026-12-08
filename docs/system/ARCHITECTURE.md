@@ -316,6 +316,14 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-08 — TR/EN toggle, Home tab, page plans, fonts marked temporary
+
+- `LangToggle.tsx`: a "TR | EN" switch with a red thumb that slides to the new language. The previous language is kept in `sessionStorage`, so the slide plays after the route change. Respects reduced motion.
+- The navigation now has a Home / Ana sayfa tab (`end` match).
+- `PagePlan.tsx`: Projects, ProjectDetail, Team, History and Sponsors show a "Sayfa planı" block of labelled Slot boxes under their real data. Existing data rendering is unchanged.
+- `ThemeToggle` reads the theme on first render (lint fix).
+- Fonts are temporary: new task H29. The swap is limited to the `--font-*` tokens and the imports in `global.css`.
+
 ### 2026-12-08 — Home layout redesign: less repetitive
 
 - Sections now have different structures, following the traits in `DESIGN-REFERENCES.md`:

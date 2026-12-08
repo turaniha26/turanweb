@@ -1,21 +1,20 @@
 // Page frame shown on every page: skip link, header with menu and language switch, footer.
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, NavLink, Outlet, useLocation } from 'react-router';
+import { Link, NavLink, Outlet } from 'react-router';
 import { Container } from '../components/Container';
+import { LangToggle } from '../components/LangToggle';
 import { Logo } from '../components/Logo';
 import { ThemeToggle } from '../components/ThemeToggle';
 import type { Language } from '../lib/i18n';
-import { localizedPath, switchLanguagePath } from './paths';
+import { localizedPath } from './paths';
 import styles from './Layout.module.css';
 
-const NAV = ['projects', 'team', 'history', 'sponsors'] as const;
+const NAV = ['', 'projects', 'team', 'history', 'sponsors'] as const;
 const INSTAGRAM = 'https://www.instagram.com/turan.havacilik/';
 
 export function Layout({ lang }: { lang: Language }) {
   const { t, i18n } = useTranslation();
-  const { pathname } = useLocation();
-  const other = lang === 'tr' ? 'en' : 'tr';
 
   useEffect(() => {
     if (i18n.language !== lang) void i18n.changeLanguage(lang);
@@ -33,14 +32,12 @@ export function Layout({ lang }: { lang: Language }) {
             <nav className={styles.nav} aria-label="Primary">
               <ul>
                 {NAV.map((key) => (
-                  <li key={key}>
-                    <NavLink to={localizedPath(lang, `/${key}`)}>{t(`nav.${key}`)}</NavLink>
+                  <li key={key || 'home'}>
+                    <NavLink to={localizedPath(lang, `/${key}`)} end={key === ''}>{t(`nav.${key || 'home'}`)}</NavLink>
                   </li>
                 ))}
                 <li>
-                  <Link to={switchLanguagePath(pathname, other)} hrefLang={other} lang={other} aria-label={t('langSwitchLabel')}>
-                    {t('langSwitch')}
-                  </Link>
+                  <LangToggle lang={lang} />
                 </li>
                 <li>
                   <ThemeToggle />
