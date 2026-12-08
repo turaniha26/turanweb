@@ -5,8 +5,10 @@ import { useHistory } from '../lib/data/hooks';
 import { useLocalized } from '../lib/i18n/useLocalized';
 import { PagePlan } from '../components/PagePlan';
 import { useDocumentMeta } from '../lib/seo/useDocumentMeta';
+import { useBi } from '../lib/i18n/useBi';
 
 export default function History() {
+  const b = useBi();
   const { t, i18n } = useTranslation();
   const l = useLocalized();
   const query = useHistory();
@@ -29,10 +31,10 @@ export default function History() {
       {/* TODO(content): remove the plan when this page's content exists */}
       <PagePlan
         items={[
-        { kind: 'text', label: 'METİN: kuruluş hikâyesi (kısa paragraf)', wide: true },
-        { kind: 'text', label: 'ZAMAN ÇİZELGESİ: tarih + olay + kaynak bağlantısı', note: 'content/history/index.json', wide: true },
-        { kind: 'image', label: 'GÖRSEL: olaylara ait fotoğraflar', ratio: '4 / 3' },
-        { kind: 'text', label: 'TABLO: yarışma sonuçları (yıl · yarışma · derece · resmi liste)' },
+        { kind: 'text', label: b('METİN: kuruluş hikâyesi (kısa paragraf)', 'TEXT: founding story (short paragraph)'), wide: true },
+        { kind: 'text', label: b('ZAMAN ÇİZELGESİ: tarih + olay + kaynak bağlantısı', 'TIMELINE: date + event + source link'), note: 'content/history/index.json', wide: true },
+        { kind: 'image', label: b('GÖRSEL: olaylara ait fotoğraflar', 'IMAGE: photos of the events'), ratio: '4 / 3' },
+        { kind: 'text', label: b('TABLO: yarışma sonuçları (yıl · yarışma · derece · resmi liste)', 'TABLE: competition results (year · competition · placement · official list)') },
       ]}
       />
     </>

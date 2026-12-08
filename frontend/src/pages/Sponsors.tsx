@@ -4,9 +4,11 @@ import { QueryState } from '../components/QueryState';
 import { useSponsors } from '../lib/data/hooks';
 import { PagePlan } from '../components/PagePlan';
 import { useDocumentMeta } from '../lib/seo/useDocumentMeta';
+import { useBi } from '../lib/i18n/useBi';
 
 // Sponsors are real; the team adds them to content/sponsors when ready.
 export default function Sponsors() {
+  const b = useBi();
   const { t } = useTranslation();
   const query = useSponsors();
   useDocumentMeta(t('pages.sponsors.title'));
@@ -25,10 +27,10 @@ export default function Sponsors() {
       {/* TODO(content): remove the plan when this page's content exists */}
       <PagePlan
         items={[
-        { kind: 'text', label: 'METİN: destekçilere teşekkür cümlesi', wide: true },
-        { kind: 'image', label: 'LOGOLAR: seviyeye göre (platin / altın / gümüş / destekçi)', wide: true },
-        { kind: 'text', label: 'METİN: neden bize destek olmalı', note: 'gerçek kazanımlar, uydurma rakam yok' },
-        { kind: 'text', label: 'ÇAĞRI: sponsor ol · iletişim / sunum dosyası' },
+        { kind: 'text', label: b('METİN: destekçilere teşekkür cümlesi', 'TEXT: thank-you line for supporters'), wide: true },
+        { kind: 'image', label: b('LOGOLAR: seviyeye göre (platin / altın / gümüş / destekçi)', 'LOGOS: by tier (platinum / gold / silver / supporter)'), wide: true },
+        { kind: 'text', label: b('METİN: neden bize destek olmalı', 'TEXT: why support us'), note: b('gerçek kazanımlar, uydurma rakam yok', 'real outcomes, no invented numbers') },
+        { kind: 'text', label: b('ÇAĞRI: sponsor ol · iletişim / sunum dosyası', 'CALL: become a sponsor · contact / deck') },
       ]}
       />
     </>

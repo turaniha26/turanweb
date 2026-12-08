@@ -7,8 +7,10 @@ import { useLocalized } from '../lib/i18n/useLocalized';
 import { PagePlan } from '../components/PagePlan';
 import { useDocumentMeta } from '../lib/seo/useDocumentMeta';
 import NotFound from './NotFound';
+import { useBi } from '../lib/i18n/useBi';
 
 export default function ProjectDetail() {
+  const b = useBi();
   const { slug = '' } = useParams();
   const { t } = useTranslation();
   const lang = useLang();
@@ -26,11 +28,11 @@ export default function ProjectDetail() {
       <p>{l(project.summaryTr, project.summaryEn)}</p>
       {/* TODO(content): remove the plan when the detail content exists */}
       <PagePlan items={[
-        { kind: 'image', label: 'GÖRSEL: büyük proje fotoğrafı', ratio: '16 / 9', wide: true },
-        { kind: 'text', label: 'TABLO: teknik özellikler', note: 'kanat açıklığı, uçuş süresi, ağırlık, uçuş kontrolcüsü' },
-        { kind: 'text', label: 'ZAMAN ÇİZELGESİ: yapım aşamaları' },
-        { kind: 'image', label: 'GALERİ: 3–6 fotoğraf', wide: true },
-        { kind: 'video', label: 'VİDEO: test uçuşu (varsa)', ratio: '16 / 9', wide: true },
+        { kind: 'image', label: b('GÖRSEL: büyük proje fotoğrafı', 'IMAGE: large project photo'), ratio: '16 / 9', wide: true },
+        { kind: 'text', label: b('TABLO: teknik özellikler', 'TABLE: specifications'), note: b('kanat açıklığı, uçuş süresi, ağırlık, uçuş kontrolcüsü', 'wingspan, endurance, weight, flight controller') },
+        { kind: 'text', label: b('ZAMAN ÇİZELGESİ: yapım aşamaları', 'TIMELINE: build stages') },
+        { kind: 'image', label: b('GALERİ: 3–6 fotoğraf', 'GALLERY: 3–6 photos'), wide: true },
+        { kind: 'video', label: b('VİDEO: test uçuşu (varsa)', 'VIDEO: test flight (if any)'), ratio: '16 / 9', wide: true },
       ]} />
     </article>
   );

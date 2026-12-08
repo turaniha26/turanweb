@@ -316,6 +316,13 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-08 — English mode fully English
+
+- Placeholder labels on Home, PagePlan and Slot were Turkish-only.
+- New `frontend/src/lib/i18n/useBi.ts`: `b('tr', 'en')` returns the text for the current language. It is for temporary layout labels only; real copy stays in the `locales/*.json` files.
+- Every label and section title now has both languages.
+- The school name in EN was checked: "Hacı Şöhret Demiröz Science High School" (proper name kept, "Fen Lisesi" translated).
+
 ### 2026-12-08 — Mobile hero fix, no "join" action, Instagram link
 
 - **Mobile hero:** below 60rem the video sits above the title instead of behind it, and the status tag is in the flow. Desktop keeps the full-bleed overlay.
