@@ -9,7 +9,7 @@ Who the site is for, what it must achieve, and the tone it speaks in. Design dec
 - **Audiences, in order:**
   1. Sponsors and potential sponsors: is this team serious and worth supporting?
   2. Competition juries and the aviation community: what have they built and flown?
-  3. Students at the school: can I join, and what would I do?
+  3. Students at the school: what does the club do? (No open application: members are selected by the club, decided 2026-12-08.)
   4. Families and teachers.
 
 ## What it is for
@@ -19,7 +19,7 @@ Who the site is for, what it must achieve, and the tone it speaks in. Design dec
 
 ## Primary actions
 - Sponsors: contact the team / see the sponsor page.
-- Students: follow on Instagram, apply to join (channel to be decided).
+- Students: follow on Instagram. No "join" action on the site: members are selected by the club.
 
 ## Constraints
 - It must not look AI-made (acceptance criterion).

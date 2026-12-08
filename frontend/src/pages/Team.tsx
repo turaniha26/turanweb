@@ -31,7 +31,6 @@ export default function Team() {
         { kind: 'text', label: 'BÖLÜM: Aviyonik ve elektronik · üye fotoğrafı + ad + görev' },
         { kind: 'text', label: 'BÖLÜM: Yazılım ve otonomi · üye fotoğrafı + ad + görev' },
         { kind: 'text', label: 'BÖLÜM: Danışman öğretmen' },
-        { kind: 'text', label: 'ÇAĞRI: takıma katılma başvurusu', wide: true },
       ]}
       />
     </>

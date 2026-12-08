@@ -1,4 +1,6 @@
 // Home page (/ and /en). Week 2 layout plan: each section has its own structure; Slot boxes mark content still to come.
+import { Link } from 'react-router';
+import { localizedPath, useLang } from '../app/paths';
 import { useDocumentMeta } from '../lib/seo/useDocumentMeta';
 import { Slot } from '../components/Slot';
 import styles from './Home.module.css';
@@ -6,14 +8,16 @@ import styles from './Home.module.css';
 // TODO(content): replace every <Slot> with real content from the team. No invented numbers, names or results.
 const AIRCRAFT = ['01', '02', '03'];
 const DISCIPLINES = ['Mekanik', 'Aviyonik ve elektronik', 'Yazılım ve otonomi'];
+// No "join the team" action: members are selected by the club, there is no open application.
+const INSTAGRAM = 'https://www.instagram.com/turan.havacilik/';
 const AUDIENCES = [
-  { who: 'Öğrenciysen', act: 'Takıma katıl' },
-  { who: 'Firmaysan', act: 'Sponsor ol' },
-  { who: 'Merak ediyorsan', act: "Instagram'da takip et" },
+  { who: 'Firmaysan', act: 'Sponsor ol', to: '/sponsors', external: false },
+  { who: 'Merak ediyorsan', act: "Instagram'da takip et", to: INSTAGRAM, external: true },
 ];
 
 export default function Home() {
   useDocumentMeta();
+  const lang = useLang();
   return (
     <>
       {/* Full-bleed hero: video fills the frame, title sits on top, corner marks frame it like a camera view */}
@@ -115,8 +119,17 @@ export default function Home() {
         <ul>
           {AUDIENCES.map((a) => (
             <li key={a.act}>
-              <span className={styles.who}>{a.who}</span>
-              <span className={styles.act}>{a.act} <span aria-hidden="true">→</span></span>
+              {a.external ? (
+                <a className={styles.row} href={a.to} target="_blank" rel="noopener noreferrer">
+                  <span className={styles.who}>{a.who}</span>
+                  <span className={styles.act}>{a.act} <span aria-hidden="true">↗</span></span>
+                </a>
+              ) : (
+                <Link className={styles.row} to={localizedPath(lang, a.to)}>
+                  <span className={styles.who}>{a.who}</span>
+                  <span className={styles.act}>{a.act} <span aria-hidden="true">→</span></span>
+                </Link>
+              )}
             </li>
           ))}
         </ul>

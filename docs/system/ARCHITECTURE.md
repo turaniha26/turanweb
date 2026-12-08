@@ -316,6 +316,12 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-08 — Mobile hero fix, no "join" action, Instagram link
+
+- **Mobile hero:** below 60rem the video sits above the title instead of behind it, and the status tag is in the flow. Desktop keeps the full-bleed overlay.
+- **No "join the team" action anywhere:** the club selects its members. Updated `PRODUCT.md`, removed the join slot from Team, and removed the row from the Home audience list.
+- **Home audience rows are real links now:** "Sponsor ol" goes to /sponsors; "Instagram'da takip et" opens `instagram.com/turan.havacilik` in a new tab.
+
 ### 2026-12-08 — TR/EN toggle, Home tab, page plans, fonts marked temporary
 
 - `LangToggle.tsx`: a "TR | EN" switch with a red thumb that slides to the new language. The previous language is kept in `sessionStorage`, so the slide plays after the route change. Respects reduced motion.
