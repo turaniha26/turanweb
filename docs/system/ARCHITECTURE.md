@@ -316,6 +316,18 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-08 — Home layout redesign: less repetitive
+
+- Sections now have different structures, following the traits in `DESIGN-REFERENCES.md`:
+  - full-bleed hero video with a status tag and a telemetry stat bar;
+  - an asymmetric "who we are" section;
+  - an aircraft catalog of rows with `01 / 03` counters and spec tables;
+  - a results ledger table;
+  - team columns by discipline;
+  - a sponsor strip;
+  - audience action rows.
+- This replaces the uniform numbered card grids.
+
 ### 2026-12-08 — Home layout plan with labelled slots
 
 - `Home.tsx` now shows the planned layout: hero (video + title + text 1 + button), then 01 facts, 02 about, 03 projects, 04 timeline, 05 sponsors and 06 contact.
