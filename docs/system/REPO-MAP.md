@@ -134,6 +134,8 @@ Run with Node 24 directly (TypeScript type stripping, no build step).
 | `pages/*.tsx` | Home, Projects, ProjectDetail, Team, History, Sponsors, NotFound | 🌐 One route each |
 | `components/Container.*` | Centred, capped layout container | 🌐 Width on all pages |
 | `components/QueryState.tsx` | Loading / error / empty states | 🌐 All list pages |
+| `components/Logo.*` | Club wordmark; swaps black/white file per theme | 🌐 Header |
+| `components/ThemeToggle.*` | Light/dark switch, remembers the choice | 🌐 Header, all pages |
 | `features/` | (empty) Hero, project grid, team strip, … from week 2 | 🌐 |
 | `lib/data/types.ts` | `DataSource` interface | 🧪 Both adapters must match |
 | `lib/data/static.ts` | Phase 1: content JSON bundled at build | 🌐 📦 |
