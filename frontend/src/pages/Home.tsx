@@ -14,7 +14,7 @@ const INSTAGRAM = 'https://www.instagram.com/turan.havacilik/';
 
 export default function Home() {
   const b = useBi();
-  const DISCIPLINES = [b('Mekanik', 'Mechanical'), b('Aviyonik ve elektronik', 'Avionics and electronics'), b('Yazılım ve otonomi', 'Software and autonomy')];
+  const DISCIPLINES = [b('Mekanik', 'Mechanical'), b('Elektronik', 'Electronics'), b('Yazılım', 'Software'), b('Tasarım', 'Design'), b('PR', 'PR')];
   const AUDIENCES = [
     { who: b('Firmaysan', 'For companies'), act: b('Sponsor ol', 'Become a sponsor'), to: '/sponsors', external: false },
     { who: b('Merak ediyorsan', 'For the curious'), act: b("Instagram'da takip et", 'Follow on Instagram'), to: INSTAGRAM, external: true },
@@ -105,7 +105,7 @@ export default function Home() {
           {DISCIPLINES.map((d) => (
             <div key={d} className={styles.discipline}>
               <h3>{d}</h3>
-              <Slot kind="image" label={b('Sorumlu fotoğrafı + ad + görev', 'Lead photo + name + role')} />
+              <Slot kind="image" label={b('Sorumlu: fotoğraf + ad', 'Lead: photo + name')} />
             </div>
           ))}
         </div>

@@ -69,8 +69,9 @@
 /* Team by discipline */
 .team { padding-block: var(--space-16); display: grid; gap: var(--space-6); }
 .disciplines { display: grid; }
-@media (min-width: 48rem) { .disciplines { grid-template-columns: repeat(3, 1fr); } }
-.discipline { padding: var(--space-4); border-inline-start: 1px solid var(--color-line); display: grid; gap: var(--space-4); }
+.disciplines { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 48rem) { .disciplines { grid-template-columns: repeat(5, 1fr); } }
+.discipline { padding: var(--space-4); grid-template-rows: auto 1fr; border-inline-start: 1px solid var(--color-line); display: grid; gap: var(--space-4); }
 .discipline h3 { margin: 0; font-family: var(--font-display); font-size: var(--text-lg); }
 
 /* Sponsor strip */

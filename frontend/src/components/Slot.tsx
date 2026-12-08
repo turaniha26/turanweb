@@ -8,7 +8,7 @@ const TAG: Record<Kind, [string, string]> = { video: ['VİDEO', 'VIDEO'], image:
 export function Slot({ kind, label, note, ratio }: { kind: Kind; label: string; note?: string; ratio?: string }) {
   const b = useBi();
   return (
-    <div className={`${styles.slot} ${styles[kind]}`} style={ratio ? { aspectRatio: ratio } : undefined}>
+    <div className={`${styles.slot} ${styles[kind]}`} style={ratio ? { aspectRatio: ratio, height: 'auto', minHeight: 0 } : undefined}>
       <span className={styles.tag}>{b(...TAG[kind])}</span>
       <span className={styles.label}>{label}</span>
       {note && <span className={styles.note}>{note}</span>}

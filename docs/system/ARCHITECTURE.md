@@ -316,6 +316,19 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-08 — Team page for ~40 members, 5 departments, alumni; equal-height slots
+
+- **Schema** (`packages/shared/src/team.ts`): added `department` (enum `mechanical | electronics | software | design | pr`), `lead` and `graduationYear`. Alumni are `active: false` plus `graduationYear`.
+- **`Team.tsx` rebuilt:**
+  - group photo;
+  - leadership (advisor, captain, how the team works);
+  - a sticky department index;
+  - one row per department, with a sticky side (number, name, scope, member count, lead) and a dense 2/3/4-column member grid;
+  - an alumni ledger (class of, name, department, now).
+- **Home:** the "Ekip" strip now shows the 5 real departments.
+- **`Slot`:** boxes fill their grid cell (equal heights next to each other), shrink inside narrow cells, and ratio boxes size from width only. This fixes the uneven boxes on Sponsors and Projects.
+- **New task:** H30 (team list).
+
 ### 2026-12-08 — Flight path tuned
 
 - **Reaches the end:** progress now runs from "wrapper top at mid-screen" to "page scrolled to the bottom", so the plane always finishes the route.

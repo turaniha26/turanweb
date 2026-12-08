@@ -1,0 +1,45 @@
+/* Styles for Team.tsx: department index, one row per department (sticky side + dense member grid), alumni ledger. */
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+.title { font-family: var(--font-display); font-size: var(--text-3xl); margin: 0; }
+.meta, .num, .label, .count { font-family: var(--font-mono); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: 0.06em; }
+.meta, .label { color: var(--color-text-muted); margin: 0; }
+.num { color: var(--color-signal-text); }
+.count small { color: var(--color-signal-text); font-size: 0.7rem; vertical-align: super; }
+
+.hero { margin-block: var(--space-8); }
+
+.leads { display: grid; gap: var(--space-4); padding-block: var(--space-8); }
+.leadRow { display: grid; gap: var(--space-4); grid-template-columns: 1fr 1fr; }
+.leadRow > :last-child { grid-column: 1 / -1; }
+@media (min-width: 48rem) { .leadRow { grid-template-columns: 1fr 1fr 2fr; gap: var(--space-6); } .leadRow > :last-child { grid-column: auto; } }
+
+/* Department index: a ruled strip of jump links */
+.index {
+  display: flex; flex-wrap: wrap; border-block: 2px solid var(--color-line-strong);
+  position: sticky; top: 0; z-index: 2; background: var(--color-bg);
+}
+.index a {
+  flex: 1 1 8rem; padding: var(--space-3) var(--space-4); text-decoration: none; color: var(--color-text);
+  border-inline-end: 1px solid var(--color-line); min-height: 2.75rem;
+}
+.index a:hover { background: var(--color-surface); }
+
+.dept { display: grid; gap: var(--space-6); padding-block: var(--space-12); border-block-end: 1px solid var(--color-line); scroll-margin-top: 4rem; }
+@media (min-width: 60rem) { .dept { grid-template-columns: 18rem minmax(0, 1fr); gap: var(--space-12); } .deptSide { position: sticky; top: 5rem; align-self: start; } }
+.deptSide { display: grid; gap: var(--space-3); }
+@media (max-width: 59.99rem) { .deptSide > :last-child { max-width: 14rem; } }
+.deptName { font-family: var(--font-display); font-size: var(--text-2xl); margin: 0; }
+.deptWhat { color: var(--color-text-muted); margin: 0; }
+.count { margin: 0; }
+
+.members { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; gap: var(--space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 40rem) { .members { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 75rem) { .members { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.members > li { display: grid; min-width: 0; }
+
+.alumni { padding-block: var(--space-16); display: grid; gap: var(--space-4); scroll-margin-top: 4rem; }
+.table { width: 100%; border-collapse: collapse; margin-block-start: var(--space-4); }
+.table th { text-align: start; font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 400; color: var(--color-text-muted); border-block-end: 2px solid var(--color-line-strong); padding: var(--space-2) var(--space-3) var(--space-2) 0; }
+.table td { padding: var(--space-3) var(--space-3) var(--space-3) 0; border-block-end: 1px solid var(--color-line); }
+.table td:first-child { font-family: var(--font-mono); }
+@media (max-width: 40rem) { .table th:nth-child(4), .table td:nth-child(4) { display: none; } }
