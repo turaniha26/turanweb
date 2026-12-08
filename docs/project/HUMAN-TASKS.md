@@ -1,0 +1,88 @@
+# Human Tasks
+
+Work that only people on the team can do: access, accounts, real content and decisions. Claude cannot do these. The list is sorted by **priority**: do the top first. Tick an item when it is done and note the date.
+
+| Role | Area | Person |
+|---|---|---|
+| **R1** | Infrastructure: repo, CI, deploy, DNS, Docker | Özgür Kağan Üstün |
+| **R2** | Interface: React, routing, data layer | Muhammet Slek |
+| **R3** | Design: tokens, `DESIGN.md`, Illustrator assets, hero | **PR** (pending recruitment) |
+| **R4** | Content: TR/EN copy, `content/*.json`, photos | **PR** (pending recruitment) |
+
+**PR** = pending recruitment: a member will be chosen later. Until then, R3 and R4 tasks are coordinated by R1.
+
+Status: ⬜ open · 🟨 in progress · ✅ done · IDs (H1…H27) never change, even when the order does.
+
+## Priority levels
+
+| Level | Meaning | When |
+|---|---|---|
+| 🔴 **P0: Urgent** | The site cannot go online without it | This week, now |
+| 🟠 **P1: High** | Design and content work is blocked until it is done | Weeks 1–2 |
+| 🟡 **P2: Medium** | Needed before the public launch | Weeks 3–4 |
+| 🟢 **P3: Later** | Phase 2 or optional | Week 5 onward |
+
+---
+
+## 🔴 P0: Urgent (the site is not online yet)
+
+Do these in this order; each one needs the previous one.
+
+| Order | # | Task | Owner | How | Status |
+|---|---|---|---|---|---|
+| 1 | H1 | Turn on GitHub Pages and set the custom domain | R1 (repo admin) | Step by step: [DNS ve Yayın Rehberi](../archive/DNS-VE-YAYIN-REHBERI.md) steps 1 and 3. Custom domain must be **`preview.turanteam.tr`**, not `turanteam.tr` | ✅ 2026-12-07: Source = GitHub Actions, custom domain `preview.turanteam.tr`, DNS check successful (screenshot 21:19) |
+| 2 | H3 | Cloudflare record for the preview | R1 (whoever has Cloudflare access) | Guide step 2: `CNAME preview → turaniha26.github.io`, **DNS only (grey cloud)** | ✅ 2026-12-07: `preview` is a `CNAME` to `turaniha26.github.io`, DNS only (GitHub IPs 185.199.108–111.153) |
+| 3 | H4 | First deploy | R1 | Automatic now: every push to `özgürünkurabiyedeposu` deploys. Only H1 (Source = **GitHub Actions**) is needed; then check ▶ Actions → "Deploy preview to GitHub Pages" is green and tell Claude | ✅ 2026-12-07: first deploy green (run 47888210411); site live over HTTP |
+| 4 | H5 | Enforce HTTPS | R1 | Settings → Pages → Enforce HTTPS, once the certificate is issued (minutes to an hour after H4) | ✅ 2026-12-07: Enforce HTTPS on; `http://` redirects 301 to `https://` |
+| — | H28 | ~~Make `özgürünkurabiyedeposu` the default branch~~ | Team | **Decided 2026-12-07: no.** `main` stays the default branch. Consequence: the repo front page on GitHub shows `main`'s README; share the branch link `github.com/turaniha26/turanweb/tree/özgürünkurabiyedeposu` with the team | ✖️ closed |
+| — | H0 | Verify `turanteam.tr` in GitHub account Pages settings with a TXT record | R1 (Özgür Kağan Üstün) | Guide (archived): [GOREV-H0-ALAN-ADI-DOGRULAMA.md](../archive/GOREV-H0-ALAN-ADI-DOGRULAMA.md) | ✅ 2026-12-07: TXT `_github-pages-challenge-turaniha26` present; do not delete |
+| — | H2 | Allow the work branch to deploy | R1 | Settings → Environments → `github-pages` → Deployment branches: No restriction | ✅ 2026-12-05 |
+
+## 🟠 P1: High (design and content are waiting for these)
+
+| Order | # | Task | Owner | Where it goes / how | Status |
+|---|---|---|---|---|---|
+| 5 | H27 | Assign R1–R4 to people | Club | R1 Özgür Kağan Üstün, R2 Muhammet Slek, R3 and R4 **PR** (pending recruitment). Choose R3 and R4 later and update the role table above and `docs/system/ARCHITECTURE.md` § 12 | 🟨 2026-12-07: R1, R2 assigned; R3, R4 pending |
+| 6 | H7 | Brand colours (official palette) | R3 | Send hex/OKLCH values; Claude writes them into `docs/design/DESIGN.md` + `frontend/src/styles/tokens.css` | 🟨 2026-12-07: from the logo: red `#FF0000` + white on dark. Confirm whether pure `#FF0000` is the official red |
+| 7 | H8 | Logo files | R3 | `frontend/public/brand/logo.svg`, `logo-mono.svg`, `favicon.svg`; Illustrator sources in `design/` | 🟨 2026-12-07: `brand/turan-logo.svg` and `favicon.svg` uploaded. Still needed: a version for light backgrounds (`logo-mono.svg`, dark text), a cropped viewBox, and a square favicon readable at 16 px (see `docs/design/DESIGN.md` § Brand assets) |
+| 8 | H22 | KVKK / consent for students (minors) | Club advisor | Written consent for names and photos **before** H10. A short privacy note for the footer | ⬜ |
+| 9 | H9 | First projects / aircraft | R4 | `content/projects/index.json` (example in `README.md`). Photos in `frontend/public/images/projects/` | ⬜ |
+| 10 | H10 | Team members | R4 | `content/team/index.json`, only with H22 consent. No e-mail or phone. Photos in `frontend/public/images/team/` | ⬜ after H22 |
+| 11 | H11 | History and results, each with a source | R4 | `content/history/index.json`, `source` field filled in (three facts rule) | ⬜ |
+| 12 | H12 | TR and EN copy: home intro, about, page intros | R4 | Send the text; Claude places it in `frontend/src/lib/i18n/locales/` | ⬜ |
+| 13 | H13 | Hero video | R3 | `frontend/public/media/hero/`: `hero.webm` + `hero.mp4` + `hero-poster.avif`, **< 2 MB in total**, silent loop, 16:9, ~6–10 s. CI rejects files that are too large | ⬜ |
+| 14 | H15 | How students join | R4 / club advisor | Decide the channel (form, e-mail, Instagram DM) so the site can link to it | ⬜ |
+
+## 🟡 P2: Medium (before the public launch)
+
+| Order | # | Task | Owner | Notes | Status |
+|---|---|---|---|---|---|
+| 15 | H17 | Approve the design direction | Whole team | Review the hero and home on the preview; give feedback once, in writing | ⬜ |
+| 16 | H14 | Flight videos on YouTube | R4 | Upload to the club's YouTube account; put the link in the project's `links.youtube` | ⬜ |
+| 17 | H19 | Three facts check | R4 | Every page has ≥ 3 sourced facts; no invented numbers | ⬜ |
+| 18 | H18 | Proofread TR and EN | R4 + a teacher | Spelling, Turkish characters, names, titles | ⬜ |
+| 19 | H20a | Re-run the checks in `docs/guide/TEST-RAPORU.md` § 7 on the live address | R1 + one apprentice | Compare with the report; tell Claude about any difference | ⬜ after H4 |
+| 20 | H20 | Test on real phones | Whole team | Android + iPhone, slow connection, rotation | ⬜ |
+| 21 | H21 | Choose the release branch | R1 + team | Which branch deploys the **live** site (`turanteam.tr`, phase 2); `main` only with the team's approval. The preview already deploys from `özgürünkurabiyedeposu` | ⬜ |
+
+## 🟢 P3: Later (phase 2 or optional)
+
+| Order | # | Task | Owner | Notes | Status |
+|---|---|---|---|---|---|
+| 22 | H16 | Sponsors (when the time comes) | R4 | `content/sponsors/index.json` + logos in `frontend/public/images/sponsors/`. **Written permission** from each sponsor to show the logo | ⬜ |
+| 23 | H23 | VPS access | R1 | SSH key for the deploy user; Docker and nginx on the server | ⬜ |
+| 24 | H24 | Planka details | R1 | Version, board IDs, list → status mapping. The API token goes **only** into the VPS `.env`, never into the repo or a chat | ⬜ |
+| 25 | H26 | First admin account | R1 | Created on the server with the seed script; invites are sent from the panel after that | ⬜ after H23 |
+| 26 | H25 | DNS cut-over | R1 (Cloudflare) | Apex `turanteam.tr` → VPS IP; `preview.` stays on Pages as staging | ⬜ last step of phase 2 |
+| 27 | H6 | Install the Claude GitHub App (optional) | R1 (repo admin) | `/install-github-app` failed with "Couldn't access repository". Install the app from GitHub as the repo admin and follow the claude-code-action manual setup guide (`docs/setup.md` in that repo) | ⬜ optional |
+
+---
+
+## Rules for humans
+
+- Never put passwords, tokens, e-mail addresses or phone numbers in the repo; it is public.
+- Never push to `main`. Work on `özgürünkurabiyedeposu`.
+- Run `npm run check` before pushing. If CI goes red, read the failing step; content errors name the exact field.
+- When you finish a task here, tell Claude, so that the docs and `docs/system/ARCHITECTURE.md` § 14 are updated.
+- Every open task that needs a step-by-step explanation gets its own guide in `docs/guide/GOREV-<ID>-<SHORT-NAME>.md`. When the task is done, the guide moves to `docs/archive/` (see `docs/system/CONVENTIONS.md` § 2).
+- If a priority should change, move the row and say why in the commit message. Never renumber the IDs.

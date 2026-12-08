@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.DS_Store
+.hallmark/preflight.json
+*.log
+INSPIRATION.md
+!.env.example
+!frontend/.env.example
+!frontend/.env.production
+.lighthouseci/
+
+# Local screenshots shared with Claude, never committed
+/Screenshot*

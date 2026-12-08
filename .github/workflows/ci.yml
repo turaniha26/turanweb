@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run validate:content
+      - run: npm run check:budgets
+      - run: npm run build
+        env:
+          VITE_DATA_MODE: static
+          VITE_ENABLE_PANEL: 'false'
+      - name: Panel code must not ship in phase 1
+        run: '! grep -rqi "member-panel" frontend/dist/assets'
+      - name: Lighthouse (accessibility >= 95 blocks; performance >= 90 warns until week 4)
+        run: npx --yes @lhci/cli@0.15 autorun

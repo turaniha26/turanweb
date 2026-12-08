@@ -1,0 +1,567 @@
+# TURAN UAV — System Architecture
+
+Source: `docs/archive/HANDOFF.md` (planning conversation, 5 Dec 2026). This file turns that conversation into the system's binding structure. Explanations are in Turkish elsewhere; code, file names and commit messages are in English.
+
+Status: week 1 infrastructure is in place (see § 14). The site has no design or content yet.
+
+---
+
+## 1. Product
+
+| Part | Phase | What |
+|---|---|---|
+| Public site | 1 (weeks 1–4) | Home, Projects, Project detail, Team, History, Sponsors. TR + EN. |
+| Member panel | 2 (weeks 5–7) | Invite-only login, agenda / calendar (.ics), read-only task board from Planka. |
+
+Owner: the Turan İHA (UAV) Club of Hacı Şöhret Demiröz Science High School. Domain: `turanteam.tr`.
+
+Acceptance criterion: the site must not look AI-made. This is a requirement, not a preference (§ 7).
+
+---
+
+## 2. Binding decisions
+
+Change one only with a written reason and the team's approval.
+
+| # | Area | Decision |
+|---|---|---|
+| 1 | Frontend | Vite + React + TypeScript (static build) |
+| 2 | Routing | React Router |
+| 3 | i18n | react-i18next, namespace per page |
+| 4 | Server state | TanStack Query |
+| 5 | Forms | react-hook-form + Zod |
+| 6 | Styling | CSS Modules + design tokens. **No UI library** (no shadcn / MUI / AntD) |
+| 7 | Backend | Node 24 + Express 5 + TypeScript |
+| 8 | DB | Prisma + PostgreSQL, in its own container (not shared with Planka) |
+| 9 | Auth | Server-side sessions + httpOnly cookie. No JWT |
+| 10 | Invites | Single-use token link, no SMTP |
+| 11 | Tasks | Planka is the single source of truth. Read-only + deep links, no sync |
+| 12 | Repo | Monorepo with npm workspaces |
+| 13 | Contract | Zod schemas in `packages/shared` are the executable API contract |
+| 14 | Hero | Phase 1: pre-rendered video loop (WebM + MP4 + poster, < 2 MB). Real 3D (R3F) in phase 2 — open (§ 10) |
+| 15 | Scope | Phase 1 = public site only |
+| 16 | Language | TypeScript everywhere, no plain JS |
+| 17 | Git / CI | GitHub + GitHub Actions |
+
+---
+
+## 3. Repository layout (naming rules: `docs/system/CONVENTIONS.md`)
+
+```
+turanweb/
+├── .github/workflows/      ci.yml, deploy-pages.yml
+├── frontend/               Vite + React + TS
+│   ├── src/
+│   │   ├── app/            router, providers (QueryClient, i18n)
+│   │   ├── pages/          Home, Projects, ProjectDetail, Team, History, Sponsors, NotFound
+│   │   ├── components/     shared local UI (Button, Link, Section, LangSwitch…)
+│   │   ├── features/       hero, project-grid, team-strip, timeline, sponsor-list
+│   │   ├── lib/
+│   │   │   ├── data/       index.ts (mode switch), static.ts, api.ts
+│   │   │   ├── i18n/       config + locales/{tr,en}/*.json
+│   │   │   └── seo/        meta, hreflang, sitemap helpers
+│   │   └── styles/         tokens.css, reset.css, global.css
+│   └── public/             favicon, og images, CNAME
+├── backend/                Express 5 + Prisma (phase 2; empty shell in phase 1)
+│   ├── src/{routes,services,middleware,lib}/
+│   └── prisma/{schema.prisma,migrations/,seed.ts}
+├── packages/shared/        Zod schemas + inferred types
+│   └── src/{projects,team,history,sponsors,agenda,auth,meta}.ts
+├── content/                real content as JSON/MD, validated in CI
+│   └── {projects,team,history,sponsors}/
+├── docs/                   README.md (index), project/, system/, design/, ai/, archive/
+├── design/                 design source files (not shipped)
+├── CLAUDE.md, README.md
+└── package.json            "workspaces": ["frontend", "backend", "packages/*"]
+```
+
+Dependency rule: `frontend` and `backend` depend on `packages/shared`. Neither depends on the other. `content/` depends on nothing and is validated by `shared`.
+
+---
+
+## 4. Runtime layers
+
+```
+Browser
+  ├─ Phase 1 (GitHub Pages):  React → content/*.json (bundled at build time)
+  └─ Phase 2 (VPS):           React → nginx → /api → Express → Prisma → Postgres
+                                                     └─ Planka API (read-only, 60 s cache)
+```
+
+### 4.1 Data layer: one interface, two modes
+
+The most important architectural decision. Components never know which mode they run in.
+
+```ts
+// frontend/src/lib/data/index.ts
+export const data: DataSource =
+  import.meta.env.VITE_DATA_MODE === 'api' ? apiAdapter : staticAdapter;
+
+// both adapters implement:
+interface DataSource {
+  projects(): Promise<Project[]>;
+  project(slug: string): Promise<Project>;
+  team(): Promise<TeamMember[]>;
+  history(): Promise<HistoryEvent[]>;
+  sponsors(): Promise<Sponsor[]>;
+  meta(): Promise<Meta>;
+}
+```
+
+- Both adapters return the shared types. API responses are parsed by Zod at runtime; static content is parsed by the same schemas in CI.
+- Pages call them through TanStack Query hooks (`useProjects()`, …), so caching and loading states are identical in both modes.
+- Moving from Pages to the VPS is an environment-variable change, not a rewrite.
+
+### 4.2 Environment variables
+
+| Variable | Phase 1 (Pages) | Phase 2 (VPS) |
+|---|---|---|
+| `VITE_DATA_MODE` | `static` | `api` |
+| `VITE_API_URL` | empty | empty (same origin, nginx proxies `/api`) |
+| `VITE_ENABLE_PANEL` | `false` | `true` |
+
+When `VITE_ENABLE_PANEL=false`, panel routes are not in the bundle: lazy import behind the flag, removed as dead code at build time.
+
+---
+
+## 5. Data model
+
+Each text field exists as `_tr` / `_en`; there is no translations table. Full Prisma schema: `docs/archive/HANDOFF.md` § 5.
+
+| Model | Key fields | Phase |
+|---|---|---|
+| `Project` | slug, title/summary/body TR+EN, year, status (`concept`, `prototype`, `flight-tested`), tags[], links {youtube, github, pdf}, coverImage, plankaBoardId, sort, published | 1 (as JSON) |
+| `TeamMember` | slug, name, role TR+EN, bio TR+EN, photoUrl, links, sort, active | 1 |
+| `HistoryEvent` | date, title/body TR+EN, imageUrl, sort | 1 |
+| `Sponsor` | name, logoUrl, url, tier (`platinum`, `gold`, `silver`, `supporter`), sort | 1 |
+| `User` | email, passwordHash (argon2id), name, role (`ADMIN`, `LEAD`, `MEMBER`), plankaUserId | 2 |
+| `Session` | id (256-bit random, in cookie), userId, expiresAt, userAgent, ip | 2 |
+| `Invite` | email, tokenHash (never the token), role, expiresAt, usedAt, createdBy | 2 |
+| `TaskListMap` | plankaListId → status (`todo`, `doing`, `review`, `done`) + labels | 2 |
+
+There is deliberately no `Task` table: tasks live in Planka.
+
+In phase 1 the same shapes live as JSON files in `content/`. CI parses every file with the `shared` schema and fails the build on a mismatch.
+
+---
+
+## 6. API contract (phase 2)
+
+| Group | Endpoints |
+|---|---|
+| Public | `GET /api/projects`, `/api/projects/:slug`, `/api/team`, `/api/history`, `/api/sponsors`, `/api/meta` |
+| Auth | `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`, `POST /api/auth/accept-invite` |
+| Panel | `GET /api/agenda?from=&to=`, `GET /api/tasks?boardId=` (Planka, 60 s cache), `GET /api/agenda.ics` |
+| Admin | `POST /api/admin/invites` (link shown once), `DELETE /api/admin/invites/:id`, `GET /api/admin/users`, `PATCH /api/admin/users/:id/role` |
+
+Security:
+- argon2id password hashes.
+- `helmet` headers.
+- Rate limits: login 5 per minute per IP, invites 20 per hour per user.
+- Cookie: `httpOnly`, `secure`, `sameSite=lax`, `path=/`.
+- CSRF: `sameSite=lax` plus an Origin check.
+- Invite tokens are stored hashed.
+- Every request body is parsed with Zod; every response is typed from `shared`.
+
+---
+
+## 7. Design system and anti-slop rules
+
+1. **Decisions first.** `docs/design/PRODUCT.md` (audience, purpose, constraints) and `docs/design/DESIGN.md` (type scale, color roles, spacing rhythm, motion rules, bans) are written before the hero. They are the source for every visual decision; if a decision is missing, add it there and do not invent it in code.
+2. **Three facts rule.** Every page carries at least 3 verifiable facts (date, measurement, competition result, flight time). Every image is the team's own or has a documented license. No number is published without a source.
+3. **Missing content** is marked `TODO(content): …`, never invented.
+4. **Banned:**
+   - purple or indigo gradients, gradient text;
+   - rounded-plus-shadow on everything;
+   - a centered hero with three icon cards;
+   - Inter on its own;
+   - decorative 01/02/03 numbering;
+   - stock photos, invented stats, empty marketing phrases.
+5. **Fonts:** not chosen yet. The proposal is Space Grotesk (display) + IBM Plex Sans (body) + JetBrains Mono (figures only), but Space Grotesk is a known cliché, so either justify it in `docs/design/DESIGN.md` or pick an alternative (§ 10). Every candidate must pass the Turkish glyph test `Iğdır Şişli Öğün İstanbul ıığşçöü`.
+6. **Hero video:**
+   - `hero.webm` (VP9) + `hero.mp4` (H.264) + `hero-poster.avif`, < 2 MB in total;
+   - `muted playsinline loop preload="metadata"`;
+   - poster only under `prefers-reduced-motion` and on mobile.
+7. **Interaction ideas** from `docs/design/DESIGN-REFERENCES.md` (boot-log intro, mission-control tone) are allowed only as one signature moment, short, skippable and off under reduced motion.
+8. **Breakpoints** to verify: 360 / 768 / 1280 / 1920.
+
+---
+
+## 8. Hosting and deployment
+
+| | Phase 1 | Phase 2 |
+|---|---|---|
+| Host | GitHub Pages | VPS (4 GB RAM, 2 vCPU, nginx, Docker) |
+| URL | `preview.turanteam.tr` (CNAME → GitHub Pages) | `turanteam.tr`; `preview.` stays as staging |
+| Base path | `/` (thanks to the subdomain) | `/` |
+| Serves | static site | static site + `/api` proxy + Postgres + backend containers |
+
+Pages specifics:
+- Copy `dist/index.html` to `dist/404.html` for the SPA fallback.
+- `public/CNAME` holds the subdomain.
+- No custom headers on Pages; CSP and security headers live in nginx in phase 2.
+- Videos are hosted on YouTube (Pages has a 1 GB size limit).
+
+Free Pages requires a **public** repo. Therefore nothing personal goes in `content/` (no member e-mails, no invite data), `.env*` is gitignored and secret scanning is on.
+
+VPS cut-over:
+- DNS apex → VPS.
+- Set `VITE_DATA_MODE=api` and `VITE_ENABLE_PANEL=true`.
+- `docker compose up` for backend + Postgres.
+- nginx: `try_files $uri /index.html` and proxy `/api`.
+- Add an SSH deploy step to the workflow.
+- Nightly `pg_dump`.
+
+---
+
+## 9. CI and quality gates
+
+`ci.yml` runs on every push to a branch and every PR:
+
+1. `npm ci`
+2. Lint (oxlint) and typecheck (`tsc -b`) across all workspaces
+3. Validate `content/**` against the `shared` Zod schemas
+4. `npm run build -w frontend`; fail if any `VITE_ENABLE_PANEL=false` build contains panel code
+5. Size budget: hero media < 2 MB (`check:budgets`, live); JS budget set in week 4
+6. Anti-slop gate on `dist/` (week 4)
+7. Lighthouse CI: accessibility ≥ 95 blocking; performance ≥ 90 warning until week 4 (live); axe-core checks (week 4)
+
+`deploy-pages.yml` runs content validation, the media budget and the build with phase 1 env, copies `404.html` and publishes to Pages. Since 2026-12-07 it is triggered on **every push to `özgürünkurabiyedeposu`** (plus `workflow_dispatch`). Reason: GitHub only offers the manual "Run workflow" button for workflows on the default branch (`main`), and `main` is not used. The preview is a staging site, so auto-deploy is acceptable; the production trigger is decided with H21.
+
+---
+
+## 10. Decisions answered (5 Dec 2026)
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | Repo | `turaniha26/turanweb`, **public** |
+| 2 | Subdomain | `preview.turanteam.tr` approved (`frontend/public/CNAME`) |
+| 3 | DNS | Managed in **Cloudflare**. Add `CNAME preview → turaniha26.github.io`, **DNS only** (grey cloud) until Pages issues the certificate |
+| 4 | Planka | The team holds the API token. Board IDs and list → status mapping are collected in phase 2; the token goes only in VPS env, never in the repo |
+| 5 | Roles R1–R4 | **Answered 2026-12-07:** R1 Özgür Kağan Üstün, R2 Muhammet Slek, R3/R4 PR (pending recruitment). See § 12 |
+| 6 | Font | Space Grotesk (display) + IBM Plex Sans (body) + JetBrains Mono (figures) kept for now. Reason in `docs/design/DESIGN.md` |
+| 7 | Hero | Pre-rendered video in phase 1, **made by the team**. The site provides the slot (§ 7, item 6) |
+| 8 | Design tools | Use several, each in its own layer: see § 11 |
+| 9 | Sponsors | Real sponsors exist; the team adds them to `content/sponsors/` when ready. Until then the page shows the "on its way" state, never placeholders |
+
+## 11. Toolchain (decision 8)
+
+The handoff's rule stays: one tool per layer, so no two tools give direction at the same time. Several tools are used, each where it is strongest.
+
+| Layer | Tool | Used for | Why this one |
+|---|---|---|---|
+| A. Direction (system) | **Impeccable** | `docs/design/PRODUCT.md`, `docs/design/DESIGN.md`, `critique`, `audit`, `polish` | The handoff's core tool. Its docs are read every session, which keeps the design stable |
+| A. Direction (genre) | **design-taste + `brutalist-industrial` pack** | Type/colour system, grid, the "engineering blueprint" voice | Matches the ideology: no gradients or cards, a visible grid, one signal colour, data-first. Fits the mission-control references |
+| A'. Hero art direction | **Hallmark, custom mode** | The hero and signature moment only | Builds the hero first and reviews it early. Custom mode keeps our own `docs/design/DESIGN.md` instead of dealing a theme |
+| B. Gate | **Hallmark Floor + `sloplint`** | Checks every page before it is called done; CI gate in week 4 | Installed now; covers what Gesso would. Gesso can be added later as the CI tool |
+| C. Craft | **taste-typography, taste-color, taste-motion, taste-accessibility, taste-web-performance, taste-ux-copy** | Detail work on type, contrast, motion, a11y, performance, TR/EN copy | Narrow modules that do not set direction, so they do not conflict |
+| — | Superdesign | **Not used** (needs an external account; handoff marked it skip) | |
+| — | Taste full-site builder (`taste-skill:design-taste-frontend`) | **Not used** for direction (it would compete with Impeccable). Its craft modules are used | |
+
+Priority when tools disagree: user's words > `docs/design/DESIGN.md` > Hallmark Floor > `brutalist-industrial` > other skills.
+
+Notes:
+- Emil Kowalski motion skills are not installed; `taste-motion` covers that layer.
+- Node 24 is installed locally and in CI (`.nvmrc`); `engines` = `>=24`.
+- Linter: oxlint (from the scaffold). No ESLint, to avoid an extra dependency.
+
+## 12. Roles and plan
+
+| Role | Area | Person |
+|---|---|---|
+| **R1** | Infrastructure: repo, CI, deploy, DNS, Docker | Özgür Kağan Üstün |
+| **R2** | Interface: React, routing, data layer | Muhammet Slek |
+| **R3** | Design: tokens, `DESIGN.md`, Illustrator assets, hero | **PR** (pending recruitment) |
+| **R4** | Content: TR/EN copy, `content/*.json`, photos | **PR** (pending recruitment) |
+
+**PR** = pending recruitment: a member will be chosen later. Until then, R3 and R4 tasks are coordinated by R1.
+
+Order of work: repo/CI → tokens + `docs/design/DESIGN.md` → data adapter → hero → pages → quality gate → launch. The design system must be done before the hero, or the hero is built twice.
+
+**Phase 1:**
+
+| Week | Focus | Done when |
+|---|---|---|
+| 1 | Workspaces skeleton, CI, Router + i18n, data adapter, `tokens.css`, `docs/design/PRODUCT.md` + `docs/design/DESIGN.md`, content schema + first real entries | CI green; `npm run dev` shows routes in TR/EN with static data |
+| 2 | Hero video + component, home page sections, all TR copy + EN | Hero < 2 MB, reduced-motion works, Impeccable critique fixed |
+| 3 | All content pages, language switch + `hreflang`, responsive pass, Pages deploy | Every route works at 360 / 768 / 1280 / 1920 on `preview.` |
+| 4 | Anti-slop gate, ~~Lighthouse CI~~ (done), axe-core, SEO (~~sitemap~~, ~~meta/hreflang~~ done; OG images left), polish, three-facts check | Gates pass in CI; site live on `preview.turanteam.tr` |
+
+**Phase 2 (weeks 5–7):**
+- Postgres + backend containers, nginx.
+- Login, invites, sessions.
+- Agenda + `.ics`, read-only Planka board.
+- Backups and basic monitoring.
+- DNS switch.
+
+Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tasks: `docs/project/HUMAN-TASKS.md`. Original checklist: `docs/archive/HANDOFF.md` § 10.
+
+---
+
+## 13. Risks
+
+| Risk | Mitigation |
+|---|---|
+| Content arrives late (highest impact) | Collect real content in week 1. Placeholders only as `TODO(content)`. The club's Instagram is the main source |
+| Hero video gets too large | 2 MB budget enforced in CI |
+| Team gets stuck on TypeScript | 2-hour onboarding in week 1, lenient on `any` at first |
+| Too many skills give conflicting instructions | One tool per layer (§ 11) |
+| Panel leaks into phase 1 | `VITE_ENABLE_PANEL=false` plus a CI check |
+| Secrets leak into the public repo | `.env*` gitignored, no personal data in `content/`, secret scanning on |
+| Planka API changes | Adapter + cache; the UI never calls Planka directly |
+
+---
+
+## 14. Implementation log
+
+Each change to the system's infrastructure is recorded here (newest first).
+
+### 2026-12-07 — Logo and favicon uploaded (H8, partial)
+
+- The team added `frontend/public/brand/turan-logo.svg` (74 kB) and replaced `frontend/public/favicon.svg` (2.9 kB).
+- Checked: valid SVG, no scripts or event handlers or external links. The logo embeds one PNG as a data URI (the "N").
+- Rendered on light and dark: both are designed for dark backgrounds.
+- Open items for H8 are recorded in `docs/design/DESIGN.md` § Brand assets: a light-background variant, a cropped viewBox and a square favicon.
+- H7: colours extracted (red `#FF0000`, white); the official red is still to be confirmed.
+
+### 2026-12-07 — H0 done, roles assigned
+
+- H0 ✅: TXT `_github-pages-challenge-turaniha26.turanteam.tr` is present on Cloudflare (verified from outside). Its guide moved to `docs/archive/GOREV-H0-ALAN-ADI-DOGRULAMA.md`.
+- H27 🟨: R1 Özgür Kağan Üstün, R2 Muhammet Slek, R3 and R4 **PR** (pending recruitment). Role tables in § 12 and `HUMAN-TASKS.md` are updated.
+
+### 2026-12-07 — Task guides: guide while open, archive when done
+
+- New rule (`CONVENTIONS.md` § 2): open human tasks get a guide at `docs/guide/GOREV-<ID>-<SHORT-NAME>.md`, which moves to `docs/archive/` when the task is done.
+- Added `docs/guide/GOREV-H0-ALAN-ADI-DOGRULAMA.md` (H0, open).
+- Moved `docs/guide/DNS-VE-YAYIN-REHBERI.md` to `docs/archive/` (its tasks H1–H5 are done) with an archive note.
+- All links were updated.
+
+### 2026-12-07 — Default branch stays `main`
+
+The team decided not to change the default branch (H28 closed).
+- The deploy keeps running on push to `özgürünkurabiyedeposu`; the "Run workflow" button stays hidden.
+- The GitHub repo front page shows `main`'s README, so the team uses the branch link instead.
+
+### 2026-12-07 — Launch checks on the live preview
+
+| Check | Result |
+|---|---|
+| HTTPS | Enforced; `http://` → 301 → `https://`; Let's Encrypt cert valid to 2027-03-07 |
+| Routes in headless Chrome | 8/8 correct, TR and EN |
+| Bug found: `/sponsors` → 301 → `/sponsors/` | Caused by the `frontend/public/sponsors/` asset folder, which has the same name as the route. Moved to `public/images/sponsors/`, refs updated, and a CONVENTIONS rule added (no `public/` folder may share a route name). The build now deletes `.gitkeep` files from `dist` |
+| Lighthouse live, home, median of 3 | Desktop 100/100/100/100. Mobile: performance 87 (FCP 1.6 s, LCP 1.6 s, TBT 478 ms, CLS 0), accessibility 100, best practices 100, SEO 100 |
+| Deep-link HTTP status | Still 404 with correct content (SPA fallback); prerendering is planned (ROADMAP 4.1) |
+
+P0 (H1, H3, H4, H5) are all done. Week 2 (design) is next.
+
+### 2026-12-07 — HTTPS certificate issued
+
+- From the team's screenshot: custom domain `preview.turanteam.tr`, "DNS check successful"; "Enforce HTTPS" still unavailable ("certificate has not yet been issued").
+- Live check right after: the site already serves a **Let's Encrypt** certificate for `preview.turanteam.tr` (issuer YR1, valid until 2027-03-07, verify ok, HTTP/2 200). The settings page simply lagged.
+- No CAA records exist on the zone, so nothing blocks issuance.
+- H1 ✅; H5 pending (reload the page, tick the box).
+- `.gitignore` now ignores root `Screenshot*` files shared with Claude.
+
+### 2026-12-07 — Preview live
+
+| Check | Result |
+|---|---|
+| Deploy run 47888210411 (push of `e4c3a1a`) | ✅ success, so Pages Source is now GitHub Actions |
+| `preview.turanteam.tr` | Serves the React build (`/assets/index-*.js`, `#root`) |
+| Rendered in headless Chrome | `/` "Turan İHA Takımı" (tr), `/projects`, `/en/team` (en), `/yok` → 404 page: all correct |
+| `sitemap.xml`, `robots.txt` | 200 |
+| Deep links | Content is correct, but the HTTP status is 404 (SPA fallback via `404.html`). Prerendering in week 4 fixes this (ROADMAP 4.1) |
+| HTTPS | Certificate still `*.github.io`; `turaniha26.github.io/turanweb/` still redirects to `turanteam.tr`. Team to confirm the custom domain is `preview.turanteam.tr`, then H5 |
+| Root `CNAME` (`turanteam.tr`, made by GitHub in branch mode) | Removed from the work branch: in Actions mode only `frontend/public/CNAME` matters. `main` untouched |
+
+### 2026-12-07 — Deploy on push
+
+| Change | Why |
+|---|---|
+| `deploy-pages.yml` gets `on: push: branches: [özgürünkurabiyedeposu]` (keeps `workflow_dispatch`), and `npm run check:budgets` is added before the build | The team could not find "Run workflow": GitHub shows it only for workflows on the default branch (`main`) |
+| Removed `.github/workflows/main.yml` | Created empty from GitHub's "New workflow" (`0820e53`, `turaniha26`); it failed on every push and was not needed |
+| New optional H28: default branch → `özgürünkurabiyedeposu` | Shows the new README on the repo page and the manual button; `main` is untouched |
+
+The deploy job still needs Pages Source = **GitHub Actions** (H1); in branch mode the deploy step fails.
+
+### 2026-12-07 — Third check: DNS done, Pages source still wrong
+
+| Check | Result |
+|---|---|
+| Cloudflare `preview` | ✅ `CNAME turaniha26.github.io`, DNS only; resolves to GitHub 185.199.108–111.153 (H3 done) |
+| `http://preview.turanteam.tr` | 200 from GitHub, but the content is **the README rendered by Jekyll 3.10** (title "✈️ TURAN İHA Kulübü Web Sitesi \| turanweb"), not the React build (no `#root`, no `/assets/index-*.js`) |
+| `https://preview.turanteam.tr` | Certificate is still `*.github.io`; not issued for the custom domain yet |
+| Our deploy workflow | Never run; only "pages build and deployment" (branch mode) runs exist |
+| `turaniha26.github.io` → "Merhaba" | A separate user-site repo, unrelated to this project |
+| `turaniha26.github.io/turanweb/` | Still redirects to `turanteam.tr` (old value or cache); the root `CNAME` file in the branch still says `turanteam.tr` |
+| `main` | Unchanged since `349cc59 Create CNAME` |
+
+Remaining: H1 (Source → GitHub Actions; domain `preview.turanteam.tr`), H4 (run deploy), H5 (HTTPS). After that, remove the root `CNAME` from the work branch. Docs updated: `HUMAN-TASKS.md`, `TEST-RAPORU.md` § 5b, the guide's error table.
+
+### 2026-12-07 — Second DNS / Actions check
+
+| Check | Result | Needed |
+|---|---|---|
+| `preview.turanteam.tr`, authoritative + 1.1.1.1 + 8.8.8.8 | Proxied `A` 104.21.10.46 / 172.67.189.238 → still **525** | `CNAME preview → turaniha26.github.io`, DNS only (H3) |
+| GitHub Actions runs | Three **"pages build and deployment"** runs on `özgürünkurabiyedeposu` (2 cancelled, 1 success). Our `Deploy preview to GitHub Pages` workflow has not run. CI green | — |
+| What that means | Pages is enabled with **Source = Deploy from a branch**. That publishes the raw repo through Jekyll, not the built `frontend/dist` | Source → **GitHub Actions** (H1), then run our deploy workflow (H4) |
+| Pages custom domain | `turaniha26.github.io/turanweb/` → 301 → `turanteam.tr`, so the domain is set to the **apex** | Change it to `preview.turanteam.tr` |
+| `turanteam.tr` today | Serves "Sitemiz yapım aşamasındadır" from a non-GitHub origin behind Cloudflare | Keep untouched; this confirms the apex must not go to Pages now |
+
+The guide's error table gained the two new symptoms.
+
+GitHub itself committed a root `CNAME` file containing `turanteam.tr` to **both** `özgürünkurabiyedeposu` (`86b6b08`) and `main` (`349cc59`), authored by `turaniha26`, when the custom domain was saved in branch-deploy mode. This is the only change on `main` since the first commit; Claude did not touch `main`.
+- In GitHub Actions mode, the root `CNAME` is not used; `frontend/public/CNAME` (`preview.turanteam.tr`) is.
+- After the team switches Source to GitHub Actions and sets the domain to `preview.turanteam.tr`, the root `CNAME` can be deleted from the work branch. Left in place for now, so the team's ongoing setup is not disturbed.
+
+### 2026-12-07 — DNS check and setup guide
+
+| Check | Result |
+|---|---|
+| Cloudflare authoritative answer for `preview.turanteam.tr` | Proxied `A` records 104.21.10.46 / 172.67.189.238, the same as the apex. No `CNAME` to `turaniha26.github.io` yet, so H3 is not effective |
+| `https://preview.turanteam.tr` | Still Cloudflare 525 |
+| GitHub Pages custom domain | The team entered **`turanteam.tr`** (apex). It must be **`preview.turanteam.tr`** (decision 2, `public/CNAME`); the apex stays reserved for the phase 2 VPS and currently points elsewhere |
+| Deploy workflow | Not run yet |
+
+Added `docs/guide/DNS-VE-YAYIN-REHBERI.md`: a click-by-click Turkish guide covering every GitHub/Cloudflare screen and field, DNS only, TXT domain verification and common errors. It is linked from `README.md`, `docs/README.md` and `HUMAN-TASKS.md` (H0 added as a recommended item).
+
+### 2026-12-05 — Front-door README for non-technical members
+
+- The root `README.md` was rewritten in Turkish with emoji markers. It has:
+  - a 🧭 "what do you want to do?" table: one-click GitHub web **upload** links (`/upload/<branch>/<folder>`) and **edit** links (`/edit/<branch>/<file>`) to the work branch, so no install is needed;
+  - a coloured folder map (🟢🟡🔴 touch level);
+  - copy-paste content examples with a field table, file-size limits and "never do" rules;
+  - developer setup in a collapsed section.
+- `docs/README.md` paths became clickable.
+- The beginner guide gained a "no install" path.
+- `CONVENTIONS.md` records the README format and the clickable-links rule.
+
+### 2026-12-05 — Tasks sorted by priority
+
+- `docs/project/HUMAN-TASKS.md` is now ordered by priority, P0 urgent to P3 later. IDs are unchanged.
+- H22 (KVKK consent) moved before H10 (team photos), because the members are minors.
+- H27 (role assignment) moved up, since every task needs an owner.
+- `docs/project/ROADMAP.md` has a new "Priority order" table that merges human (H) and Claude (C1–C9) tasks with their dependencies.
+
+### 2026-12-05 — Final checks before launch
+
+Full results in plain Turkish: `docs/guide/TEST-RAPORU.md`.
+
+| Check | Result |
+|---|---|
+| `npm run check` | Pass (lint 0, typecheck 0, content 4/4, hero 0 / 2 MB, build, sitemap 10 URLs) |
+| CI, last 3 runs | Pass |
+| Routes in headless Chrome | 9/9 correct (TR, EN, 404 for unknown project and unknown path), correct `lang` and title |
+| Screenshots 360 / 768 / 1280 / 1920 | No overflow; Turkish glyphs render |
+| Lighthouse desktop (3 routes, median of 3) | Performance 100, Accessibility 100, Best practices 100, SEO 100 |
+| Lighthouse mobile (3 routes, median of 3) | Performance 82–85 (TBT 374–580 ms), Accessibility 100, Best practices 100, SEO 100 |
+| `npm audit --omit=dev` | 0 vulnerabilities |
+
+Fixed during the checks: `frontend/index.html` had lost its `<link rel="icon">` while the template was cleaned, so the browser requested `/favicon.ico` (404) and best practices scored 96. The link is restored, and the score is now 100.
+
+Still open (human): Pages source (H1), Cloudflare DNS only (H3), first deploy (H4).
+
+### 2026-12-05 — Beginner documentation and convention check
+
+- New `docs/guide/` (Turkish, for apprentices and non-technical members): `BASLANGIC-REHBERI.md` (concepts, setup, adding content, what never to do, troubleshooting) and `DOSYA-REHBERI.md` (every file with a "touch level" 🟢🟡🔴).
+- Every `.ts`, `.tsx` and `.css` source file now starts with a one-line plain-English explanation.
+- Folder READMEs added: `design/`, `scripts/`, `frontend/`, `packages/shared/`.
+- Convention check:
+  - `CLAUDE.md` and `PRODUCT.md` now open with a title and one purpose sentence.
+  - `CONVENTIONS.md` gained rules for the `guide/` folder (Turkish, ASCII names), folder READMEs, header comments, `hooks.ts` for a set of hooks, and no README in `public/`.
+  - All other files already matched the conventions.
+
+### 2026-12-05 — Docs reorganized, naming conventions
+
+| Before | After |
+|---|---|
+| `docs/ROADMAP.md`, `docs/HUMAN-TASKS.md` | `docs/project/` |
+| `docs/ARCHITECTURE.md`, `docs/REPO-MAP.md` | `docs/system/` |
+| `docs/DESIGN.md`, `docs/PRODUCT.md`, `DESIGN-REFERENCES.md` (root) | `docs/design/` |
+| `SKILLS.md` (root) | `docs/ai/` |
+| `docs/HANDOFF.md` | `docs/archive/` |
+| — | New: `docs/README.md` (index by role), `docs/system/CONVENTIONS.md` (naming and layout format) |
+
+The root now holds only `README.md`, `CLAUDE.md` (tool requirement), the folders and config files. All references were updated. No code paths changed.
+
+### 2026-12-05 — Planning docs
+
+Added `docs/project/HUMAN-TASKS.md` (human-only tasks H1–H27), `docs/project/ROADMAP.md` (weeks 1–7: integration points and done criteria) and `docs/system/REPO-MAP.md` (every path and what it affects). `README.md` and `CLAUDE.md` link them.
+
+### 2026-12-05 — CI fix and bundle trim
+
+The first Lighthouse CI run failed. Reproduced locally with a downloaded Chrome:
+
+| Problem | Fix |
+|---|---|
+| Chrome crashed at start (sandbox not allowed on Ubuntu 24 runners) | `lighthouserc.json` → `chromeFlags: --no-sandbox --headless=new` |
+| Performance 0.76 (TBT 820 ms) | Zod removed from the browser bundle: static content is trusted because CI validates it; the API adapter and Zod load lazily in API mode only. All pages except Home are lazy route chunks. Main JS 496 → 403 kB (127 kB gzip). Performance is now 0.82–0.84 (3 runs) |
+| Performance still < 0.90 | Lighthouse performance is a **warning** until week 4 (accessibility 1.00, SEO 1.00 and best practices 0.96 stay blocking or at target). Week 4 options: prerender the routes to static HTML (removes the JS-before-first-paint cost) and/or inline the critical CSS |
+| Node 20 deprecation warning | `actions/checkout@v5`, `actions/setup-node@v5` |
+
+Lighthouse now runs 3 times and takes the median.
+
+### 2026-12-05 — SEO base, budgets, Lighthouse gate (pulled forward from weeks 3–4)
+
+| Change | Detail | Where |
+|---|---|---|
+| Page meta | `useDocumentMeta(title, description)` now sets title, `<html lang>`, meta description, canonical, `hreflang` tr/en/x-default; TR/EN `meta.description` strings; static description in `index.html` for no-JS crawlers | `frontend/src/lib/seo/`, locales |
+| Sitemap + robots | Generated after every build from the routes + `content/projects` slugs, both languages with `xhtml:link` alternates. `SITE_URL` env overrides the base (default `https://preview.turanteam.tr`) | `scripts/generate-sitemap.ts` → `dist/sitemap.xml`, `dist/robots.txt` |
+| Media budget | `npm run check:budgets` fails if `public/media/hero/` > 2 MB; part of `npm run check` and CI | `scripts/check-budgets.ts` |
+| Lighthouse CI | Runs on the built site in CI: performance ≥ 0.90 and accessibility ≥ 0.95 are errors; best practices and SEO ≥ 0.90 are warnings. No local dependency (`npx @lhci/cli`) | `lighthouserc.json`, `ci.yml` |
+
+Repo status at this point:
+- `CI` is green on every push.
+- Pages is still not enabled (public API 404).
+- `preview.turanteam.tr` returns Cloudflare 525 (record proxied; the team will switch it to DNS only).
+- `/install-github-app` failed with "Couldn't access repository": the Claude GitHub App needs installing by a repo admin on GitHub, see the manual setup guide in the claude-code-action repository's `docs/setup.md`.
+- `main` is untouched (still `db86c34 first commit`).
+
+### 2026-12-05 — GitHub environment
+
+| Change | Detail |
+|---|---|
+| `github-pages` environment | Deployment branches set to **No restriction** (so `özgürünkurabiyedeposu` can deploy) |
+| Cloudflare | `preview` record still **proxied**; switching to DNS only is pending the team's access. Deploy waits for it |
+| Pages source | Not yet visible through the public API (404). Confirm Settings → Pages → Source: **GitHub Actions** |
+| CI | Second run on the branch also succeeded |
+
+### 2026-12-05 — Environment: Node 24, CI, asset folders
+
+| Change | Detail |
+|---|---|
+| Node | Node **v24.23.0** (npm 11.21.3) installed via nvm and set as the nvm default. `engines.node` raised to `>=24`. `npm run check` passes on 24 |
+| CI | GitHub Actions enabled. First `CI` run on `özgürünkurabiyedeposu` **succeeded** |
+| Pages | Not live yet: the Pages API returns 404 (Pages not enabled in repo settings), and `preview.turanteam.tr` returns Cloudflare **525** because the record is proxied (orange cloud). Fix: Settings → Pages → Source: GitHub Actions, set the Cloudflare record to DNS only, then run "Deploy preview" |
+| Asset folders | `frontend/public/{brand, media/hero, images/projects, images/team, images/history, sponsors}` and `design/` (sources, not shipped), with `.gitkeep`. Upload guide in `README.md` |
+
+### 2026-12-05 — Week 1 infrastructure
+
+| Area | What exists | Where |
+|---|---|---|
+| Monorepo | npm workspaces: `frontend`, `packages/*`. `backend/` is a phase 2 placeholder, not a workspace yet | `package.json` |
+| Root scripts | `dev`, `build`, `lint`, `typecheck`, `validate:content`, `check` (all four in a row) | `package.json` |
+| Node | `.nvmrc` = 24 (engines later raised to `>=24`) | `.nvmrc` |
+| Shared contract | Zod 4 schemas: `project`, `teamMember`, `historyEvent` (+ `source` field for the three-facts rule), `sponsor`, `meta`. Team schema has **no e-mail** (public repo) | `packages/shared/src/` |
+| Content | Empty `index.json` per collection plus rules | `content/` |
+| Validation | `npm run validate:content` parses every collection with the shared schemas | `scripts/validate-content.ts` |
+| Frontend | React 19, Vite 8, TS 7, React Router 8, react-i18next, TanStack Query 5 | `frontend/` |
+| Data layer | `DataSource` interface; `staticAdapter` (bundled JSON, validated in CI) and `apiAdapter` (phase 2, lazy-loaded with Zod); `VITE_DATA_MODE` switch; TanStack Query hooks | `frontend/src/lib/data/` |
+| Routes | TR at `/`, EN at `/en`: home, projects, projects/:slug, team, history, sponsors, 404 | `frontend/src/app/router.tsx` |
+| i18n | `common` namespace TR/EN; `useLocalized()` picks `_tr`/`_en` fields; `<html lang>` follows the route | `frontend/src/lib/i18n/` |
+| Styles | `tokens.css` (colour roles, type scale, spacing, motion; light + dark), `reset.css` (`overflow-x: clip`, reduced motion), CSS Modules. Colours are placeholders: `TODO(brand)` | `frontend/src/styles/` |
+| Fonts | Self-hosted via Fontsource, Latin + Latin Extended subsets only (Turkish coverage) | `global.css` |
+| Accessibility base | Skip link, `:focus-visible`, landmark nav, language link with `hreflang` | `Layout.tsx` |
+| Pages hosting | `public/CNAME` = `preview.turanteam.tr`; build copies `index.html` to `404.html` | `frontend/package.json` |
+| CI | lint, typecheck, content validation, build, panel-leak check on every push/PR | `.github/workflows/ci.yml` |
+| Deploy | Pages workflow, **manual trigger only** until the release branch is chosen | `.github/workflows/deploy-pages.yml` |
+| Env | `.env.example`, `.env.production` (phase 1 values, no secrets) | `frontend/` |
+
+Verified: `npm run check` passes (lint, typecheck, content validation, build). All routes return 200 from `vite preview`. No headless browser is installed on this machine, so there was no visual check (no design yet anyway).
+
+Not done in week 1, still open:
+- `react-hook-form` is installed only when the first form arrives.
+- Brand palette and logo files (`TODO(brand)`).
+- First real content entries (R4).
+- GitHub Pages must be enabled in the repo settings (Source: GitHub Actions) and the Cloudflare record added.
+- The JS bundle is ~150 kB gzip (Zod included); review it in week 4.

@@ -1,0 +1,31 @@
+# Product
+
+Who the site is for, what it must achieve, and the tone it speaks in. Design decisions in `docs/design/DESIGN.md` follow from this.
+
+> Written from the planning handoff and the team's answers. Refine it with `/impeccable` (init) when the team reviews it.
+
+## Who
+- **Owner:** Turan İHA (UAV) Club, Hacı Şöhret Demiröz Science High School. A newly founded high-school UAV team.
+- **Audiences, in order:**
+  1. Sponsors and potential sponsors: is this team serious and worth supporting?
+  2. Competition juries and the aviation community: what have they built and flown?
+  3. Students at the school: can I join, and what would I do?
+  4. Families and teachers.
+
+## What it is for
+- Show real work: aircraft and projects, flight results, team history.
+- Make the sponsors visible, and make it easy to become one.
+- Phase 2: a private panel for members (agenda, tasks from Planka).
+
+## Primary actions
+- Sponsors: contact the team / see the sponsor page.
+- Students: follow on Instagram, apply to join (channel to be decided).
+
+## Constraints
+- It must not look AI-made (acceptance criterion).
+- Content comes only from the club (Instagram `turan.havacilik`, the team's photos and videos). Nothing is invented.
+- TR is the main language, EN is complete.
+- Budget: 4 weeks to the public site; static hosting on GitHub Pages; team new to the stack.
+
+## Tone
+Engineering notebook, not marketing. Precise, factual and confident without bragging. A high-school team that builds and flies real aircraft, and shows the numbers.

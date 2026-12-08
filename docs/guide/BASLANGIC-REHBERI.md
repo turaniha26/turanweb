@@ -1,0 +1,110 @@
+# Başlangıç Rehberi
+
+Bu repo'ya yeni katılan, yazılım ve sunucu konularını henüz bilmeyen ekip üyeleri için yazılmış, adım adım bir rehber. Hiçbir şey bilmediğini varsayar.
+
+---
+
+## 1. Bu repo ne?
+
+Burası **Turan İHA Kulübü web sitesinin** bütün dosyalarının durduğu yer. Kod, metinler, fotoğraflar ve belgeler hepsi burada.
+
+- **Repo (depo):** Projenin bütün dosyalarını ve her değişikliğin geçmişini tutan klasör. Bizimki GitHub'da: `turaniha26/turanweb`.
+- **Git:** Dosyalardaki değişiklikleri kaydeden program. "Kim, neyi, ne zaman değiştirdi?" sorusunun cevabını tutar. Bir şey bozulursa eski hale dönebiliriz.
+- **GitHub:** Repo'nun internetteki kopyası. Ekip oradan paylaşır.
+
+## 2. Sözlük: duyacağın kelimeler
+
+| Kelime | Basitçe ne demek |
+|---|---|
+| **Commit** | Bir değişikliği "kaydet" demek. Her commit'in kısa bir açıklaması olur |
+| **Push** | Bilgisayarındaki commit'leri GitHub'a göndermek |
+| **Pull** | GitHub'daki yeni değişiklikleri bilgisayarına almak |
+| **Branch (dal)** | Ana çizgiyi bozmadan çalışmak için ayrı bir kopya. Bizim çalışma dalımız: `özgürünkurabiyedeposu`. **`main` dalına asla push yapılmaz** |
+| **Node.js** | JavaScript'i bilgisayarda çalıştıran program. Siteyi hazırlamak için gerekir (sürüm 24) |
+| **npm** | Node ile gelen paket yöneticisi. `npm install` gerekli kütüphaneleri indirir, `npm run ...` hazır komutları çalıştırır |
+| **Paket / kütüphane** | Başkalarının yazdığı, bizim kullandığımız hazır kod (React gibi) |
+| **React** | Web sayfasını parça parça (bileşen) kurmamızı sağlayan kütüphane |
+| **TypeScript (.ts / .tsx)** | Hataları daha yazarken yakalayan JavaScript. `.tsx` = içinde sayfa parçası olan TypeScript |
+| **Bileşen (component)** | Sayfanın tekrar kullanılabilen bir parçası: menü, kutu, buton |
+| **JSON (.json)** | Verinin düzenli yazıldığı metin dosyası. İçeriklerimiz (projeler, ekip) bu formatta |
+| **Şema** | "Bu JSON'da hangi alanlar olmalı?" kuralları. Yanlış yazarsan şema seni uyarır |
+| **Build (derleme)** | Kodu tarayıcının anlayacağı son haline çevirmek. Sonuç `frontend/dist/` klasörüne çıkar |
+| **CI** | GitHub'ın her push'ta otomatik çalıştırdığı kontroller. Yeşil ✓ her şey yolunda, kırmızı ✗ bir şey bozuk demek |
+| **Deploy (yayınlama)** | Hazır siteyi internete koymak. Biz önce GitHub Pages'e koyuyoruz |
+| **GitHub Pages** | GitHub'ın ücretsiz site barındırma hizmeti. Önizleme adresimiz: `preview.turanteam.tr` |
+| **DNS / Cloudflare** | Alan adını (`turanteam.tr`) doğru sunucuya yönlendiren ayarlar. Bizde Cloudflare'de duruyor |
+| **Token (tasarım)** | Renk, yazı tipi ve boşluk değerlerinin tek yerde tutulduğu değişkenler. `tokens.css` dosyasında |
+| **i18n** | Sitenin çok dilli olması (Türkçe + İngilizce) |
+| **Slug** | Adres çubuğundaki kısa isim: `/projects/turan-1` içindeki `turan-1` |
+
+## 3. En kolay yol: bilgisayarına hiçbir şey kurmadan
+
+Fotoğraf yüklemek, içerik eklemek ya da yazı düzeltmek için **hiçbir program kurman gerekmez**:
+
+1. GitHub'a giriş yap.
+2. Repo'nun [ana sayfasındaki](../../README.md) 🧭 **"Ne yapmak istiyorsun?"** tablosundan işini bul.
+3. 🔗 bağlantıya tıkla. Doğru klasör, doğru dalda (`özgürünkurabiyedeposu`) açılır.
+4. Dosyanı sürükle bırak ya da metni düzenle, sonra yeşil **Commit changes** düğmesine bas.
+5. Birkaç dakika sonra [Actions](https://github.com/turaniha26/turanweb/actions) sayfasında en üst satır 🟢 yeşilse iş tamam.
+
+Aşağıdaki kurulum sadece bilgisayarında siteyi görmek ya da kod yazmak isteyenler için.
+
+## 3b. Bilgisayarını hazırla (bir kerelik, isteğe bağlı)
+
+1. **Git'i kur:** <https://git-scm.com>
+2. **Node 24'ü kur:** Önce nvm'i kur (Linux/Mac), sonra terminalde `nvm install 24` yaz. Windows kullanıyorsan Node 24 kurulum dosyasını indir.
+3. **Repo'yu indir:**
+   ```bash
+   git clone https://github.com/turaniha26/turanweb.git
+   cd turanweb
+   git checkout özgürünkurabiyedeposu
+   ```
+4. **Kütüphaneleri indir:** `npm install`
+5. **Siteyi kendi bilgisayarında aç:** `npm run dev` yaz, sonra tarayıcıda <http://localhost:5173> adresine git. Durdurmak için terminalde `Ctrl + C`.
+
+## 4. En sık yapacağın iş: içerik eklemek
+
+Örnek: yeni bir proje eklemek.
+
+1. Önce güncel hali al: `git pull`
+2. `content/projects/index.json` dosyasını aç. `README.md` içindeki örneğe bakarak yeni bir kayıt ekle.
+3. Fotoğrafı `frontend/public/images/projects/` klasörüne koy. Adı projenin slug'ı olsun: `turan-1.avif`. Kurallar: `docs/system/CONVENTIONS.md` § 5.
+4. Kontrol et: `npm run validate:content`. Hata varsa hangi alanın yanlış olduğunu söyler.
+5. Her şeyi kontrol et: `npm run check`
+6. Kaydet ve gönder:
+   ```bash
+   git add .
+   git commit -m "Add TURAN-1 project"
+   git push origin özgürünkurabiyedeposu
+   ```
+7. GitHub'da **Actions** sekmesine bak. Yeşil ✓ görürsen tamamdır.
+
+Git kullanmak istemiyorsan dosyaları altyapı sorumlusuna (R1) gönder, o ekler.
+
+## 5. Asla yapma
+
+- `main` dalına push yapma.
+- Repo'ya şifre, token, e-posta adresi ya da telefon numarası koyma. **Repo herkese açık**, herkes görür.
+- Sayı, başarı, alıntı ya da kişi uydurma. Her bilginin bir kaynağı olmalı.
+- İzin almadan kimsenin fotoğrafını koyma.
+- Ne yaptığını bilmediğin bir dosyayı silme. Önce `docs/guide/DOSYA-REHBERI.md`'ye bak, emin değilsen sor.
+
+## 6. Bir şey bozulursa
+
+| Durum | Ne yap |
+|---|---|
+| `npm run check` hata veriyor | Mesajın ilk satırını oku. `FAIL content/...` içerik hatasıdır ve hangi alan olduğunu yazar |
+| GitHub'da CI kırmızı ✗ | Actions → kırmızı çalışma → kırmızı adım. Hata orada yazıyor |
+| `npm install` hata veriyor | `node -v` yaz. `v24` ile başlamıyorsa `nvm use 24` |
+| Bir dosyayı yanlışlıkla değiştirdin | `git checkout -- dosya-yolu` dosyayı son kayıtlı haline döndürür |
+| Hiçbir şey anlamadın | Sor. Soru sormak, bir şeyi bozmaktan iyidir |
+
+## 7. Sonra ne okumalıyım?
+
+| Ne öğrenmek istiyorsun | Dosya |
+|---|---|
+| Hangi dosya ne işe yarıyor (basit anlatım) | `docs/guide/DOSYA-REHBERI.md` |
+| Dosyalara nasıl isim verilir | `docs/system/CONVENTIONS.md` |
+| Sırada hangi işler var (önem sırasına göre) | `docs/project/ROADMAP.md`, `docs/project/HUMAN-TASKS.md` |
+| Site şu an çalışıyor mu, test sonuçları | `docs/guide/TEST-RAPORU.md` |
+| Tüm belgelerin listesi | `docs/README.md` |
