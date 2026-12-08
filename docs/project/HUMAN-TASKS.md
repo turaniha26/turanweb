@@ -71,7 +71,7 @@ Do these in this order; each one needs the previous one.
 |---|---|---|---|---|---|
 | 22 | H16 | Sponsors (when the time comes) | R4 | `content/sponsors/index.json` + logos in `frontend/public/images/sponsors/`. **Written permission** from each sponsor to show the logo | ⬜ |
 | 23 | H23 | VPS access | R1 | SSH key for the deploy user; Docker and nginx on the server | ⬜ |
-| 24 | H24 | Planka details | R1 | Version, board IDs, list → status mapping. The API token goes **only** into the VPS `.env`, never into the repo or a chat | ⬜ |
+| 24 | H24 | Planka details | R1 | Address known: `https://planka.turanteam.tr`. Still needed: version, board IDs, list → status mapping. The API token goes **only** into the VPS `.env`, never into the repo or a chat | ⬜ |
 | 25 | H26 | First admin account | R1 | Created on the server with the seed script; invites are sent from the panel after that | ⬜ after H23 |
 | 26 | H25 | DNS cut-over | R1 (Cloudflare) | Apex `turanteam.tr` → VPS IP; `preview.` stays on Pages as staging | ⬜ last step of phase 2 |
 | 27 | H6 | Install the Claude GitHub App (optional) | R1 (repo admin) | `/install-github-app` failed with "Couldn't access repository". Install the app from GitHub as the repo admin and follow the claude-code-action manual setup guide (`docs/setup.md` in that repo) | ⬜ optional |

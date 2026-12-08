@@ -1,5 +1,6 @@
 // Home page (/ and /en). Week 2 layout plan: each section has its own structure; Slot boxes mark content still to come.
 import { Link } from 'react-router';
+import { LINKS } from '../app/links';
 import { localizedPath, useLang } from '../app/paths';
 import { useDocumentMeta } from '../lib/seo/useDocumentMeta';
 import { FlightPath } from '../components/FlightPath';
@@ -10,14 +11,13 @@ import { useBi } from '../lib/i18n/useBi';
 // TODO(content): replace every <Slot> with real content from the team. No invented numbers, names or results.
 const AIRCRAFT = ['01', '02', '03'];
 // No "join the team" action: members are selected by the club, there is no open application.
-const INSTAGRAM = 'https://www.instagram.com/turan.havacilik/';
 
 export default function Home() {
   const b = useBi();
   const DISCIPLINES = [b('Mekanik', 'Mechanical'), b('Elektronik', 'Electronics'), b('Yazılım', 'Software'), b('Tasarım', 'Design'), b('PR', 'PR')];
   const AUDIENCES = [
     { who: b('Firmaysan', 'For companies'), act: b('Sponsor ol', 'Become a sponsor'), to: '/sponsors', external: false },
-    { who: b('Merak ediyorsan', 'For the curious'), act: b("Instagram'da takip et", 'Follow on Instagram'), to: INSTAGRAM, external: true },
+    { who: b('Merak ediyorsan', 'For the curious'), act: b("Instagram'da takip et", 'Follow on Instagram'), to: LINKS.instagram, external: true },
   ];
   useDocumentMeta();
   const lang = useLang();

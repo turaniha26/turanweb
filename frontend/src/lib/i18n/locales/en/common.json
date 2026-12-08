@@ -38,7 +38,11 @@
   },
   "footer": {
     "school": "Hacı Şöhret Demiröz Science High School",
-    "instagram": "Instagram"
+    "instagram": "Instagram",
+    "follow": "Follow",
+    "tools": "Team tools",
+    "gitNote": "Our code repository · member sign-in",
+    "plankaNote": "Our task board · member sign-in"
   },
   "meta": {
     "description": "Turan UAV Club of Hacı Şöhret Demiröz Science High School: projects, team, history and sponsors."

@@ -137,6 +137,7 @@ Run with Node 24 directly (TypeScript type stripping, no build step).
 | `components/Logo.*` | Club wordmark; swaps black/white file per theme | 🌐 Header |
 | `components/ThemeToggle.*` | Light/dark switch, remembers the choice | 🌐 Header, all pages |
 | `lib/i18n/useBi.ts` | Inline TR/EN text for temporary layout labels | 🌐 Home + page plans (temporary) |
+| `app/links.ts` | External addresses (Instagram, git.turanteam.tr, planka.turanteam.tr) | 🌐 Footer, Home |
 | `components/FlightPath.*` | Faint dashed route + plane that follows it on scroll (home background) | 🌐 Home |
 | `components/LangToggle.*` | TR/EN switch with sliding thumb | 🌐 Header |
 | `components/PagePlan.*` | Temporary "page plan" block of Slot boxes | 🌐 Inner pages (temporary) |

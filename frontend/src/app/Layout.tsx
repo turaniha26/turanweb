@@ -7,11 +7,11 @@ import { LangToggle } from '../components/LangToggle';
 import { Logo } from '../components/Logo';
 import { ThemeToggle } from '../components/ThemeToggle';
 import type { Language } from '../lib/i18n';
+import { LINKS } from './links';
 import { localizedPath } from './paths';
 import styles from './Layout.module.css';
 
 const NAV = ['', 'projects', 'team', 'history', 'sponsors'] as const;
-const INSTAGRAM = 'https://www.instagram.com/turan.havacilik/';
 
 export function Layout({ lang }: { lang: Language }) {
   const { t, i18n } = useTranslation();
@@ -53,9 +53,27 @@ export function Layout({ lang }: { lang: Language }) {
       </main>
       <footer className={styles.footer}>
         <Container>
-          <div className={styles.footerRow}>
-            <span>{t('footer.school')}</span>
-            <a href={INSTAGRAM} rel="noopener noreferrer" target="_blank">{t('footer.instagram')}</a>
+          <div className={styles.footerGrid}>
+            <p className={styles.footerSchool}>{t('footer.school')}</p>
+            <div>
+              <h2 className={styles.footerHead}>{t('footer.follow')}</h2>
+              <ul className={styles.footerList}>
+                <li><a href={LINKS.instagram} rel="noopener noreferrer" target="_blank">{t('footer.instagram')} <span aria-hidden="true">↗</span></a></li>
+              </ul>
+            </div>
+            <div>
+              <h2 className={styles.footerHead}>{t('footer.tools')}</h2>
+              <ul className={styles.footerList}>
+                <li>
+                  <a href={LINKS.git} rel="noopener noreferrer" target="_blank">Git <span aria-hidden="true">↗</span></a>
+                  <span className={styles.footerNote}>{t('footer.gitNote')}</span>
+                </li>
+                <li>
+                  <a href={LINKS.planka} rel="noopener noreferrer" target="_blank">Planka <span aria-hidden="true">↗</span></a>
+                  <span className={styles.footerNote}>{t('footer.plankaNote')}</span>
+                </li>
+              </ul>
+            </div>
           </div>
         </Container>
       </footer>

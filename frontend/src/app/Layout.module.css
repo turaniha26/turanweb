@@ -44,4 +44,11 @@
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
-.footerRow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); }
+.footerGrid { display: grid; gap: var(--space-8); }
+@media (min-width: 48rem) { .footerGrid { grid-template-columns: 2fr 1fr 1fr; } }
+.footerSchool { margin: 0; color: var(--color-text); }
+.footerHead { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 400; text-transform: uppercase; letter-spacing: 0.08em; }
+.footerList { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.footerList a { color: var(--color-text); text-decoration: none; display: inline-flex; min-height: 1.75rem; align-items: center; gap: var(--space-1); }
+.footerList a:hover { color: var(--color-signal-text); text-decoration: underline; }
+.footerNote { display: block; color: var(--color-text-muted); }

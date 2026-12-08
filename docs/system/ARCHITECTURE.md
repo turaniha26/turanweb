@@ -316,6 +316,13 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-08 — Links to the team's own Git and Planka
+
+- New `frontend/src/app/links.ts`: Instagram, `https://git.turanteam.tr` (the team's self-hosted Git) and `https://planka.turanteam.tr` (Planka task board). Every external link reads from this one file.
+- The footer now has 3 columns: school · Follow (Instagram) · Team tools (Git, Planka, each marked "member sign-in"). External links open in a new tab.
+- Both hosts answered when checked: Git 303 → `/explore`, Planka 200.
+- Phase 2 step 5.8 and the task app 6.1 will use `planka.turanteam.tr` as the Planka API base (H24).
+
 ### 2026-12-08 — Plan: site additions, panel content management, member apps
 
 The plan only; no code yet.

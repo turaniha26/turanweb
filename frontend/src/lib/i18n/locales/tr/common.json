@@ -38,7 +38,11 @@
   },
   "footer": {
     "school": "Hacı Şöhret Demiröz Fen Lisesi",
-    "instagram": "Instagram"
+    "instagram": "Instagram",
+    "follow": "Takip et",
+    "tools": "Ekip araçları",
+    "gitNote": "Kod depomuz · üye girişi",
+    "plankaNote": "Görev panomuz · üye girişi"
   },
   "meta": {
     "description": "Hacı Şöhret Demiröz Fen Lisesi Turan İHA Kulübü: projeler, ekip, geçmiş ve sponsorlar."
