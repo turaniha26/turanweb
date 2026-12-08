@@ -4,7 +4,7 @@ import styles from './FlightPath.module.css';
 
 // Route in a 100 × 1000 box, stretched to the wrapper's size. It swings side to side down the page.
 const ROUTE =
-  'M 88 0 C 88 90, 12 90, 12 180 C 12 270, 88 270, 88 360 C 88 450, 12 450, 12 540 C 12 630, 88 630, 88 720 C 88 810, 12 810, 12 900 C 12 950, 50 980, 50 1000';
+  'M 97 0 C 97 90, 3 90, 3 180 C 3 270, 97 270, 97 360 C 97 450, 3 450, 3 540 C 3 630, 97 630, 97 720 C 97 810, 3 810, 3 900 C 3 950, 50 975, 50 995';
 
 export function FlightPath() {
   const box = useRef<HTMLDivElement>(null);
@@ -17,22 +17,39 @@ export function FlightPath() {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     const len = p.getTotalLength();
     let frame = 0;
+    let shown = 0; // progress currently drawn; eases toward the scroll target so the plane glides behind the scroll
 
-    const place = () => {
-      frame = 0;
-      const r = el.getBoundingClientRect();
-      // Progress: 0 when the wrapper's top reaches mid-screen, 1 when its bottom does.
-      const mid = window.innerHeight / 2;
-      const t = still.matches ? 0 : Math.min(1, Math.max(0, (mid - r.top) / r.height));
+    // Target progress: 0 when the wrapper's top is at mid-screen, 1 when the page is scrolled to the very bottom.
+    const target = () => {
+      if (still.matches) return 0;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const start = top - window.innerHeight / 2;
+      const end = document.documentElement.scrollHeight - window.innerHeight;
+      return end <= start ? 1 : Math.min(1, Math.max(0, (window.scrollY - start) / (end - start)));
+    };
+
+    const draw = (t: number) => {
+      const w = el.clientWidth, h = el.clientHeight;
       const at = p.getPointAtLength(t * len);
       const ahead = p.getPointAtLength(Math.min(len, t * len + 2));
-      const sx = r.width / 100, sy = r.height / 1000;
-      const angle = (Math.atan2((ahead.y - at.y) * sy, (ahead.x - at.x) * sx) * 180) / Math.PI;
+      const back = t * len + 2 > len ? p.getPointAtLength(t * len - 2) : at;
+      const from = back === at ? at : back, to = back === at ? ahead : at;
+      const sx = w / 100, sy = h / 1000;
+      const angle = (Math.atan2((to.y - from.y) * sy, (to.x - from.x) * sx) * 180) / Math.PI;
       pl.style.transform = `translate(${at.x * sx}px, ${at.y * sy}px) translate(-50%, -50%) rotate(${angle}deg)`;
     };
-    const request = () => { if (!frame) frame = requestAnimationFrame(place); };
 
-    place();
+    const tick = () => {
+      const goal = target();
+      shown += (goal - shown) * 0.06; // smaller = slower glide
+      if (Math.abs(goal - shown) < 0.0005) shown = goal;
+      draw(shown);
+      frame = shown === goal ? 0 : requestAnimationFrame(tick);
+    };
+    const request = () => { if (!frame) frame = requestAnimationFrame(tick); };
+
+    shown = target();
+    draw(shown);
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', request);
     return () => {

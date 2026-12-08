@@ -7,3 +7,5 @@
 }
 .plane { position: absolute; top: 0; left: 0; color: var(--color-text); opacity: 0.16; will-change: transform; }
 .plane path { fill: currentColor; }
+/* Desktop: the route spans the full window width, so the plane comes in from the screen edges */
+@media (min-width: 60rem) { .box { inset-inline: calc(50% - 50vw); } }

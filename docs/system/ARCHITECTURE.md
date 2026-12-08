@@ -316,6 +316,12 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-08 — Flight path tuned
+
+- **Reaches the end:** progress now runs from "wrapper top at mid-screen" to "page scrolled to the bottom", so the plane always finishes the route.
+- **Slower:** the plane eases toward the scroll target (factor 0.06 per frame), so it glides behind the scroll.
+- **Desktop edges:** the route box spans the full window width (`inset-inline: calc(50% - 50vw)` at ≥ 60rem) and swings 3–97 %. `body { overflow-x: clip }` prevents sideways scroll.
+
 ### 2026-12-08 — Scroll motion replaced: background flight path
 
 - Removed the scan-in CSS animation.
