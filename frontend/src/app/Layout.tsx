@@ -3,6 +3,8 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { Container } from '../components/Container';
+import { Logo } from '../components/Logo';
+import { ThemeToggle } from '../components/ThemeToggle';
 import type { Language } from '../lib/i18n';
 import { localizedPath, switchLanguagePath } from './paths';
 import styles from './Layout.module.css';
@@ -25,7 +27,9 @@ export function Layout({ lang }: { lang: Language }) {
       <header className={styles.header}>
         <Container>
           <div className={styles.bar}>
-            <Link className={styles.wordmark} to={localizedPath(lang, '/')}>TURAN</Link>
+            <Link className={styles.wordmark} to={localizedPath(lang, '/')} aria-label={t('homeLabel')}>
+              <Logo className={styles.logo} />
+            </Link>
             <nav className={styles.nav} aria-label="Primary">
               <ul>
                 {NAV.map((key) => (
@@ -37,6 +41,9 @@ export function Layout({ lang }: { lang: Language }) {
                   <Link to={switchLanguagePath(pathname, other)} hrefLang={other} lang={other} aria-label={t('langSwitchLabel')}>
                     {t('langSwitch')}
                   </Link>
+                </li>
+                <li>
+                  <ThemeToggle />
                 </li>
               </ul>
             </nav>

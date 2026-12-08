@@ -4,6 +4,11 @@
     <meta charset="UTF-8" />
     
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <script>
+      // Apply the stored theme before the first paint (no flash). Falls back to the system setting.
+      try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TURAN</title>
     <meta name="description" content="Hacı Şöhret Demiröz Fen Lisesi Turan İHA Kulübü: projeler, ekip, geçmiş ve sponsorlar." />

@@ -4,8 +4,8 @@
   inset-inline-start: var(--space-4);
   inset-block-start: var(--space-4);
   padding: var(--space-2) var(--space-4);
-  background: var(--color-accent);
-  color: var(--color-accent-text);
+  background: var(--brand-black);
+  color: var(--color-signal-contrast);
   transform: translateY(-200%);
 }
 .skip:focus-visible { transform: none; }
@@ -19,8 +19,9 @@
   gap: var(--space-4);
   padding-block: var(--space-4);
 }
-.wordmark { font-family: var(--font-display); font-weight: 700; text-decoration: none; }
-.nav ul { display: flex; flex-wrap: wrap; gap: var(--space-4); padding: 0; list-style: none; }
+.wordmark { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.logo { height: 2rem; }
+.nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); padding: 0; list-style: none; }
 .nav a { text-decoration: none; color: var(--color-text-muted); }
 .nav a:hover, .nav a[aria-current='page'] { color: var(--color-text); text-decoration: underline; }
 

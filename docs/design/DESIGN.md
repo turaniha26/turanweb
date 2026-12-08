@@ -9,19 +9,20 @@ The source of truth for every visual decision. If a decision is missing, add it 
 - **Signature moment:** the hero video (made by the team). An optional, short boot-log intro (see `docs/design/DESIGN-REFERENCES.md`) only if it stays under ~1.5 s, is skippable, runs once per session and is off under reduced motion. Only one signature moment on the site.
 - **Hero art direction:** Hallmark in custom mode, against this file.
 
-## Brand assets (from the logo, 2026-12-07)
+## Brand assets and colour (2026-12-08)
 
-| File | What | Notes |
-|---|---|---|
-| `frontend/public/brand/turan-logo.svg` | Full logo: crescent and star, "TURAN" wordmark with a drone above the A | White + red, **made for dark backgrounds**: the white letters vanish on light ones. Large empty canvas (viewBox 661×855, logo in a thin middle band): crop before use. The "N" is an embedded PNG inside the SVG, so it blurs at large sizes |
-| `frontend/public/favicon.svg` | The "A" with the drone | Wide (292×116), not square; white parts invisible on light browser tabs; unreadable at 16 px |
+| File | Use |
+|---|---|
+| `frontend/public/brand/turan-dark.svg` | Black wordmark, for the light theme |
+| `frontend/public/brand/turan-light.svg` | White wordmark, for the dark theme |
+| `frontend/public/turanicon.svg` | The "A" + drone mark (white + red, needs a dark ground) |
+| `frontend/public/turkishflag.svg` | Crescent and star |
+| `frontend/public/favicon.svg` | `turanicon` on a black rounded square: readable on any tab |
 
-Colours in the files: **red `#FF0000`** and **white `#FFFFFF`**, on a dark ground.
-
-Consequences for the design:
-- The signal colour is red. Pure `#FF0000` on white has a contrast of 4.0:1, which fails AA for body text. Use it for large type, marks and fills; a slightly darker red token is needed for small red text. To be decided in the design pass.
-- A dark surface is the natural home of the logo. The light theme needs a dark-text logo variant (`logo-mono.svg`), requested from R3/R1.
-- `TODO(brand)`: confirm whether `#FF0000` is the official red or an export default.
+Palette (official red confirmed): **red `#FF0000`**, **black `#0A0A0A`**, **white**, neutral greys. Red is the only signal colour.
+- Pure red is for marks, large type and fills. Small red text uses `--color-signal-text` (`#D00000` on light, `#FF4D4D` on dark) so it passes AA.
+- Two themes: light (default) and dark. The theme follows the system setting until the visitor uses the header toggle; the choice is stored in `localStorage` and applied before first paint (`index.html`).
+- `Logo.tsx` swaps the wordmark file per theme.
 
 ## Type
 | Role | Font | Use |

@@ -42,5 +42,16 @@
   },
   "meta": {
     "description": "Turan UAV Club of Hacı Şöhret Demiröz Science High School: projects, team, history and sponsors."
+  },
+  "homeLabel": "TURAN home",
+  "theme": {
+    "to": {
+      "dark": "Switch to dark theme",
+      "light": "Switch to light theme"
+    },
+    "label": {
+      "dark": "Dark",
+      "light": "Light"
+    }
   }
 }

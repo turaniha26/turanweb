@@ -316,6 +316,14 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-08 — Brand palette and themes (week 2 start)
+
+- New brand files from the team (via `main`, commit `48c0aa4`) are pulled into the work branch.
+- `tokens.css` was rewritten: brand primitives plus light and dark colour roles via `data-theme` and `prefers-color-scheme`.
+- Added `Logo.tsx` and `ThemeToggle.tsx`; the header now uses both. A no-flash theme script is in `index.html`.
+- `favicon.svg` is now `turanicon` on a black square.
+- H7 ✅, H8 ✅.
+
 ### 2026-12-08 — PR #1 merged into `main`
 
 - The team merged PR #1 (`özgürünkurabiyedeposu` → `main`) as merge commit `6f6c5bc`. CI on `main` is green.

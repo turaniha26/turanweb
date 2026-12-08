@@ -42,5 +42,16 @@
   },
   "meta": {
     "description": "Hacı Şöhret Demiröz Fen Lisesi Turan İHA Kulübü: projeler, ekip, geçmiş ve sponsorlar."
+  },
+  "homeLabel": "TURAN ana sayfa",
+  "theme": {
+    "to": {
+      "dark": "Koyu temaya geç",
+      "light": "Açık temaya geç"
+    },
+    "label": {
+      "dark": "Koyu",
+      "light": "Açık"
+    }
   }
 }
