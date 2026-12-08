@@ -316,6 +316,12 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-08 — PR #1 merged into `main`
+
+- The team merged PR #1 (`özgürünkurabiyedeposu` → `main`) as merge commit `6f6c5bc`. CI on `main` is green.
+- Difference between the branches afterwards: `main` is 2 commits ahead (the merge and `349cc59`) and has a root `CNAME` with `turanteam.tr`. The work branch removed that file on purpose; in Actions mode only `frontend/public/CNAME` (`preview.turanteam.tr`) is used. Otherwise the trees are identical.
+- A PR `main` → `özgürünkurabiyedeposu` would bring the root `CNAME` back. Recommended: delete the root `CNAME` on `main` first. Claude cannot open PRs here (no `gh`/token), so the team opens it from the compare page.
+
 ### 2026-12-07 — Logo and favicon uploaded (H8, partial)
 
 - The team added `frontend/public/brand/turan-logo.svg` (74 kB) and replaced `frontend/public/favicon.svg` (2.9 kB).
