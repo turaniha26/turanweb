@@ -58,22 +58,9 @@ Light and dark are both defined. Contrast: WCAG 2.2 AA minimum.
 - `--radius` is 4 px; one radius per nesting level.
 
 ## Motion
-- Only `transform` and `opacity`; never `transition: all`.
-- Durations: `--duration-fast` 120 ms and `--duration-base` 200 ms; easing `--ease-out`.
-- Everything has a `prefers-reduced-motion` fallback. Content is visible without JavaScript-driven animation.
 
-## Content rules
-- At least **3 verifiable facts** per page (date, measurement, result, flight time), each with a source.
-- Images are the team's own or licensed. No stock photos.
-- No number without a source. Missing content is marked `TODO(content): …`.
-
-## Banned
-- Purple or indigo gradients, gradient text, glassmorphism.
-- Cards inside cards, rounded-plus-shadow everywhere, a centred hero with three icon cards.
-- Decorative 01/02/03 numbering, eyebrow labels, middle-dot meta strings, decorative status dots.
-- Emoji as icons, invented stats, testimonials or logo walls.
-- Empty phrases ("innovative solutions beyond limits").
-
-## Motion
-
-One signature motion, "scan-in": scroll-driven left-to-right `clip-path` reveal plus a one-time red scan line on thick rules. No fade-ups, no bouncing, no looping. Disabled under reduced motion. New motion must reuse this idea or have a stated purpose.
+One signature motion: **flight path**. Below the hero, a faint dashed S-curve route runs down the page behind the content (`FlightPath.tsx`). A small, faint plane silhouette follows it as the visitor scrolls, nose along the route.
+- Opacity is about 0.15: it should be felt, not noticed.
+- Nothing moves without scrolling, and nothing loops.
+- Under reduced motion the plane stays parked at the start.
+- The earlier "scan-in" reveal was removed (2026-12-08). Add no other motion without a stated purpose.

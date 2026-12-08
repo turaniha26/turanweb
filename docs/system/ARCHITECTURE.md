@@ -316,6 +316,13 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-08 — Scroll motion replaced: background flight path
+
+- Removed the scan-in CSS animation.
+- Added `components/FlightPath.tsx`: an SVG dashed S-curve route (100×1000 box, stretched, `vector-effect: non-scaling-stroke`) behind every home section after the hero.
+- A plane silhouette is placed with `getPointAtLength` from scroll progress and rotated along the route. Updates are rAF-throttled, with passive listeners.
+- Faint (opacity about 0.15), `aria-hidden` and `pointer-events: none`. The plane is parked under reduced motion.
+
 ### 2026-12-08 — Scroll motion: "scan-in"
 
 - **What:** home sections, titles, catalog rows, table rows, discipline columns, telemetry cells and audience rows reveal left to right with a `clip-path` wipe, like paper under a scanner. A red scan line runs once along the catalog's thick rule.

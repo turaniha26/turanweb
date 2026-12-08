@@ -1,0 +1,9 @@
+/* Styles for FlightPath.tsx: faint, behind the content, never clickable. */
+.box { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.route { position: absolute; inset: 0; width: 100%; height: 100%; }
+.route path {
+  fill: none; stroke: var(--color-text); stroke-width: 1.5; stroke-dasharray: 2 10; stroke-linecap: round;
+  vector-effect: non-scaling-stroke; opacity: 0.14;
+}
+.plane { position: absolute; top: 0; left: 0; color: var(--color-text); opacity: 0.16; will-change: transform; }
+.plane path { fill: currentColor; }

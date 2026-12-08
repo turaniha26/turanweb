@@ -2,6 +2,7 @@
 import { Link } from 'react-router';
 import { localizedPath, useLang } from '../app/paths';
 import { useDocumentMeta } from '../lib/seo/useDocumentMeta';
+import { FlightPath } from '../components/FlightPath';
 import { Slot } from '../components/Slot';
 import styles from './Home.module.css';
 import { useBi } from '../lib/i18n/useBi';
@@ -47,6 +48,8 @@ export default function Home() {
         </dl>
       </section>
 
+      <div className={styles.flight}>
+        <FlightPath />
       {/* About: one large statement, a narrow aside, a photo that breaks the column */}
       <section className={styles.about} aria-labelledby="about-title">
         <h2 id="about-title" className={styles.label}>{b('Biz kimiz', 'Who we are')}</h2>
@@ -136,6 +139,7 @@ export default function Home() {
           ))}
         </ul>
       </section>
+      </div>
     </>
   );
 }

@@ -90,34 +90,6 @@
 .act { font-family: var(--font-display); font-size: var(--text-3xl); }
 .row:hover .act, .row:focus-visible .act { color: var(--color-signal-text); }
 
-/*
- * Scroll motion: one idea, used everywhere on this page. Parts are "scanned in" from left to right like a document
- * passing under a scanner, and a red scan line runs along each thick rule. Driven by scroll position (no JS, no
- * timers, nothing loops). Browsers without scroll timelines and visitors who prefer reduced motion see the static page.
- */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .sectionTitle, .label, .catalogRow, .table tbody tr, .discipline, .audiences li, .telemetry > div {
-      animation: scan-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-    .catalog { position: relative; }
-    .catalog::before {
-      content: ''; position: absolute; inset-block-start: -3px; inset-inline: 0; height: 3px;
-      background: var(--color-signal); transform-origin: left;
-      animation: scan-line linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 40%;
-    }
-  }
-}
-@keyframes scan-in {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
-@keyframes scan-line {
-  0% { transform: scaleX(0); opacity: 1; }
-  80% { transform: scaleX(1); opacity: 1; }
-  100% { transform: scaleX(1); opacity: 0; }
-}
+/* Wrapper for everything after the hero: holds the background flight path */
+.flight { position: relative; isolation: isolate; }
+.flight > section { position: relative; z-index: 1; }
