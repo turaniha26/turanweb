@@ -73,3 +73,7 @@ Light and dark are both defined. Contrast: WCAG 2.2 AA minimum.
 - Decorative 01/02/03 numbering, eyebrow labels, middle-dot meta strings, decorative status dots.
 - Emoji as icons, invented stats, testimonials or logo walls.
 - Empty phrases ("innovative solutions beyond limits").
+
+## Motion
+
+One signature motion, "scan-in": scroll-driven left-to-right `clip-path` reveal plus a one-time red scan line on thick rules. No fade-ups, no bouncing, no looping. Disabled under reduced motion. New motion must reuse this idea or have a stated purpose.

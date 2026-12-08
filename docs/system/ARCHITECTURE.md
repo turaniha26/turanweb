@@ -316,6 +316,12 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-08 — Scroll motion: "scan-in"
+
+- **What:** home sections, titles, catalog rows, table rows, discipline columns, telemetry cells and audience rows reveal left to right with a `clip-path` wipe, like paper under a scanner. A red scan line runs once along the catalog's thick rule.
+- **How:** pure CSS scroll-driven animation (`animation-timeline: view()`) in `Home.module.css`, with no JS, no timers and nothing that loops. It is tied to scroll position, so it plays backwards when scrolling up.
+- **Gated:** by `@supports` (browsers without scroll timelines show the static page) and by `prefers-reduced-motion`.
+
 ### 2026-12-08 — White hero in light mode, stable header controls
 
 - `--color-band-*` tokens: the hero is white with black text on the light theme and stays dark on the dark theme.
