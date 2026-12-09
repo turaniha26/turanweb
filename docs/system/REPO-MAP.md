@@ -44,6 +44,7 @@ Start at `docs/README.md`. Naming rules: `docs/system/CONVENTIONS.md`.
 | **`docs/design/`** | *How it looks and for whom* | |
 | `docs/design/PRODUCT.md` | Audience, purpose, constraints, tone | 📄 |
 | `docs/design/DESIGN.md` | Design system source of truth | 🌐 via `tokens.css` |
+| `docs/design/HUMAN-DESIGN-PRINCIPLES.md` | Evidence-graded design principles from checked research; rejected claims listed | 📄 Read with the anti-pattern list |
 | `docs/design/AI-PATTERNS-TO-AVOID.md` | Anti-AI-look checklist with severities and a self-audit of the site | 📄 Checked on every UI change |
 | `docs/design/DESIGN-REFERENCES.md` | Inspiration traits, **without names or addresses** | 📄 Must never name sources |
 | **`docs/ai/`** | *AI tooling* | |

@@ -54,6 +54,7 @@ Teknik ve daha ayrıntılı sürümü: `docs/system/REPO-MAP.md` (İngilizce).
 | `docs/system/CONVENTIONS.md` | Dosya ve klasörlere nasıl isim verileceği | Herkes |
 | `docs/design/PRODUCT.md` | Site kimin için, ne amaçla yapılıyor | R3, R4 |
 | `docs/design/DESIGN.md` | Tasarım kuralları: renkler, yazı tipleri, yasaklar | R3 |
+| `docs/design/HUMAN-DESIGN-PRINCIPLES.md` | Araştırmaya göre iyi tasarımı ne iyi yapar; doğrulanamayan iddialar ayrı listede | R3, Claude |
 | `docs/design/AI-PATTERNS-TO-AVOID.md` | Siteyi "yapay zeka yapmış" gibi gösteren özellikler ve onların yerine ne yaptığımız | R3, Claude |
 | `docs/design/DESIGN-REFERENCES.md` | İlham alınan sitelerden çıkarılan özellikler (isimsiz) | R3 |
 | `docs/ai/SKILLS.md` | Claude'un kullandığı yapay zekâ araçları | R1 |

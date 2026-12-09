@@ -316,6 +316,17 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-09 — Human design principles (evidence-graded)
+
+- New `docs/design/HUMAN-DESIGN-PRINCIPLES.md`: findings that were read and checked, graded A/B/C.
+  - Lindgaard 2006, full text.
+  - Tuch 2012, abstract.
+  - Reinecke 2013, full text.
+  - Aesthetic-usability effect and F-pattern, practitioner research.
+  - Line length, mixed evidence.
+- It also lists claims that were **not used** because they were unverified or overstated (for example "75 % of credibility…", the overstated reading of "50 ms").
+- **Key consequence:** keep the structure familiar and make the surface distinctive; fewer elements per screen. `DESIGN.md` links the file.
+
 ### 2026-12-09 — Phase 2 on hold; third anti-AI round
 
 - **H23 / phase 2 on hold:** The VPS question goes to the team first; no phase 2 work is done until then.

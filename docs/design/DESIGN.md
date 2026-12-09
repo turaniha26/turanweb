@@ -59,7 +59,7 @@ Light and dark are both defined. Contrast: WCAG 2.2 AA minimum.
 
 ## Anti-patterns
 
-Every UI change is checked against `docs/design/AI-PATTERNS-TO-AVOID.md` (traits that make a site look AI-generated, with severities and a self-audit).
+Every UI change follows `docs/design/HUMAN-DESIGN-PRINCIPLES.md` (evidence-graded) and is checked against `docs/design/AI-PATTERNS-TO-AVOID.md` (traits that make a site look AI-generated, with severities and a self-audit).
 
 ## Motion
 
