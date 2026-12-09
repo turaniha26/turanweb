@@ -6,10 +6,10 @@ Work that only people on the team can do: access, accounts, real content and dec
 |---|---|---|
 | **R1** | Infrastructure: repo, CI, deploy, DNS, Docker | Özgür Kağan Üstün |
 | **R2** | Interface: React, routing, data layer | Muhammet Slek |
-| **R3** | Design: tokens, `DESIGN.md`, Illustrator assets, hero | **PR** (pending recruitment) |
-| **R4** | Content: TR/EN copy, `content/*.json`, photos | **PR** (pending recruitment) |
+| **R3** | Design: tokens, `DESIGN.md`, Illustrator assets, hero | Şevval Yıldız |
+| **R4** | Content: TR/EN copy, `content/*.json`, photos | Feryal Ceylin Erten |
 
-**PR** = pending recruitment: a member will be chosen later. Until then, R3 and R4 tasks are coordinated by R1.
+All four roles were assigned on 2026-12-09. Each person's detailed brief, with limits, is in `docs/guide/roller/` (local only, not committed).
 
 Status: ⬜ open · 🟨 in progress · ✅ done · IDs (H1…H27) never change, even when the order does.
 
@@ -42,7 +42,7 @@ Do these in this order; each one needs the previous one.
 
 | Order | # | Task | Owner | Where it goes / how | Status |
 |---|---|---|---|---|---|
-| 5 | H27 | Assign R1–R4 to people | Club | R1 Özgür Kağan Üstün, R2 Muhammet Slek, R3 and R4 **PR** (pending recruitment). Choose R3 and R4 later and update the role table above and `docs/system/ARCHITECTURE.md` § 12 | 🟨 2026-12-07: R1, R2 assigned; R3, R4 pending |
+| 5 | H27 | Assign R1–R4 to people | Club | R1 Özgür Kağan Üstün, R2 Muhammet Slek, R3 Şevval Yıldız, R4 Feryal Ceylin Erten | ✅ 2026-12-09 |
 | 6 | H7 | Brand colours (official palette) | R3 | Send hex/OKLCH values; Claude writes them into `docs/design/DESIGN.md` + `frontend/src/styles/tokens.css` | ✅ 2026-12-08: official red `#FF0000`; palette red, black, white + greys |
 | 7 | H8 | Logo files | R3 | `frontend/public/brand/logo.svg`, `logo-mono.svg`, `favicon.svg`; Illustrator sources in `design/` | ✅ 2026-12-08: `brand/turan-dark.svg` (light bg), `brand/turan-light.svg` (dark bg), `turanicon.svg`, `turkishflag.svg` |
 | 8 | H22 | KVKK / consent for students (minors) | Club advisor | Written consent for names and photos **before** H10. A short privacy note for the footer | ⬜ |
@@ -75,14 +75,14 @@ Do these in this order; each one needs the previous one.
 | 25 | H26 | First admin account | R1 | Created on the server with the seed script; invites are sent from the panel after that | ⬜ after H23 |
 | 26 | H25 | DNS cut-over | R1 (Cloudflare) | Apex `turanteam.tr` → VPS IP; `preview.` stays on Pages as staging | ⬜ last step of phase 2 |
 | 27 | H6 | Install the Claude GitHub App (optional) | R1 (repo admin) | `/install-github-app` failed with "Couldn't access repository". Install the app from GitHub as the repo admin and follow the claude-code-action manual setup guide (`docs/setup.md` in that repo) | ⬜ optional |
-| 28 | H29 | Choose the final fonts | R1 → R3 when assigned | Avoid fonts on AI-default lists (Inter, Geist, Space Grotesk; see `docs/design/AI-PATTERNS-TO-AVOID.md` § 8). Current fonts (Space Grotesk, IBM Plex Sans, JetBrains Mono) are temporary. Send the font names (and licence: must be free for web, e.g. OFL). Claude swaps them in `frontend/src/styles/global.css` and `tokens.css` (`--font-*`); nothing else changes | ⬜ later |
-| 29 | H30 | Team list: ~40 members + alumni | R4 (PR, pending) / R1 | For each person: name, department (mechanical / electronics / software / design / pr), role, lead yes/no, photo with consent. Alumni: graduation year. Plus the advisor teacher and the team captain. No e-mail or phone | ⬜ |
+| 28 | H29 | Choose the final fonts | R3 (Şevval) | Avoid fonts on AI-default lists (Inter, Geist, Space Grotesk; see `docs/design/AI-PATTERNS-TO-AVOID.md` § 8). Current fonts (Space Grotesk, IBM Plex Sans, JetBrains Mono) are temporary. Send the font names (and licence: must be free for web, e.g. OFL). Claude swaps them in `frontend/src/styles/global.css` and `tokens.css` (`--font-*`); nothing else changes | ⬜ later |
+| 29 | H30 | Team list: ~40 members + alumni | R4 (Feryal) | For each person: name, department (mechanical / electronics / software / design / pr), role, lead yes/no, photo with consent. Alumni: graduation year. Plus the advisor teacher and the team captain. No e-mail or phone | ⬜ |
 
 ### Site additions and member platform (planned 2026-12-08; plan in `docs/project/ROADMAP.md` § Phase 1+ and § Phase 3)
 
 | Order | # | Task | Owner | Notes | Status |
 |---|---|---|---|---|---|
-| 30 | H31 | Sponsorship deck (PDF) | R4 (PR) + R3 | Who we are, what sponsors get, contact. Put it in `frontend/public/files/sponsorluk-dosyasi.pdf`, under 5 MB | ⬜ |
+| 30 | H31 | Sponsorship deck (PDF) | R4 + R3 | Who we are, what sponsors get, contact. Put it in `frontend/public/files/sponsorluk-dosyasi.pdf`, under 5 MB | ⬜ |
 | 31 | H32 | Results with sources | R4 | Year, competition, placement and a link to the official results list for each result. Goes into `content/history/` | ⬜ |
 | 32 | H33 | Next competition and date | R1 | Name, date and official link, used for the countdown. Optional | ⬜ optional |
 | 33 | H34 | Press links | R4 | Links to news articles about the team. Optional | ⬜ optional |
@@ -92,7 +92,7 @@ Do these in this order; each one needs the previous one.
 | 37 | H38 | Choose the first member apps | Team | Recommended first: tasks (Planka), announcements, calendar. Confirm or change the order in ROADMAP § Phase 3 | ⬜ |
 | 38 | H39 | Inventory starting list | Electronics + Mechanical leads | Parts (motors, batteries, boards…): name, quantity, who has it. A spreadsheet is fine; Claude imports it | ⬜ phase 3 |
 | 39 | H40 | Knowledge base starting documents | Department leads | Assembly guides, software setup, competition rules: existing files or notes | ⬜ phase 3 |
-| 40 | H41 | Alumni contact consent | R4 (PR) | Which alumni agree to be listed and contacted for mentoring | ⬜ phase 3 |
+| 40 | H41 | Alumni contact consent | R4 | Which alumni agree to be listed and contacted for mentoring | ⬜ phase 3 |
 
 ---
 

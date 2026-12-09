@@ -238,7 +238,7 @@ VPS cut-over:
 | 2 | Subdomain | `preview.turanteam.tr` approved (`frontend/public/CNAME`) |
 | 3 | DNS | Managed in **Cloudflare**. Add `CNAME preview → turaniha26.github.io`, **DNS only** (grey cloud) until Pages issues the certificate |
 | 4 | Planka | The team holds the API token. Board IDs and list → status mapping are collected in phase 2; the token goes only in VPS env, never in the repo |
-| 5 | Roles R1–R4 | **Answered 2026-12-07:** R1 Özgür Kağan Üstün, R2 Muhammet Slek, R3/R4 PR (pending recruitment). See § 12 |
+| 5 | Roles R1–R4 | **Answered 2026-12-07:** R1 Özgür Kağan Üstün, R2 Muhammet Slek; **2026-12-09:** R3 Şevval Yıldız, R4 Feryal Ceylin Erten. See § 12 |
 | 6 | Font | Space Grotesk (display) + IBM Plex Sans (body) + JetBrains Mono (figures) kept for now. Reason in `docs/design/DESIGN.md` |
 | 7 | Hero | Pre-rendered video in phase 1, **made by the team**. The site provides the slot (§ 7, item 6) |
 | 8 | Design tools | Use several, each in its own layer: see § 11 |
@@ -271,10 +271,10 @@ Notes:
 |---|---|---|
 | **R1** | Infrastructure: repo, CI, deploy, DNS, Docker | Özgür Kağan Üstün |
 | **R2** | Interface: React, routing, data layer | Muhammet Slek |
-| **R3** | Design: tokens, `DESIGN.md`, Illustrator assets, hero | **PR** (pending recruitment) |
-| **R4** | Content: TR/EN copy, `content/*.json`, photos | **PR** (pending recruitment) |
+| **R3** | Design: tokens, `DESIGN.md`, Illustrator assets, hero | Şevval Yıldız |
+| **R4** | Content: TR/EN copy, `content/*.json`, photos | Feryal Ceylin Erten |
 
-**PR** = pending recruitment: a member will be chosen later. Until then, R3 and R4 tasks are coordinated by R1.
+All four roles were assigned on 2026-12-09. Each person's detailed brief, with limits, is in `docs/guide/roller/` (local only, not committed).
 
 Order of work: repo/CI → tokens + `docs/design/DESIGN.md` → data adapter → hero → pages → quality gate → launch. The design system must be done before the hero, or the hero is built twice.
 
@@ -315,6 +315,11 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 ## 14. Implementation log
 
 Each change to the system's infrastructure is recorded here (newest first).
+
+### 2026-12-09 — Roles complete (H27 ✅)
+
+- R3 Şevval Yıldız (design), R4 Feryal Ceylin Erten (content). Role tables in § 12, `HUMAN-TASKS.md`, ROADMAP, README and DOSYA-REHBERI are updated; tasks that said "PR (pending)" now name the role.
+- Per-person role briefs (tasks, upload paths, limits, definition of done) are in `docs/guide/roller/ROL-R1…R4-*.md`. They are **local only** (gitignored), because they name students and the repo is public.
 
 ### 2026-12-09 — Second anti-AI research round applied
 

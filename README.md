@@ -30,7 +30,7 @@ Bağlantılar doğrudan doğru klasöre, doğru dala (`özgürünkurabiyedeposu`
 | 💬 | **Sitedeki İngilizce yazıları** değiştirmek | [Düzenle](https://github.com/turaniha26/turanweb/edit/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/src/lib/i18n/locales/en/common.json) | Türkçesini de değiştirdiysen bunu da değiştir |
 | 🖌️ | **Tasarım kaynak dosyası** (Illustrator) saklamak | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/design) | Sitede yayınlanmaz, sadece saklanır |
 | 🌐 | Yayın ve alan adı ayarları nasıl yapılmıştı? (tamamlandı) | [DNS ve Yayın](docs/archive/DNS-VE-YAYIN-REHBERI.md) · [Alan adı doğrulama](docs/archive/GOREV-H0-ALAN-ADI-DOGRULAMA.md) | Yayın bozulursa hata tablolarına bak |
-| 👥 | **Kim neden sorumlu?** | [Roller](docs/project/HUMAN-TASKS.md) | R1 Özgür Kağan Üstün · R2 Muhammet Slek · R3, R4 seçilecek |
+| 👥 | **Kim neden sorumlu?** | [Roller](docs/project/HUMAN-TASKS.md) | R1 Özgür Kağan Üstün · R2 Muhammet Slek · R3 Şevval Yıldız · R4 Feryal Ceylin Erten |
 | ✅ | **Yaptığım değişiklik sorunsuz mu?** | [Kontrollere bak](https://github.com/turaniha26/turanweb/actions) | En üstteki satır 🟢 yeşilse tamam, 🔴 kırmızıysa sor |
 | 📋 | **Sırada ne iş var?** | [Görev listesi](docs/project/HUMAN-TASKS.md) | En üstteki 🔴 işler en acil olanlar |
 | 📊 | **Site şu an çalışıyor mu?** | [Test raporu](docs/guide/TEST-RAPORU.md) | |

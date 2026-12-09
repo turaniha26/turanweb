@@ -13,7 +13,7 @@ Teknik ve daha ayrıntılı sürümü: `docs/system/REPO-MAP.md` (İngilizce).
 
 ## Ana klasör (en üst)
 
-| Dosya / klasör | Ne? | Kim dokunur? (R1 Özgür Kağan Üstün · R2 Muhammet Slek · R3/R4 seçilecek) | Seviye |
+| Dosya / klasör | Ne? | Kim dokunur? (R1 Özgür Kağan Üstün · R2 Muhammet Slek · R3 Şevval Yıldız · R4 Feryal Ceylin Erten) | Seviye |
 |---|---|---|---|
 | `README.md` | Repo'nun giriş sayfası, GitHub'da ilk görünen yazı. 🧭 tablosundaki tek tıkla açılan bağlantılarla fotoğraf yüklenir, içerik düzenlenir. Renkli klasör haritası da burada | Herkes okur | 🟡 |
 | `CLAUDE.md` | Yapay zekâ asistanı Claude'un bu projede uyduğu kurallar | R1 | 🔴 |
