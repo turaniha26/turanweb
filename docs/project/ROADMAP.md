@@ -1,6 +1,6 @@
 # Roadmap
 
-How the remaining weeks are built, how each step plugs into what already exists, and how we know it is done. Roles: R1 Özgür Kağan Üstün · R2 Muhammet Slek · R3 Şevval Yıldız · R4 Feryal Ceylin Erten.
+How the remaining weeks are built, how each step plugs into what already exists, and how we know it is done. Roles: R1 Özgür Kağan Üstün · R2 Muhammet Slek · R3 Şevval Yıldız · R4 Feryal Ceylin Erten. Human-only steps are referenced by their ID in `docs/project/HUMAN-TASKS.md` (H1…H41). The overall order is in **Priority order** below. Binding decisions: `docs/system/ARCHITECTURE.md`.
 
 Every step follows the same loop:
 
