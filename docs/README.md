@@ -25,6 +25,7 @@ Pick your role, click the first document in its row, then follow the links. Not 
 | | `CONVENTIONS.md` | How files and folders are named and where they go |
 | `design/` | `PRODUCT.md` | Who the site is for, its purpose and its tone |
 | | `DESIGN.md` | Design system: type, colour, spacing, motion, bans |
+| | `AI-PATTERNS-TO-AVOID.md` | Traits that make a site look AI-generated, what we do instead, self-audit |
 | | `DESIGN-REFERENCES.md` | Inspiration traits (no names or addresses) |
 | `ai/` | `SKILLS.md` | Installed AI skills and when each one is used |
 | `guide/` | *(rule)* | Open-task guides `GOREV-<ID>-….md` live here and move to `archive/` when the task is done |

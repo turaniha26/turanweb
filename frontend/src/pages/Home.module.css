@@ -1,11 +1,11 @@
 /* Styles for Home.tsx: brutalist-industrial layout. Each section uses a different structure on a shared 12-column grid. */
-.mono, .label, .counter, .status { font-family: var(--font-mono); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: 0.08em; }
+.mono, .label, .counter { font-family: var(--font-mono); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: 0.08em; }
 .label { color: var(--color-text-muted); margin: 0; }
 .sectionTitle { font-family: var(--font-display); font-size: var(--text-3xl); line-height: var(--leading-tight); margin: 0; }
 
 /* Hero: breaks out of the container to full width */
 .hero {
-  position: relative; display: grid; grid-template-rows: auto auto 1fr auto;
+  position: relative; display: grid; grid-template-rows: auto 1fr auto;
   min-height: min(88svh, 52rem);
   margin-inline: calc(50% - 50vw); margin-block-start: calc(var(--space-12) * -1);
   background: var(--color-band-bg); color: var(--color-band-text);
@@ -19,8 +19,6 @@
 }
 .heroVideo > * { opacity: 0.55; }
 @media (min-width: 60rem) { .heroVideo > * { justify-content: flex-start; padding-block-start: var(--space-16); } }
-.status { order: -1; padding: var(--space-4) var(--gutter) 0; color: var(--color-signal); }
-@media (min-width: 60rem) { .status { position: absolute; top: var(--space-8); right: var(--gutter); z-index: 1; padding: 0; } }
 .heroCopy {
   position: relative; align-self: end; display: grid; gap: var(--space-6);
   padding: var(--space-8) var(--gutter); max-width: var(--container); width: 100%; margin-inline: auto;

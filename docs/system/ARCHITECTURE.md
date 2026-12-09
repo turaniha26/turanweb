@@ -316,6 +316,11 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-09 — Anti-AI-pattern checklist; fake status tag removed
+
+- New `docs/design/AI-PATTERNS-TO-AVOID.md`: traits from published anti-slop catalogues (sources not named), grouped into colour, type, layout, components, imagery, motion, copy and code. Each trait has a severity and our rule, followed by a self-audit of the site. `DESIGN.md` now points to it.
+- The self-audit found one strong tell: the "● SİSTEM ÇEVRİMİÇİ" hero tag, a fake live status. It was removed from `Home.tsx` and `Home.module.css`.
+
 ### 2026-12-08 — Links to the team's own Git and Planka
 
 - New `frontend/src/app/links.ts`: Instagram, `https://git.turanteam.tr` (the team's self-hosted Git) and `https://planka.turanteam.tr` (Planka task board). Every external link reads from this one file.

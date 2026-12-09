@@ -28,7 +28,6 @@ export default function Home() {
         <div className={styles.heroVideo}>
           <Slot kind="video" label={b('HERO VİDEO: tam ekran uçuş görüntüsü', 'HERO VIDEO: full-screen flight footage')} note={b('Ekip hazırlayacak · WebM + MP4 + kapak · ≤ 2 MB · sessiz döngü', 'Made by the team · WebM + MP4 + poster · ≤ 2 MB · muted loop')} />
         </div>
-        <span className={styles.status} aria-hidden="true">● {b('SİSTEM ÇEVRİMİÇİ', 'SYSTEM ONLINE')}</span>
         <div className={styles.heroCopy}>
           <h1 id="hero-title" className={styles.heroTitle}>
             Turan<br />{b('İHA Takımı', 'UAV Team')}

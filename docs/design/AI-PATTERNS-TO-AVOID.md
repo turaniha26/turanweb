@@ -1,0 +1,119 @@
+# AI Patterns to Avoid
+
+The traits that make a website look AI-generated, collected from published anti-slop catalogues and design write-ups (2026-12-09), and what this site does instead. Sources are deliberately not named, the same rule as `DESIGN-REFERENCES.md`.
+
+**How to use it:** check every new page or component against this list before it ships, then run Hallmark `sloplint` (week 4 gate). Priority on conflict: the user's words > `DESIGN.md` > this list.
+
+**The core idea:** one of these traits alone proves nothing, but **a combination of defaults** does. Each trait below has a severity:
+- 🔴 **Strong fingerprint:** never use it.
+- 🟠 **Common default:** only with a stated reason.
+- 🟡 **Weak signal:** fine when it is clearly deliberate.
+
+---
+
+## 1. Colour
+
+| Trait | Why it reads as AI | Severity | Our rule |
+|---|---|---|---|
+| Purple → blue gradients (hero, buttons, backgrounds) | The default "AI product" palette | 🔴 | No gradients. Brand is red / black / white |
+| Framework default palette as brand (indigo, slate) | Copied from tutorials | 🔴 | Colours only from `tokens.css` |
+| Neon accents (cyan, green, pink) on near-black | "Hacker terminal" with no identity | 🔴 | One signal colour: red `#FF0000` |
+| Glowing coloured shadows / halos | Glow as a fake "premium" effect | 🔴 | No glow, no coloured shadow |
+| Gradient text on headings or numbers | Text used as decoration | 🔴 | Solid text only |
+| The accent everywhere (headings, icons, borders, buttons) | Nothing stands out any more | 🟠 | Red only for: signal marks, catalog numbering and the active control |
+| Pure `#000` / `#fff` with no tonal system | No designed palette | 🟡 | Neutrals are a scale (`#0A0A0A`, `#161616`, `#F4F4F4`, …) |
+| Washed-out grey text on dark or coloured grounds; pastel text on white | Fails contrast | 🔴 | AA 4.5:1 for body text; `--color-signal-text` for small red text |
+
+## 2. Typography
+
+| Trait | Why | Severity | Our rule |
+|---|---|---|---|
+| Inter / Roboto / system-ui for everything | The default stack | 🔴 | Grotesk display + sans body + mono labels (fonts are temporary, H29; the pairing stays) |
+| One weight everywhere; display type at body size | No hierarchy | 🔴 | Large display headlines with tight leading; clear weight steps |
+| Title Case On Every Heading And Button | AI writing default | 🟠 | Sentence case in TR and EN |
+| Gradient or animated text | Decoration | 🔴 | Never |
+| Mono used everywhere for a "tech" feel | Costume, not function | 🟠 | Mono **only** for labels, metadata, numbers and specs |
+| Headlines wrapping to 5–6 lines; loose tracking on body text | Untuned defaults | 🟠 | Short headlines; tracking only on small uppercase labels |
+
+## 3. Layout and sections
+
+| Trait | Why | Severity | Our rule |
+|---|---|---|---|
+| Centered hero stack: logo, headline, subline, two buttons, blob | The safe default | 🔴 | Full-bleed real flight video; left-aligned title; telemetry bar |
+| Hero → 3 feature cards → testimonials → pricing → FAQ → footer | Template section order | 🔴 | Each section has its own structure: catalog rows, ledger table, department rows |
+| Three (or 4×4) identical cards in a row | The most common AI layout | 🔴 | Rows, tables, asymmetric splits; equal grids only for genuinely equal items (members, logos) |
+| Cards around everything, cards inside cards | Container reflex | 🔴 | Rules (lines) and spacing separate content; no card shadows |
+| One spacing value everywhere; identical dividers between all sections | No rhythm | 🟠 | Spacing scale; dividers vary (thick rule = major section, hairline = row) |
+| Full-screen mobile hero hiding all content | Copied desktop pattern | 🟠 | On phones the hero stacks: video, then title, then text |
+| Floating decorative shapes / blobs | Filler | 🔴 | The only background element is the flight route, and it means something |
+
+## 4. Components
+
+| Trait | Why | Severity | Our rule |
+|---|---|---|---|
+| `rounded-2xl` + soft `shadow-lg` on every box | The card reflex | 🔴 | `--radius: 2px`, no drop shadows |
+| Glassmorphism (blurred translucent panels) | Fashion default | 🔴 | Never |
+| Big icon in a coloured circle above every heading | Template marker | 🔴 | No decorative icons; numbers and labels instead |
+| Two equal hero CTAs ("Get started" + "Learn more") | No priority | 🟠 | One action per audience, written as a sentence |
+| Decorative sparklines / fake charts | Look like data, say nothing | 🔴 | Show only real numbers, or "—" until they exist |
+| Missing hover / focus / disabled states | Unfinished | 🔴 | Every control has visible focus (`--color-focus`) and hover |
+| Modals for everything; default spinners and initials avatars | Defaults left in | 🟠 | Inline states (`QueryState`); real photos with consent |
+
+## 5. Imagery and icons
+
+| Trait | Why | Severity | Our rule |
+|---|---|---|---|
+| Generic stock photos (handshakes, laptops, smiling people) | No link to the club | 🔴 | Only the team's own photos and videos |
+| Emoji as icons or decoration in the UI | Cheap shorthand | 🔴 | None on the site (emoji are fine in internal docs) |
+| Mixed icon styles | No system | 🟠 | Almost no icons; the few (theme, arrows) share one stroke style |
+| Abstract "tech mesh" backgrounds | Carry no information | 🔴 | Never |
+| Product floating on a gradient | Out of context | 🔴 | Aircraft shown in the workshop or in flight |
+
+## 6. Motion
+
+| Trait | Why | Severity | Our rule |
+|---|---|---|---|
+| Fade-up on scroll on every element | The AI motion default | 🔴 | One signature motion only: the flight path (`DESIGN.md` § Motion) |
+| Things that animate forever (pulsing dots, spinning rings, bouncing arrows) | Motion with no state change | 🔴 | Nothing moves without scrolling or input |
+| Bounce / elastic easing; 600 ms on routine actions | Toy feel | 🟠 | 120–200 ms, ease-out |
+| Same `scale(1.05)` hover zoom on every image | Reflex | 🟠 | Hover changes colour or rule, not size |
+| Parallax on many layers | Effect for its own sake | 🟠 | None |
+| No reduced-motion option | Accessibility failure | 🔴 | Every motion respects `prefers-reduced-motion` |
+
+## 7. Copy
+
+| Trait | Why | Severity | Our rule |
+|---|---|---|---|
+| "Empower / unlock / transform / leverage / revolutionize" | Filler verbs | 🔴 | Say what the team builds: aircraft, parts, results |
+| "Built for modern teams"; generic mission statements | No information | 🔴 | Concrete facts with sources (3 facts per page) |
+| Round stats ("10,000+", "100%") | Invented-looking | 🔴 | Exact, sourced numbers or nothing |
+| Placeholder names ("Jane Doe", "Acme"), lorem ipsum, stock testimonials | Never replaced | 🔴 | `TODO(content)` and labelled Slot boxes are **temporary**; launch blocks on them (H19) |
+| "We are excited to…", welcome throat-clearing | No voice | 🟠 | Direct, short sentences |
+| Heading and subheading repeating each other | Padding | 🟠 | The subheading adds a fact or is removed |
+| Same "Learn more" button in every section | Lazy labels | 🟠 | Labels name the destination ("Sponsor ol", "Instagram'da takip et") |
+| Numbering that implies an order that doesn't exist | Fake structure | 🟡 | Numbers only for real sequences or catalog counts |
+
+## 8. Code-level tells
+
+- Gradient utility classes, `backdrop-filter` in several places, `transition: all`, `animate-pulse` / `animate-bounce`.
+- Hard-coded colours or font names in components instead of tokens.
+- Default shadow and radius classes; 200-character class strings; leftover template comments.
+
+**Our guard:** CSS Modules + tokens only. Every new file starts with a one-line explanation. From week 4, the anti-slop gate (ROADMAP 4.3) runs on the built pages.
+
+---
+
+## Self-audit of the current site (2026-12-09)
+
+| Found | Trait | Status |
+|---|---|---|
+| "● SİSTEM ÇEVRİMİÇİ" in the hero | Fake status dot: claims a live state that doesn't exist | ✅ Removed 2026-12-09. A real signal (e.g. the next competition date, H33) may take its place later |
+| Department index numbered 01–05 | Numbers imply an order the departments don't have | 🟡 Keep as an index, or drop the numbers; decide in the design review (H17) |
+| Labelled Slot boxes, "— TODO" values | Visible placeholders | 🟡 Temporary by design; must all be gone before launch (H19) |
+| Mono for labels, specs and counters | Mono used for metadata only | ✅ Matches the rule |
+| Catalog rows, ledger tables, department rows | Varied section structures | ✅ |
+| No gradients, glass, shadows, emoji or stock imagery | — | ✅ |
+| Flight path (the only motion, scroll-driven, reduced-motion safe) | — | ✅ |
+| Pure `#FFFFFF` page ground | Weak signal | 🟡 Acceptable: it is the brand white, paired with a tonal grey scale |
+
+The status tag was removed in the same change that added this file; see `ARCHITECTURE.md` § 14.

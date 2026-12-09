@@ -57,6 +57,10 @@ Light and dark are both defined. Contrast: WCAG 2.2 AA minimum.
 - Breakpoints to verify: 360 / 768 / 1280 / 1920.
 - `--radius` is 4 px; one radius per nesting level.
 
+## Anti-patterns
+
+Every UI change is checked against `docs/design/AI-PATTERNS-TO-AVOID.md` (traits that make a site look AI-generated, with severities and a self-audit).
+
 ## Motion
 
 One signature motion: **flight path**. Below the hero, a faint dashed S-curve route runs down the page behind the content (`FlightPath.tsx`). A small, faint plane silhouette follows it as the visitor scrolls, nose along the route.
