@@ -29,6 +29,7 @@ Pick your role, click the first document in its row, then follow the links. Not 
 | | `DESIGN-REFERENCES.md` | Inspiration traits (no names or addresses) |
 | `ai/` | `SKILLS.md` | Installed AI skills and when each one is used |
 | `guide/` | *(rule)* | Open-task guides `GOREV-<ID>-….md` live here and move to `archive/` when the task is done |
+| | `guide/GOREV-H23-FAZ2-ALTYAPI.md` | Phase 2 server needs and decisions K1–K10 (Turkish) |
 | | `BASLANGIC-REHBERI.md` | Türkçe başlangıç rehberi: kavramlar, kurulum, içerik ekleme, sorun çözme |
 | | `TEST-RAPORU.md` | Türkçe test raporu: neler çalışıyor, Lighthouse puanları, hedefler, bekleyenler |
 | | `DOSYA-REHBERI.md` | Türkçe dosya rehberi: her dosya ne, kim dokunur, dokunursam ne olur |

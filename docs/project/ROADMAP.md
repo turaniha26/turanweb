@@ -92,7 +92,7 @@ Tools (see `docs/system/ARCHITECTURE.md` § 11): `brutalist-industrial` pack for
 | 3.3 Language switch polish | `Layout.tsx`, `paths.ts`, `useDocumentMeta` | Claude | Switching keeps the same page; every string translated; `lang` correct |
 | 3.4 Responsive pass | All `*.module.css`, tokens | Claude | Checked at 360 / 768 / 1280 / 1920 with screenshots (headless Chrome) |
 | 3.5 Optional signature | Boot-log intro or countdown (`docs/design/DESIGN-REFERENCES.md`) | Claude, if R3 approves | ≤ 1.5 s, skippable, once per session, off under reduced motion |
-| 3.6 Deploy on every push? | `deploy-pages.yml` trigger | Team decides (H21) | Trigger documented in ARCHITECTURE § 9 |
+| 3.6 Deploy on every push ✅ | `deploy-pages.yml` trigger | Decided 2026-12-09 (H21) | Every push to `özgürünkurabiyedeposu` deploys the preview |
 
 ### Phase 1+ — site additions (weeks 3–4, static, no server)
 
@@ -101,7 +101,7 @@ Tools (see `docs/system/ARCHITECTURE.md` § 11): `brutalist-industrial` pack for
 | 3.7 Results ledger | `content/history/` (`source` link required), Home "Sonuçlar" table, History page | Claude + H32 | Every result has year, competition, placement and an official link |
 | 3.8 Sponsorship page + PDF | `pages/Sponsors.tsx`, `public/files/` | Claude + H31 | Tiers, "why support us" (real outcomes only), download link, contact |
 | 3.9 News / blog | New `content/news/` + `newsPost` schema in `packages/shared`, `pages/News.tsx`, `NewsPost.tsx`, sitemap | Claude + H35 | List + detail pages in TR/EN; dates; category tags |
-| 3.10 Countdown (optional) | Small component on Home, data in `content/meta` | Claude + H33 | Shows the next competition; hides itself after the date |
+| 3.10 Countdown (⏸ shelved 2026-12-09: no competition planned) | Small component on Home, data in `content/meta` | Claude + H33 | Shows the next competition; hides itself after the date |
 | 3.11 Press (optional) | `content/press/` list on History or Sponsors | Claude + H34 | Each item links to the source |
 
 ## Week 4 — quality gates and launch
@@ -122,7 +122,7 @@ Tools (see `docs/system/ARCHITECTURE.md` § 11): `brutalist-industrial` pack for
 |---|---|---|---|
 | 5.1 Backend workspace | `backend/` added to root `workspaces`; Express 5 + Prisma; imports `@turan/shared` | Claude | `npm run dev -w backend` serves `/api/projects` from Postgres |
 | 5.2 Database | `backend/prisma/schema.prisma` (models in ARCHITECTURE § 5), seed from `content/` | Claude | Migration + seed run in Docker locally |
-| 5.3 Docker + nginx | `docker-compose.yml` (backend, Postgres), nginx `/api` proxy + SPA fallback | Claude + H23 | Containers run on the VPS |
+| 5.3 Docker + nginx | `docker-compose.yml` (backend, Postgres), nginx `/api` proxy + SPA fallback | Claude + H23 | Decisions first: `docs/guide/GOREV-H23-FAZ2-ALTYAPI.md` (proxy may be the existing Caddy) | Containers run on the VPS |
 | 5.4 Switch data mode | `VITE_DATA_MODE=api`; no React code changes (the adapter does it) | Claude | Same pages, data from the API |
 | 5.5 Auth + invites | `/api/auth/*`, `/api/admin/invites`, sessions table, argon2id, rate limits | Claude | Invite → accept → login → logout works; cookie flags verified |
 | 5.6 Panel UI | New `frontend/src/features/panel/` lazy-loaded only when `VITE_ENABLE_PANEL=true` | Claude | Panel code absent from phase 1 builds (CI check) |
@@ -134,7 +134,7 @@ Tools (see `docs/system/ARCHITECTURE.md` § 11): `brutalist-industrial` pack for
 
 | Step | Integrates with | Who | Done when |
 |---|---|---|---|
-| 5.10 Roles and permissions | `User.role` (admin, advisor, lead, member, alumni) + department; route guards in the API | Claude + H35 | Each API route checks role; tests for allow/deny |
+| 5.10 Roles and permissions | `User.role` (admin, advisor, lead, member, alumni) + department; route guards in the API | Claude + H36 | Each API route checks role; tests for allow/deny |
 | 5.11 Content editor | Panel forms for projects, members, alumni, results, sponsors, news; the same Zod schemas validate | Claude | Editing in the panel replaces editing JSON; the public site reads the API |
 | 5.12 Media library | Upload → resize → WebP/AVIF; "photo consent recorded" checkbox per person | Claude + H37 | Images under the size budget; no photo of a member without consent |
 | 5.13 Draft → approve → publish, audit log | `status` on content, `AuditLog` table | Claude | A lead approves; every change is logged with who and when |

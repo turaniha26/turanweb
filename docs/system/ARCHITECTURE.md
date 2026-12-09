@@ -316,6 +316,16 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-09 — H21 preview decision, countdown shelved, phase 2 infra decision list
+
+- **H21 (partial):** The preview deploys on every push to `özgürünkurabiyedeposu`; the workflow already did this, so nothing changed in it. Which branch deploys the live site stays open until phase 2. ROADMAP 3.6 ✅.
+- **H33 / 3.10:** The countdown is shelved because no competition is planned yet.
+- **Phase 2 infrastructure:** `docs/guide/GOREV-H23-FAZ2-ALTYAPI.md` lists the needs and decisions K1–K10 with recommendations.
+  - **Seen from outside:** `git.turanteam.tr` runs on the team's own server behind Caddy (DNS only). Planka and the apex are behind the Cloudflare proxy.
+  - **Recommendation:** reuse that server and Caddy if resources allow, with Cloudflare Full (strict), off-server nightly backups, and GitHub Actions → SSH deploy.
+  - **If chosen,** § 8 changes "nginx" to "Caddy".
+- Fixed a wrong task ID in ROADMAP 5.10 (H35 → H36).
+
 ### 2026-12-09 — Handover rule: R3/R4 gather, R1/R2 enter
 
 - R3 and R4 (PR members) do not use GitHub. They write text, find and choose photos and videos, and work on visuals, then hand the material to R1/R2. R1/R2 (with Claude) do every JSON edit, translation update, media compression and upload.

@@ -51,6 +51,7 @@ Start at `docs/README.md`. Naming rules: `docs/system/CONVENTIONS.md`.
 | **`docs/guide/`** | *Turkish guides for beginners* | |
 | `docs/guide/BASLANGIC-REHBERI.md` | Start guide: concepts, setup, adding content, troubleshooting | 📄 |
 | `docs/guide/TEST-RAPORU.md` | Latest test results in plain Turkish: checks, routes, Lighthouse scores vs targets, open items | 📄 Update after each test round |
+| `docs/guide/GOREV-H23-FAZ2-ALTYAPI.md` | Phase 2 server needs and decisions K1–K10 (Turkish); archive when decided | 📄 Open task guide |
 | `docs/guide/DOSYA-REHBERI.md` | Plain-language guide to every file, with "touch level" | 📄 Keep in step with this map |
 | **`docs/archive/`** | *Historical, read-only* | |
 | `docs/archive/HANDOFF.md` | Original planning conversation | 📄 |

@@ -65,14 +65,14 @@ Do these in this order; each one needs the previous one.
 | 18 | H18 | Proofread TR and EN | R4 + a teacher | Spelling, Turkish characters, names, titles | ⬜ |
 | 19 | H20a | Re-run the checks in `docs/guide/TEST-RAPORU.md` § 7 on the live address | R1 + one apprentice | Compare with the report; tell Claude about any difference | ⬜ after H4 |
 | 20 | H20 | Test on real phones | Whole team | Android + iPhone, slow connection, rotation | ⬜ |
-| 21 | H21 | Choose the release branch | R1 + team | Which branch deploys the **live** site (`turanteam.tr`, phase 2); `main` only with the team's approval. The preview already deploys from `özgürünkurabiyedeposu` | ⬜ |
+| 21 | H21 | Choose the release branch | R1 + team | Which branch deploys the **live** site (`turanteam.tr`, phase 2); `main` only with the team's approval. The preview already deploys from `özgürünkurabiyedeposu` | 🟨 2026-12-09: preview deploys on every push to `özgürünkurabiyedeposu` (decided). Live-site branch still open (phase 2) |
 
 ## 🟢 P3: Later (phase 2 or optional)
 
 | Order | # | Task | Owner | Notes | Status |
 |---|---|---|---|---|---|
 | 22 | H16 | Sponsors (when the time comes) | R4 gathers → R1/R2 enter | `content/sponsors/index.json` + logos in `frontend/public/images/sponsors/`. **Written permission** from each sponsor to show the logo | ⬜ |
-| 23 | H23 | VPS access | R1 | SSH key for the deploy user; Docker and nginx on the server | ⬜ |
+| 23 | H23 | VPS access | R1 | SSH key for the deploy user; Docker and nginx on the server | ⬜ decisions K1–K10 in `docs/guide/GOREV-H23-FAZ2-ALTYAPI.md` |
 | 24 | H24 | Planka details | R1 | Address known: `https://planka.turanteam.tr`. Still needed: version, board IDs, list → status mapping. The API token goes **only** into the VPS `.env`, never into the repo or a chat | ⬜ |
 | 25 | H26 | First admin account | R1 | Created on the server with the seed script; invites are sent from the panel after that | ⬜ after H23 |
 | 26 | H25 | DNS cut-over | R1 (Cloudflare) | Apex `turanteam.tr` → VPS IP; `preview.` stays on Pages as staging | ⬜ last step of phase 2 |
@@ -86,7 +86,7 @@ Do these in this order; each one needs the previous one.
 |---|---|---|---|---|---|
 | 30 | H31 | Sponsorship deck (PDF) | R4 text + R3 design → R1/R2 upload | Who we are, what sponsors get, contact. Put it in `frontend/public/files/sponsorluk-dosyasi.pdf`, under 5 MB | ⬜ |
 | 31 | H32 | Results with sources | R4 gathers → R1/R2 enter | Year, competition, placement and a link to the official results list for each result. Goes into `content/history/` | ⬜ |
-| 32 | H33 | Next competition and date | R1 | Name, date and official link, used for the countdown. Optional | ⬜ optional |
+| 32 | H33 | Next competition and date | R1 | Name, date and official link, used for the countdown. Optional | ⏸ shelved 2026-12-09: no competition planned yet |
 | 33 | H34 | Press links | R4 | Links to news articles about the team. Optional | ⬜ optional |
 | 34 | H35 | First news / blog posts | R4 + departments | 2–3 posts to start (competition diary, "how we built it"). Can be adapted from Instagram posts | ⬜ |
 | 35 | H36 | Panel roles and permissions | R1 + advisor | Confirm the role list: admin, advisor, department lead, member, alumni. Decide who approves what | ⬜ before phase 2 |
