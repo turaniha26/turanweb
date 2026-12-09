@@ -72,7 +72,7 @@ Do these in this order; each one needs the previous one.
 | Order | # | Task | Owner | Notes | Status |
 |---|---|---|---|---|---|
 | 22 | H16 | Sponsors (when the time comes) | R4 gathers → R1/R2 enter | `content/sponsors/index.json` + logos in `frontend/public/images/sponsors/`. **Written permission** from each sponsor to show the logo | ⬜ |
-| 23 | H23 | VPS access | R1 | SSH key for the deploy user; Docker and nginx on the server | ⬜ decisions K1–K10 in `docs/guide/GOREV-H23-FAZ2-ALTYAPI.md` |
+| 23 | H23 | VPS access | R1 | SSH key for the deploy user; Docker and nginx on the server | ⏸ on hold 2026-12-09: VPS to be discussed by the team; decisions K1–K10 in `docs/guide/GOREV-H23-FAZ2-ALTYAPI.md` |
 | 24 | H24 | Planka details | R1 | Address known: `https://planka.turanteam.tr`. Still needed: version, board IDs, list → status mapping. The API token goes **only** into the VPS `.env`, never into the repo or a chat | ⬜ |
 | 25 | H26 | First admin account | R1 | Created on the server with the seed script; invites are sent from the panel after that | ⬜ after H23 |
 | 26 | H25 | DNS cut-over | R1 (Cloudflare) | Apex `turanteam.tr` → VPS IP; `preview.` stays on Pages as staging | ⬜ last step of phase 2 |

@@ -316,6 +316,13 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-09 — Phase 2 on hold; third anti-AI round
+
+- **H23 / phase 2 on hold:** The VPS question goes to the team first; no phase 2 work is done until then.
+- **`AI-PATTERNS-TO-AVOID.md` § 9:** New tells added: oatmeal pastiche, mono eyebrows, fake telemetry, context leakage, happy-path-only design, near-match values.
+- **Page ground:** Light page ground changed from warm `#F6F6F3` to neutral `#F3F3F3` (surface `#E9E9E9`, line `#D4D4D4`), so it no longer reads as the oatmeal pastiche.
+- **Copy:** A grep of the copy for promo verbs and stack names came back clean.
+
 ### 2026-12-09 — H21 preview decision, countdown shelved, phase 2 infra decision list
 
 - **H21 (partial):** The preview deploys on every push to `özgürünkurabiyedeposu`; the workflow already did this, so nothing changed in it. Which branch deploys the live site stays open until phase 2. ROADMAP 3.6 ✅.

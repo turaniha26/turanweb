@@ -2,7 +2,7 @@
 
 2. fazda (yönetici paneli, giriş, içerik düzenleme) ve 3. fazda (üye uygulamaları) sitenin bir **sunucuya** ihtiyacı var. Bu belge neyin gerektiğini ve ekibin hangi kararları vermesi gerektiğini anlatır. Kararlar verilince sonuçlar `docs/system/ARCHITECTURE.md` § 8'e yazılır ve bu dosya `docs/archive/` klasörüne taşınır.
 
-**Sorumlu:** R1 Özgür Kağan Üstün (danışman öğretmenle birlikte) · **Durum:** ⬜ karar bekliyor · **Tarih:** 2026-12-09
+**Sorumlu:** R1 Özgür Kağan Üstün (danışman öğretmenle birlikte) · **Durum:** ⏸ **askıda** (2026-12-09): VPS konusu ekipte konuşulacak; o netleşene kadar 2. faz işi yapılmaz · **Tarih:** 2026-12-09
 
 ---
 

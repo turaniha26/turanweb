@@ -117,7 +117,24 @@ The traits that make a website look AI-generated, collected from published anti-
 | Forms that submit nowhere | 🔴 | No form until it works end to end (phase 2) |
 | Narrating code comments shipped in the HTML | 🟡 | JSX and CSS comments are stripped by the build |
 
-## 9. Code-level tells
+## 9. Third research round (2026-12-09): newer tells
+
+Newer lists warn that banning the old defaults just creates **new** shared defaults. These are the ones that apply to a site like ours:
+
+| Trait | Severity | Our rule |
+|---|---|---|
+| **"Indie pastiche":** warm oatmeal/beige page + serif-and-mono type pairing | 🟠 | Neutral grey ground `#F3F3F3` (changed from warm `#F6F6F3`); no serif display face |
+| **Mono "eyebrows":** a tiny uppercase `// 02 — CONFIG` label stacked above a real heading to fake hierarchy | 🔴 | No eyebrow above headings. A small mono label may **be** the heading (one element), never an extra layer |
+| **Fake telemetry:** "ACTIVE / VERIFIED / SYNCED" badges, live dots on a static page | 🔴 | Removed. The hero data bar is allowed **only with real, sourced numbers**; while empty it shows "—" and must be filled before launch (H19) |
+| **Context leakage:** copy that names the tech ("Built with React", "client-side", "no mocks") | 🔴 | Visitors never see stack names; checked by grep (clean) |
+| Aurora palette (indigo `#6366F1`, 135° gradient blobs) | 🔴 | Not used |
+| Card inception (dense grids of nested cards) | 🔴 | Not used |
+| Promo verbs: supercharge, unleash, elevate, seamless, empower; 🚀 ✨ | 🔴 | Grep clean: `grep -rniE 'supercharge|unleash|elevate|seamless|empower|🚀|✨' frontend/src` |
+| **"Finished-looking, not finished":** only the happy path designed; tidy sample data | 🟠 | Every list has empty/loading/error states (`QueryState`); test long Turkish names and many rows when real data arrives |
+| Near-match values (a spacing or grey "close to" the system) | 🟠 | Only token values; no raw hex or px in components |
+| Accessibility that looks right but fails (focus order, heading order) | 🟠 | Keyboard walk-through on every page; axe in CI (ROADMAP 4.2) |
+
+## 10. Code-level tells
 
 - Gradient utility classes, `backdrop-filter` in several places, `transition: all`, `animate-pulse` / `animate-bounce`.
 - Hard-coded colours or font names in components instead of tokens.
@@ -138,7 +155,9 @@ The traits that make a website look AI-generated, collected from published anti-
 | Catalog rows, ledger tables, department rows | Varied section structures | ✅ |
 | No gradients, glass, shadows, emoji or stock imagery | — | ✅ |
 | Flight path (the only motion, scroll-driven, reduced-motion safe) | — | ✅ |
-| Pure `#FFFFFF` page ground | Weak signal | ✅ Changed 2026-12-09 to off-white `#F6F6F3`; white kept for the hero band |
+| Pure `#FFFFFF` page ground | Weak signal | ✅ Changed 2026-12-09 to neutral `#F3F3F3` (a first warm `#F6F6F3` read as "oatmeal" pastiche); white kept for the hero band |
+| Section headings styled as small mono labels | Possible eyebrow tell | ✅ They are the real `h2`, not an extra layer |
+| Hero data bar (KURULUŞ / ÜYE / …) | Fake telemetry if left empty | 🟡 Fill with sourced numbers before launch (H19), or remove |
 | Same meta description on every page | Technical tell | ✅ Fixed 2026-12-09 |
 | Display font Space Grotesk | Common AI default font | 🟠 Open: replace in H29 |
 | Sloplint (Hallmark) on `/`, `/team`, `/projects` | Static checks | ✅ 0 FAIL / 0 REFLEX / 0 WARN (2026-12-09; render tier not run, no puppeteer) |
