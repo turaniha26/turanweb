@@ -316,6 +316,15 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-09 — Second anti-AI research round applied
+
+- `AI-PATTERNS-TO-AVOID.md` § 8 adds about 20 more tells (fonts, tonal layering, copy formulas, per-page meta, legal page, forms, technical tells), and the self-audit was extended.
+- **Site changes:**
+  - Light page ground `#FFFFFF` → `#F6F6F3` (surface `#ECECE8`, line `#D6D6D1`); contrast re-checked (muted text ≈ 6.3:1, small red ≈ 5.3:1).
+  - Unique TR/EN meta descriptions for Projects, Team, History and Sponsors.
+- H29 now says to avoid fonts on AI-default lists (including the current Space Grotesk).
+- Hallmark sloplint on `/`, `/team`, `/projects`: clean (static tier).
+
 ### 2026-12-09 — Anti-AI-pattern checklist; fake status tag removed
 
 - New `docs/design/AI-PATTERNS-TO-AVOID.md`: traits from published anti-slop catalogues (sources not named), grouped into colour, type, layout, components, imagery, motion, copy and code. Each trait has a severity and our rule, followed by a self-audit of the site. `DESIGN.md` now points to it.

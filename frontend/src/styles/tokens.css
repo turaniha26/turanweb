@@ -10,11 +10,12 @@
   --brand-white: #ffffff;
 
   /* Colour roles: light theme */
-  --color-bg: #ffffff;
-  --color-surface: #f4f4f4;
+  /* Page ground is a faint warm grey, not pure white, so white surfaces (hero band) separate by tone */
+  --color-bg: #f6f6f3;
+  --color-surface: #ecece8;
   --color-text: #0a0a0a;
   --color-text-muted: #5c5c5c;
-  --color-line: #dcdcdc;
+  --color-line: #d6d6d1;
   --color-line-strong: #0a0a0a;
   /* Signal: pure brand red for marks and large type; a darker red for small red text (AA 4.5:1 on white) */
   --color-signal: var(--brand-red);

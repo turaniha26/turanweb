@@ -21,19 +21,23 @@
       "title": "Turan UAV Team"
     },
     "projects": {
-      "title": "Projects"
+      "title": "Projects",
+      "description": "Unmanned aircraft designed and built by the Turan UAV Club: status, competitions and specifications."
     },
     "project": {
       "back": "All projects"
     },
     "team": {
-      "title": "Team"
+      "title": "Team",
+      "description": "The Turan UAV Club team: mechanical, electronics, software, design and PR departments, plus our alumni."
     },
     "history": {
-      "title": "History"
+      "title": "History",
+      "description": "Key events of the Turan UAV Club since its founding, with sourced competition results."
     },
     "sponsors": {
-      "title": "Sponsors"
+      "title": "Sponsors",
+      "description": "Organisations supporting the Turan UAV Club, and how to become a sponsor."
     }
   },
   "footer": {

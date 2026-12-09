@@ -11,7 +11,7 @@ export default function Sponsors() {
   const b = useBi();
   const { t } = useTranslation();
   const query = useSponsors();
-  useDocumentMeta(t('pages.sponsors.title'));
+  useDocumentMeta(t('pages.sponsors.title'), t('pages.sponsors.description'));
   return (
     <>
       <h1>{t('pages.sponsors.title')}</h1>

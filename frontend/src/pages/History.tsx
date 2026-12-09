@@ -12,7 +12,7 @@ export default function History() {
   const { t, i18n } = useTranslation();
   const l = useLocalized();
   const query = useHistory();
-  useDocumentMeta(t('pages.history.title'));
+  useDocumentMeta(t('pages.history.title'), t('pages.history.description'));
   const fmt = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long' });
   return (
     <>

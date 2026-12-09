@@ -16,7 +16,7 @@ export default function Team() {
   const { t } = useTranslation();
   const l = useLocalized();
   const query = useTeam();
-  useDocumentMeta(t('pages.team.title'));
+  useDocumentMeta(t('pages.team.title'), t('pages.team.description'));
 
   const departments = [
     { id: 'mechanical', name: b('Mekanik', 'Mechanical'), what: b('Gövde, kanat, üretim', 'Airframe, wings, manufacturing') },

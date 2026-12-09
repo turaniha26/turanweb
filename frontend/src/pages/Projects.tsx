@@ -15,7 +15,7 @@ export default function Projects() {
   const lang = useLang();
   const l = useLocalized();
   const query = useProjects();
-  useDocumentMeta(t('pages.projects.title'));
+  useDocumentMeta(t('pages.projects.title'), t('pages.projects.description'));
   return (
     <>
       <h1>{t('pages.projects.title')}</h1>

@@ -21,19 +21,23 @@
       "title": "Turan İHA Takımı"
     },
     "projects": {
-      "title": "Projeler"
+      "title": "Projeler",
+      "description": "Turan İHA Kulübü'nün tasarladığı ve ürettiği insansız hava araçları: durum, yarışma ve teknik özellikler."
     },
     "project": {
       "back": "Tüm projeler"
     },
     "team": {
-      "title": "Ekip"
+      "title": "Ekip",
+      "description": "Turan İHA Kulübü ekibi: mekanik, elektronik, yazılım, tasarım ve PR departmanları ile mezunlarımız."
     },
     "history": {
-      "title": "Geçmiş"
+      "title": "Geçmiş",
+      "description": "Turan İHA Kulübü'nün kuruluşundan bugüne önemli olaylar ve kaynaklı yarışma sonuçları."
     },
     "sponsors": {
-      "title": "Sponsorlar"
+      "title": "Sponsorlar",
+      "description": "Turan İHA Kulübü'nü destekleyen kurumlar ve sponsorluk bilgileri."
     }
   },
   "footer": {

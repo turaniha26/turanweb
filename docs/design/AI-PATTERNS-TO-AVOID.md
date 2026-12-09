@@ -93,7 +93,31 @@ The traits that make a website look AI-generated, collected from published anti-
 | Same "Learn more" button in every section | Lazy labels | 🟠 | Labels name the destination ("Sponsor ol", "Instagram'da takip et") |
 | Numbering that implies an order that doesn't exist | Fake structure | 🟡 | Numbers only for real sequences or catalog counts |
 
-## 8. Code-level tells
+## 8. Second research round (2026-12-09): more tells
+
+| Trait | Severity | Our rule |
+|---|---|---|
+| **Default "AI fonts":** Inter, Geist, **Space Grotesk** | 🟠 | Our display font Space Grotesk is on these lists. Fonts are temporary (H29): choose a less common grotesk or condensed face for the final version |
+| Pure white page with no tonal layering | 🟡 | Page ground is now off-white `#F6F6F3`; the hero band is white and separates by tone |
+| Shadows on everything; hover lift / zoom / glow on every element | 🔴 | No shadows; hover only on real controls (colour or underline) |
+| Rainbow colour coding (each feature its own colour) | 🔴 | One signal colour |
+| Coloured left-border stripe on grey cards | 🟠 | Not used |
+| Dot-grid or blurred-orb backgrounds | 🔴 | Not used; the flight route is the only background element |
+| Sparkle icon for "magic"; fake terminal window as decoration | 🔴 | Not used |
+| Total uniformity (same radius, padding and heading size everywhere) | 🟠 | Deliberate exceptions: full-bleed hero, thick rule before the catalog, a different structure per section |
+| "Everything you need" heading over an icon feature grid; 3-tier pricing | 🔴 | Not used |
+| No real proof of the product (no photo, video or demo) | 🔴 | The hero is real flight video; the catalog shows real aircraft (H9, H13) |
+| Layout breaking at tablet widths | 🟠 | Check at 360 / 768 / 1024 / 1280 (ROADMAP 3.4) |
+| **Copy:** "It's not X, it's Y"; slogans that fit any company; "Fast ✓ Secure ✓"; em dashes in every paragraph | 🔴 | One sentence only this club could say; numbers or specifics instead of adjectives; varied sentence rhythm |
+| "Trusted by" strip without permission; fake testimonials | 🔴 | Sponsor logos only with written permission (H16) |
+| Every page has the same title and description | 🟠 | Fixed 2026-12-09: unique description per page |
+| Missing alt text; default file names (`hero-image-1`) | 🟠 | Alt text on every real image; descriptive file names (`CONVENTIONS.md`) |
+| No privacy / KVKK page on a site with members' names and photos | 🔴 | Privacy note before launch (H22) |
+| Broken links, soft 404s, console errors | 🟠 | Prerender fixes deep-link status (ROADMAP 4.1); check the console on every page |
+| Forms that submit nowhere | 🔴 | No form until it works end to end (phase 2) |
+| Narrating code comments shipped in the HTML | 🟡 | JSX and CSS comments are stripped by the build |
+
+## 9. Code-level tells
 
 - Gradient utility classes, `backdrop-filter` in several places, `transition: all`, `animate-pulse` / `animate-bounce`.
 - Hard-coded colours or font names in components instead of tokens.
@@ -114,6 +138,9 @@ The traits that make a website look AI-generated, collected from published anti-
 | Catalog rows, ledger tables, department rows | Varied section structures | ✅ |
 | No gradients, glass, shadows, emoji or stock imagery | — | ✅ |
 | Flight path (the only motion, scroll-driven, reduced-motion safe) | — | ✅ |
-| Pure `#FFFFFF` page ground | Weak signal | 🟡 Acceptable: it is the brand white, paired with a tonal grey scale |
+| Pure `#FFFFFF` page ground | Weak signal | ✅ Changed 2026-12-09 to off-white `#F6F6F3`; white kept for the hero band |
+| Same meta description on every page | Technical tell | ✅ Fixed 2026-12-09 |
+| Display font Space Grotesk | Common AI default font | 🟠 Open: replace in H29 |
+| Sloplint (Hallmark) on `/`, `/team`, `/projects` | Static checks | ✅ 0 FAIL / 0 REFLEX / 0 WARN (2026-12-09; render tier not run, no puppeteer) |
 
 The status tag was removed in the same change that added this file; see `ARCHITECTURE.md` § 14.
