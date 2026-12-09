@@ -6,10 +6,12 @@ Work that only people on the team can do: access, accounts, real content and dec
 |---|---|---|
 | **R1** | Infrastructure: repo, CI, deploy, DNS, Docker | Özgür Kağan Üstün |
 | **R2** | Interface: React, routing, data layer | Muhammet Slek |
-| **R3** | Design: tokens, `DESIGN.md`, Illustrator assets, hero | Şevval Yıldız |
-| **R4** | Content: TR/EN copy, `content/*.json`, photos | Feryal Ceylin Erten |
+| **R3** | Design: visuals, photo/video selection, logo, colour and font choices | Şevval Yıldız |
+| **R4** | Content: TR/EN copy, facts with sources, finding photos and videos | Feryal Ceylin Erten |
 
 All four roles were assigned on 2026-12-09. Each person's detailed brief, with limits, is in `docs/guide/roller/` (local only, not committed).
+
+**Handover rule (2026-12-09):** R3 and R4 do not use GitHub. They **write text, find and choose photos and videos, and work on visuals**, then hand the material to R1 or R2 (shared folder or message). **R1/R2 (with Claude) do all entry and upload:** JSON files, translation files, compressing and uploading media. Where a task below names a file path, that is where R1/R2 put the material.
 
 Status: ⬜ open · 🟨 in progress · ✅ done · IDs (H1…H27) never change, even when the order does.
 
@@ -46,11 +48,11 @@ Do these in this order; each one needs the previous one.
 | 6 | H7 | Brand colours (official palette) | R3 | Send hex/OKLCH values; Claude writes them into `docs/design/DESIGN.md` + `frontend/src/styles/tokens.css` | ✅ 2026-12-08: official red `#FF0000`; palette red, black, white + greys |
 | 7 | H8 | Logo files | R3 | `frontend/public/brand/logo.svg`, `logo-mono.svg`, `favicon.svg`; Illustrator sources in `design/` | ✅ 2026-12-08: `brand/turan-dark.svg` (light bg), `brand/turan-light.svg` (dark bg), `turanicon.svg`, `turkishflag.svg` |
 | 8 | H22 | KVKK / consent for students (minors) | Club advisor | Written consent for names and photos **before** H10. A short privacy note for the footer | ⬜ |
-| 9 | H9 | First projects / aircraft | R4 | `content/projects/index.json` (example in `README.md`). Photos in `frontend/public/images/projects/` | ⬜ |
-| 10 | H10 | Team members | R4 | `content/team/index.json`, only with H22 consent. No e-mail or phone. Photos in `frontend/public/images/team/` | ⬜ after H22 |
-| 11 | H11 | History and results, each with a source | R4 | `content/history/index.json`, `source` field filled in (three facts rule) | ⬜ |
+| 9 | H9 | First projects / aircraft | R4 gathers → R1/R2 enter | `content/projects/index.json` (example in `README.md`). Photos in `frontend/public/images/projects/` | ⬜ |
+| 10 | H10 | Team members | R4 gathers → R1/R2 enter | `content/team/index.json`, only with H22 consent. No e-mail or phone. Photos in `frontend/public/images/team/` | ⬜ after H22 |
+| 11 | H11 | History and results, each with a source | R4 gathers → R1/R2 enter | `content/history/index.json`, `source` field filled in (three facts rule) | ⬜ |
 | 12 | H12 | TR and EN copy: home intro, about, page intros | R4 | Send the text; Claude places it in `frontend/src/lib/i18n/locales/` | ⬜ |
-| 13 | H13 | Hero video | R3 | `frontend/public/media/hero/`: `hero.webm` + `hero.mp4` + `hero-poster.avif`, **< 2 MB in total**, silent loop, 16:9, ~6–10 s. CI rejects files that are too large | ⬜ |
+| 13 | H13 | Hero video | R3 picks the footage → R1/R2 compress and upload | `frontend/public/media/hero/`: `hero.webm` + `hero.mp4` + `hero-poster.avif`, **< 2 MB in total**, silent loop, 16:9, ~6–10 s. CI rejects files that are too large | ⬜ |
 | 14 | H15 | ~~How students join~~ | — | **Decided 2026-12-08:** no open application; the club selects its members. The site has no "join" action | ✖️ closed |
 
 ## 🟡 P2: Medium (before the public launch)
@@ -58,7 +60,7 @@ Do these in this order; each one needs the previous one.
 | Order | # | Task | Owner | Notes | Status |
 |---|---|---|---|---|---|
 | 15 | H17 | Approve the design direction | Whole team | Review the hero and home on the preview; give feedback once, in writing | ⬜ |
-| 16 | H14 | Flight videos on YouTube | R4 | Upload to the club's YouTube account; put the link in the project's `links.youtube` | ⬜ |
+| 16 | H14 | Flight videos on YouTube | R4 finds videos → R1/R2 upload | R4 picks the flight videos; R1/R2 upload them to the club's YouTube account and add the link to `links.youtube` | ⬜ |
 | 17 | H19 | Three facts check | R4 | Every page has ≥ 3 sourced facts; no invented numbers | ⬜ |
 | 18 | H18 | Proofread TR and EN | R4 + a teacher | Spelling, Turkish characters, names, titles | ⬜ |
 | 19 | H20a | Re-run the checks in `docs/guide/TEST-RAPORU.md` § 7 on the live address | R1 + one apprentice | Compare with the report; tell Claude about any difference | ⬜ after H4 |
@@ -69,21 +71,21 @@ Do these in this order; each one needs the previous one.
 
 | Order | # | Task | Owner | Notes | Status |
 |---|---|---|---|---|---|
-| 22 | H16 | Sponsors (when the time comes) | R4 | `content/sponsors/index.json` + logos in `frontend/public/images/sponsors/`. **Written permission** from each sponsor to show the logo | ⬜ |
+| 22 | H16 | Sponsors (when the time comes) | R4 gathers → R1/R2 enter | `content/sponsors/index.json` + logos in `frontend/public/images/sponsors/`. **Written permission** from each sponsor to show the logo | ⬜ |
 | 23 | H23 | VPS access | R1 | SSH key for the deploy user; Docker and nginx on the server | ⬜ |
 | 24 | H24 | Planka details | R1 | Address known: `https://planka.turanteam.tr`. Still needed: version, board IDs, list → status mapping. The API token goes **only** into the VPS `.env`, never into the repo or a chat | ⬜ |
 | 25 | H26 | First admin account | R1 | Created on the server with the seed script; invites are sent from the panel after that | ⬜ after H23 |
 | 26 | H25 | DNS cut-over | R1 (Cloudflare) | Apex `turanteam.tr` → VPS IP; `preview.` stays on Pages as staging | ⬜ last step of phase 2 |
 | 27 | H6 | Install the Claude GitHub App (optional) | R1 (repo admin) | `/install-github-app` failed with "Couldn't access repository". Install the app from GitHub as the repo admin and follow the claude-code-action manual setup guide (`docs/setup.md` in that repo) | ⬜ optional |
 | 28 | H29 | Choose the final fonts | R3 (Şevval) | Avoid fonts on AI-default lists (Inter, Geist, Space Grotesk; see `docs/design/AI-PATTERNS-TO-AVOID.md` § 8). Current fonts (Space Grotesk, IBM Plex Sans, JetBrains Mono) are temporary. Send the font names (and licence: must be free for web, e.g. OFL). Claude swaps them in `frontend/src/styles/global.css` and `tokens.css` (`--font-*`); nothing else changes | ⬜ later |
-| 29 | H30 | Team list: ~40 members + alumni | R4 (Feryal) | For each person: name, department (mechanical / electronics / software / design / pr), role, lead yes/no, photo with consent. Alumni: graduation year. Plus the advisor teacher and the team captain. No e-mail or phone | ⬜ |
+| 29 | H30 | Team list: ~40 members + alumni | R4 gathers → R1/R2 enter | For each person: name, department (mechanical / electronics / software / design / pr), role, lead yes/no, photo with consent. Alumni: graduation year. Plus the advisor teacher and the team captain. No e-mail or phone | ⬜ |
 
 ### Site additions and member platform (planned 2026-12-08; plan in `docs/project/ROADMAP.md` § Phase 1+ and § Phase 3)
 
 | Order | # | Task | Owner | Notes | Status |
 |---|---|---|---|---|---|
-| 30 | H31 | Sponsorship deck (PDF) | R4 + R3 | Who we are, what sponsors get, contact. Put it in `frontend/public/files/sponsorluk-dosyasi.pdf`, under 5 MB | ⬜ |
-| 31 | H32 | Results with sources | R4 | Year, competition, placement and a link to the official results list for each result. Goes into `content/history/` | ⬜ |
+| 30 | H31 | Sponsorship deck (PDF) | R4 text + R3 design → R1/R2 upload | Who we are, what sponsors get, contact. Put it in `frontend/public/files/sponsorluk-dosyasi.pdf`, under 5 MB | ⬜ |
+| 31 | H32 | Results with sources | R4 gathers → R1/R2 enter | Year, competition, placement and a link to the official results list for each result. Goes into `content/history/` | ⬜ |
 | 32 | H33 | Next competition and date | R1 | Name, date and official link, used for the countdown. Optional | ⬜ optional |
 | 33 | H34 | Press links | R4 | Links to news articles about the team. Optional | ⬜ optional |
 | 34 | H35 | First news / blog posts | R4 + departments | 2–3 posts to start (competition diary, "how we built it"). Can be adapted from Instagram posts | ⬜ |

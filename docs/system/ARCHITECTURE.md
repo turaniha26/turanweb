@@ -271,8 +271,8 @@ Notes:
 |---|---|---|
 | **R1** | Infrastructure: repo, CI, deploy, DNS, Docker | Özgür Kağan Üstün |
 | **R2** | Interface: React, routing, data layer | Muhammet Slek |
-| **R3** | Design: tokens, `DESIGN.md`, Illustrator assets, hero | Şevval Yıldız |
-| **R4** | Content: TR/EN copy, `content/*.json`, photos | Feryal Ceylin Erten |
+| **R3** | Design: visuals, photo/video selection, logo, colour and font choices | Şevval Yıldız |
+| **R4** | Content: TR/EN copy, facts with sources, finding photos and videos | Feryal Ceylin Erten |
 
 All four roles were assigned on 2026-12-09. Each person's detailed brief, with limits, is in `docs/guide/roller/` (local only, not committed).
 
@@ -315,6 +315,11 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 ## 14. Implementation log
 
 Each change to the system's infrastructure is recorded here (newest first).
+
+### 2026-12-09 — Handover rule: R3/R4 gather, R1/R2 enter
+
+- R3 and R4 (PR members) do not use GitHub. They write text, find and choose photos and videos, and work on visuals, then hand the material to R1/R2. R1/R2 (with Claude) do every JSON edit, translation update, media compression and upload.
+- Role descriptions in § 12 and `HUMAN-TASKS.md` were changed to match, and content tasks now read "R4 gathers → R1/R2 enter". The local role briefs were rewritten.
 
 ### 2026-12-09 — Roles complete (H27 ✅)
 
