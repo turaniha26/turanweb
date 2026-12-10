@@ -70,8 +70,10 @@ Where code goes:
 - `frontend/src/pages/`: one file per route, thin. They compose features.
 - `frontend/src/features/<feature-name>/`: a section with its own logic (hero, project grid), with its files together.
 - `frontend/src/components/`: small reusable UI with no data fetching.
+- `frontend/src/experiments/`: removable trial animations. Each one is wired with one line plus an import (or one wrapper) in a page, marked `EXPERIMENT`. They must be SSR-safe: no `window` or `document` during render, only in effects.
 - `frontend/src/lib/<area>/`: non-visual code (data, i18n, seo).
 - `frontend/src/styles/`: global CSS only (`tokens.css`, `reset.css`, `global.css`).
+- **Prerender rule:** Every component renders the same HTML on the server and in the browser. Read browser-only state (theme, scroll, media queries, storage) in `useEffect`, never in the initial state or the render body.
 
 ## 4. Content (`content/`)
 

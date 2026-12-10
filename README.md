@@ -164,7 +164,7 @@ Bir yazım hatası yaparsan 🤖 GitHub'ın otomatik kontrolü kırmızı olur v
 nvm use            # Node 24 (gerekli)
 npm install
 npm run dev        # http://localhost:5173
-npm run check      # lint + typecheck + content + media budget + build
+npm run check      # lint + typecheck + content + media budget + build (+ prerender + sitemap)
 ```
 
 | Path | What |
@@ -172,7 +172,7 @@ npm run check      # lint + typecheck + content + media budget + build
 | `frontend/` | Vite + React + TypeScript site |
 | `packages/shared/` | Zod schemas: the data contract |
 | `content/` | Real content (JSON), validated in CI |
-| `scripts/` | Content validation, budgets, sitemap |
+| `scripts/` | Content validation, budgets, prerender, sitemap |
 | `backend/` | Phase 2 API (Express + Prisma) |
 | `docs/` | All documentation; index in [`docs/README.md`](docs/README.md) |
 
@@ -186,5 +186,7 @@ npm run check      # lint + typecheck + content + media budget + build
 | [`CLAUDE.md`](CLAUDE.md) | Rules for Claude |
 
 Work on `main`; every push deploys the preview. Run `npm run check` before every push.
+
+The build prerenders every public page (TR + EN) to static HTML (`scripts/prerender.ts`), and the browser hydrates it. Test with `npx vite preview` using trailing-slash URLs (`/team/`): `vite preview` serves `/team` with the home HTML, but GitHub Pages does not.
 
 </details>

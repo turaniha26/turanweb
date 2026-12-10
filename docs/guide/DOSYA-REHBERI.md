@@ -111,7 +111,8 @@ Her kod dosyasının ilk satırında ne işe yaradığını anlatan bir açıkla
 
 | Klasör / dosya | Basitçe ne? |
 |---|---|
-| `main.tsx` | Sitenin "aç" düğmesi: tarayıcı ilk bunu çalıştırır |
+| `main.tsx` | Sitenin "aç" düğmesi: tarayıcı ilk bunu çalıştırır. Hazır gelen HTML'i canlandırır |
+| `entry-server.tsx` | Sadece derleme sırasında çalışır: her sayfanın hazır HTML'ini üretir. Tarayıcıya gitmez |
 | `app/` | Sitenin iskeleti |
 | `app/router.tsx` | Hangi adreste hangi sayfanın açılacağı. Yeni sayfa eklerken buraya bir satır eklenir |
 | `app/Layout.tsx` | Her sayfada görünen üst menü ve alt bilgi |
@@ -119,6 +120,7 @@ Her kod dosyasının ilk satırında ne işe yaradığını anlatan bir açıkla
 | `app/App.tsx` | Her şeyi birbirine bağlayan ana parça |
 | `pages/` | Her sayfa için bir dosya: `Home` (ana sayfa), `Projects` (projeler), `ProjectDetail` (tek proje), `Team` (ekip), `History` (geçmiş), `Sponsors` (sponsorlar), `NotFound` (sayfa bulunamadı) |
 | `components/` | Birçok sayfada kullanılan küçük parçalar |
+| `experiments/` | **Deneysel animasyonlar**: uçak birleştirme (ana sayfa), hangar kapısı (Ekip), teknik çizim (Projeler), kalkış (Geçmiş), logo etiketleri (Sponsorlar). Her biri silinebilir; nasıl silineceği `docs/system/ARCHITECTURE.md` § 14'te yazıyor |
 | `features/` | Ana sayfadaki büyük bölümler (video, proje ızgarası). 2. haftada dolacak |
 | `lib/data/` | İçeriği `content/` klasöründen (ileride sunucudan) alan kod |
 | `lib/i18n/` | Türkçe/İngilizce çeviri sistemi |
@@ -160,5 +162,6 @@ Her kod dosyasının ilk satırında ne işe yaradığını anlatan bir açıkla
 |---|---|
 | `node_modules/` | `npm install` ile inen kütüphaneler. Çok büyüktür, silinse de `npm install` ile geri gelir |
 | `frontend/dist/` | `npm run build` sonucu çıkan hazır site |
+| `frontend/dist-ssr/` | Hazır HTML üretmek için derleme sırasında oluşan geçici dosyalar |
 | `.lighthouseci/` | Hız testi raporları |
 | `INSPIRATION.md` | İlham sitelerinin listesi. Gizli tutulur, **asla GitHub'a gönderilmez** |

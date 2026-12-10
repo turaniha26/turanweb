@@ -8,7 +8,8 @@ Rules Claude follows in this repo: project context, design philosophy, tool usag
 - Content source: the club's Instagram account (turan.havacilik). Never invent members, awards, numbers or quotes.
 - Site languages: Turkish (default) + English.
 - **System architecture: `docs/system/ARCHITECTURE.md` is binding** (17 decisions, monorepo layout, data adapter, phases, gates). Full planning context: `docs/archive/HANDOFF.md`.
-- Current state (2026-12-10): phase 1 site built with placeholders, waiting for real content (H9–H13); phase 2 (VPS) on hold. Log: `docs/system/ARCHITECTURE.md` § 14.
+- Current state (2026-12-10): phase 1 site built with placeholders, waiting for real content (H9–H13). Pages are prerendered at build. Removable scroll experiments live in `frontend/src/experiments/`. Phase 2 (VPS) is on hold. Log: `docs/system/ARCHITECTURE.md` § 14.
+- Animations or drawings of real objects (aircraft, doors) are checked against real references first: `docs/design/DESIGN.md` § "Real-world reference rule".
 - Naming and file layout: follow `docs/system/CONVENTIONS.md` (every new code file starts with a one-line plain explanation); docs index in `docs/README.md`.
 - Node 24 (nvm default). Where content and media files go: `README.md` § Where to put your files.
 - Commands (repo root): `npm run dev`, `npm run check` (lint + typecheck + content validation + media budget + build + sitemap). Run `check` before every commit.
