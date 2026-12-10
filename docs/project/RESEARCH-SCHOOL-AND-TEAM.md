@@ -7,6 +7,7 @@ Public facts about Hacı Şöhret Demiröz Fen Lisesi and the Turan UAV club, co
 | Reliability | Meaning |
 |---|---|
 | ✅ **Official** | The school's own MEB website |
+| 🏢 **Builder** | Demiröz Grup's own website |
 | 🟦 **Club** | Given by the club (R1, 2026-12-10); no public document yet |
 | 🟡 **Aggregator** | School directory or score sites; values differ between them |
 | ❌ **Not found** | Searched, no public source |
@@ -32,8 +33,10 @@ Public facts about Hacı Şöhret Demiröz Fen Lisesi and the Turan UAV club, co
 | Project areas | Erasmus, eTwinning, TÜBİTAK, TEKNOFEST | ✅ |
 | Sports teams | Gymnastics, volleyball, basketball, handball | ✅ |
 | Mission (short) | Raise students who read, question, think freely and are open to technology, bound to national and moral values, and who can work in teams | ✅ (paraphrased; full text on the about page) |
-| Founded | **2020** | 🟦 club |
-| Name | "Demiröz" is the name of the company that had the school built (donor) | 🟦 club. Not on the official site; get the exact company name and a source before using it on the site |
+| Founded | **2020** per the club; the builder says the campus ("Demiröz Eğitim ve Yaşam Vadisi") was **launched 24 May 2021** and opened in 2021 | 🟦 club vs 🏢 builder. ⚠️ **Conflict:** confirm which year the school opened (2020 or 2021) before publishing |
+| Builder / name | **Demiröz Grup** built the campus from the family's own resources, in 9 months. The school is "Hacı Şöhret DEMİRÖZ adına yapılan fen lisesi", i.e. **named after a person, Hacı Şöhret Demiröz**, from the Demiröz family | 🏢 demirozgrup.com, education page |
+| Builder's figures for the school | 20 classrooms, 4 floors, 1,500 m² footprint, 6,000 m² built area | 🏢 (the official MEB page says 16 classrooms; use neither on the site) |
+| Campus | 47,000 m² in Bahçeşehir: primary and middle schools, the fen lisesi, a girls' dormitory, a family health centre, a mescit, 23,600 m² of green space | 🏢 |
 | Principal | — | ❌ not on the official site |
 | Awards | The "Başarılar" heading on the official site is empty | ❌ |
 
@@ -43,7 +46,9 @@ Public facts about Hacı Şöhret Demiröz Fen Lisesi and the Turan UAV club, co
 |---|---|---|
 | Existence and name | Known from the club itself and the Instagram account `turan.havacilik` | Club-internal; no independent public source found |
 | Link to the school | The school lists "İha, Siha" among its science activities, but **does not name "Turan"** | ✅ partly |
-| Founded | **2021** | 🟦 club |
+| Founded | **2021** | 🟦 club (no dated source yet) |
+| Instagram account name | `turan.havacilik`, display name **"TURAN Havacılık ve Bilişim Kulübü"** | Instagram (public metadata). ⚠️ This differs from "Turan İHA Kulübü" used on the site; decide on one official name |
+| Post given as "first post" (Dgk9L-Njgs3) | Caption "Karşınızdaaa Turan Wrapped !! #2026 …", dated December 2026 | Instagram. It is a recent year-in-review post, **not the club's first post**, so it cannot serve as the source for the 2021 founding
 | Competitions, placements | — | ❌ no public source found (search engines do not index Instagram content well) |
 | Team size and departments | ~40 members; Mekanik, Elektronik, Yazılım, Tasarım, PR; alumni | Club-internal (given by R1) |
 
@@ -62,7 +67,7 @@ Public facts about Hacı Şöhret Demiröz Fen Lisesi and the Turan UAV club, co
 | Our team has almost no public footprint | The site will be the main citable source. That raises the bar for accuracy, and every fact needs a source (H11, H19, H32) |
 | Name clash with KİTT-TURAN | Pair the school name with "Turan" in titles and in the first sentence of each page. The current `<title>` and footer already show the school, so check this in H12 copy |
 | Usable verified school facts | Facts for the "Biz kimiz" section, after R4 checks them: science high school in Başakşehir; boarding; 120 students a year; UAV/SİHA listed by the school as a science activity; TEKNOFEST/TÜBİTAK project areas |
-| Founding years answered by the club (school 2020, club 2021; the school was built by the Demiröz company) | These can be used as facts; for the history timeline (H11) add a source (e.g. an Instagram post or a school document). Still open: the company's full name |
+| Founding years given by the club (school 2020, club 2021); builder confirmed as Demiröz Grup, school named after Hacı Şöhret Demiröz | These can be used as facts; for the history timeline (H11) add a source (e.g. an Instagram post or a school document). Still open: the company's full name |
 | The official teacher count is inconsistent | Do not use teacher counts on the site |
 
 ## Sources
