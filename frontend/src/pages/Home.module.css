@@ -1,7 +1,5 @@
 /* Styles for Home.tsx: brutalist-industrial layout. Each section uses a different structure on a shared 12-column grid. */
-.mono, .label, .counter { font-family: var(--font-mono); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: 0.08em; }
-.label { color: var(--color-text-muted); margin: 0; }
-.sectionTitle { font-family: var(--font-display); font-size: var(--text-3xl); line-height: var(--leading-tight); margin: 0; }
+.sectionTitle { font-family: var(--font-display); font-size: var(--text-3xl); line-height: var(--leading-tight); margin: 0 0 var(--space-8); }
 
 /* Hero: breaks out of the container to full width */
 .hero {
@@ -26,16 +24,6 @@
 @media (min-width: 60rem) { .heroCopy { grid-template-columns: 7fr 4fr; align-items: end; } }
 .heroTitle { font-family: var(--font-display); font-size: var(--text-display); line-height: 0.95; letter-spacing: -0.02em; margin: 0; text-transform: uppercase; }
 .heroAside { display: grid; gap: var(--space-3); }
-.telemetry {
-  position: relative; display: grid; grid-template-columns: repeat(2, 1fr); margin: 0;
-  border-block-start: 1px solid var(--color-band-line); background: var(--color-band-bg);
-}
-@media (min-width: 48rem) { .telemetry { grid-template-columns: repeat(4, 1fr); } }
-.telemetry > div { padding: var(--space-4) var(--gutter); border-inline-end: 1px solid var(--color-band-line); }
-.telemetry dt { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-band-muted); }
-.telemetry dd { margin: var(--space-1) 0 0; font-family: var(--font-display); font-size: var(--text-2xl); }
-.telemetry small { font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-signal); vertical-align: super; }
-
 /* About: asymmetric, statement wide, photo offset */
 .about { display: grid; gap: var(--space-6); padding-block: var(--space-24) var(--space-16); }
 @media (min-width: 60rem) {
@@ -46,11 +34,9 @@
 
 /* Aircraft catalog: rows, thick top rule */
 .catalog { padding-block: var(--space-16); border-block-start: 3px solid var(--color-line-strong); }
-.catalogHead { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-4); margin-block-end: var(--space-8); }
 .catalogList { list-style: none; margin: 0; padding: 0; }
 .catalogRow { display: grid; gap: var(--space-6); padding-block: var(--space-8); border-block-start: 1px solid var(--color-line); }
-@media (min-width: 48rem) { .catalogRow { grid-template-columns: 6rem 5fr 6fr; } }
-.counter { color: var(--color-signal-text); }
+@media (min-width: 48rem) { .catalogRow { grid-template-columns: 5fr 6fr; } }
 .catalogText { display: grid; gap: var(--space-4); align-content: start; }
 .specs { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-block-start: 1px solid var(--color-line); }
 .specs > div { padding-block: var(--space-2); border-block-end: 1px solid var(--color-line); }

@@ -29,11 +29,11 @@ Palette (official red confirmed): **red `#FF0000`**, **black `#0A0A0A`**, **whit
 > ⚠️ **Fonts are temporary (2026-12-08).** The team will choose final fonts later (task H29). Always use the `--font-display`, `--font-body` and `--font-mono` tokens, never a font name in a component, so the swap stays a two-file change.
 | Role | Font | Use |
 |---|---|---|
-| Display | Space Grotesk 500/700 | Headings |
+| Display | Archivo (variable), weight 800, width 82 % | Headings |
 | Body | IBM Plex Sans 400/600 | Text, UI, labels |
-| Figures | JetBrains Mono 400 | Specs, telemetry, dates in tables. Never for labels or prose |
+| Figures | IBM Plex Mono 400 | Specs, dates and placeholder notes only. Never for labels, headings or prose |
 
-Why Space Grotesk, knowing it is a common pick: its technical, slightly mechanical forms suit an aircraft team, and it pairs with Plex's engineering heritage. It is kept deliberately and stays under review. Turkish glyph test: `Iğdır Şişli Öğün İstanbul ıığşçöü`.
+Why Archivo (since 2026-12-10): Space Grotesk and JetBrains Mono are on AI-default font lists. Archivo, set semi-condensed and heavy, gives a grotesk with an engineering-sign feel that is rarely used as a default. Plex Mono belongs to the same family as the body face, so the pairing is one system instead of a stack of trendy picks. Still interim until H29.
 
 Rules:
 - Body text 16 px or larger; line length up to 65ch.

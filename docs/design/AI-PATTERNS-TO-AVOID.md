@@ -149,7 +149,7 @@ Newer lists warn that banning the old defaults just creates **new** shared defau
 | Found | Trait | Status |
 |---|---|---|
 | "● SİSTEM ÇEVRİMİÇİ" in the hero | Fake status dot: claims a live state that doesn't exist | ✅ Removed 2026-12-09. A real signal (e.g. the next competition date, H33) may take its place later |
-| Department index numbered 01–05 | Numbers imply an order the departments don't have | 🟡 Keep as an index, or drop the numbers; decide in the design review (H17) |
+| Department index numbered 01–05 | Numbers imply an order the departments don't have | ✅ Numbers removed 2026-12-10 |
 | Labelled Slot boxes, "— TODO" values | Visible placeholders | 🟡 Temporary by design; must all be gone before launch (H19) |
 | Mono for labels, specs and counters | Mono used for metadata only | ✅ Matches the rule |
 | Catalog rows, ledger tables, department rows | Varied section structures | ✅ |
@@ -157,9 +157,28 @@ Newer lists warn that banning the old defaults just creates **new** shared defau
 | Flight path (the only motion, scroll-driven, reduced-motion safe) | — | ✅ |
 | Pure `#FFFFFF` page ground | Weak signal | ✅ Changed 2026-12-09 to neutral `#F3F3F3` (a first warm `#F6F6F3` read as "oatmeal" pastiche); white kept for the hero band |
 | Section headings styled as small mono labels | Possible eyebrow tell | ✅ They are the real `h2`, not an extra layer |
-| Hero data bar (KURULUŞ / ÜYE / …) | Fake telemetry if left empty | 🟡 Fill with sourced numbers before launch (H19), or remove |
+| Hero data bar (KURULUŞ / ÜYE / …) | Fake telemetry | ✅ Removed 2026-12-10. Real figures go into a sentence in the intro text instead |
 | Same meta description on every page | Technical tell | ✅ Fixed 2026-12-09 |
-| Display font Space Grotesk | Common AI default font | 🟠 Open: replace in H29 |
+| Display font Space Grotesk, mono JetBrains Mono | Common AI default fonts | ✅ Replaced 2026-12-10: Archivo (heavy, semi-condensed) + IBM Plex Mono; final choice still H29 |
 | Sloplint (Hallmark) on `/`, `/team`, `/projects` | Static checks | ✅ 0 FAIL / 0 REFLEX / 0 WARN (2026-12-09; render tier not run, no puppeteer) |
 
 The status tag was removed in the same change that added this file; see `ARCHITECTURE.md` § 14.
+
+### Full-site audit (2026-12-10)
+
+Every page was checked against §§ 1–10 and `HUMAN-DESIGN-PRINCIPLES.md`. These were fixed:
+
+| Found | Tell | Fix |
+|---|---|---|
+| Hero data bar with "— TODO" values in uppercase mono | Fake telemetry, adds complexity to the first screen | Removed |
+| "Katalog · 03 kayıt" next to the aircraft heading; "01 / 03" counters on each row | Mono metadata as decoration; fake catalog structure | Removed; the aircraft name leads each row |
+| Small uppercase letter-spaced mono section labels ("BİZ KİMİZ", "EKİP", "DESTEKÇİLERİMİZ", "YÖNETİM") | Mono eyebrow / "tech costume" | Turned into real headings in the display face |
+| Department numbers 01–05 on the Team page (index and sections) | Fake order | Removed |
+| Footer column heads in uppercase mono | Same eyebrow pattern | Bold sentence-case headings |
+| Space Grotesk + JetBrains Mono | AI-default font stack | Archivo + IBM Plex Mono |
+
+Kept on purpose:
+- **The flight path:** It is the single signature motion, it is scroll-driven (it never loops on its own), it respects reduced motion, and it is specific to an aircraft team.
+- **Uppercase hero title:** One display moment.
+- **Mono:** Remains only for spec values and the temporary placeholder boxes.
+

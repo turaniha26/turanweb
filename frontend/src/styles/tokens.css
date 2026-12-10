@@ -29,9 +29,11 @@
   --color-band-line: #dcdcdc;
 
   /* Type families */
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  /* Archivo is used semi-condensed and heavy for headings (font-stretch below); Plex Mono only for numbers and specs */
+  --display-stretch: 82%;
   --font-body: 'IBM Plex Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   /* Type scale (fluid) */
   --text-sm: 0.875rem;

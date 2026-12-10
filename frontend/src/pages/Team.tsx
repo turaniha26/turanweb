@@ -52,7 +52,7 @@ export default function Team() {
       </div>
 
       <section className={styles.leads} aria-labelledby="leads-title">
-        <h2 id="leads-title" className={styles.label}>{b('Yönetim', 'Leadership')}</h2>
+        <h2 id="leads-title" className={styles.title}>{b('Yönetim', 'Leadership')}</h2>
         <div className={styles.leadRow}>
           <Slot kind="image" label={b('Danışman öğretmen', 'Advisor teacher')} note={b('fotoğraf + ad', 'photo + name')} ratio="4 / 5" />
           <Slot kind="image" label={b('Takım kaptanı', 'Team captain')} note={b('fotoğraf + ad', 'photo + name')} ratio="4 / 5" />
@@ -61,18 +61,17 @@ export default function Team() {
       </section>
 
       <nav className={styles.index} aria-label={b('Departmanlar', 'Departments')}>
-        {departments.map((d, i) => (
+        {departments.map((d) => (
           <a key={d.id} href={`#dep-${d.id}`}>
-            <span className={styles.num}>0{i + 1}</span> {d.name}
+            {d.name}
           </a>
         ))}
-        <a href="#alumni"><span className={styles.num}>—</span> {b('Mezunlar', 'Alumni')}</a>
+        <a href="#alumni">{b('Mezunlar', 'Alumni')}</a>
       </nav>
 
-      {departments.map((d, i) => (
+      {departments.map((d) => (
         <section key={d.id} id={`dep-${d.id}`} className={styles.dept} aria-labelledby={`dep-${d.id}-title`}>
           <div className={styles.deptSide}>
-            <span className={styles.num}>0{i + 1} / 0{departments.length}</span>
             <h2 id={`dep-${d.id}-title`} className={styles.deptName}>{d.name}</h2>
             <p className={styles.deptWhat}>{d.what}</p>
             <p className={styles.count}>{b('Üye sayısı', 'Members')}: — <small>TODO</small></p>

@@ -239,7 +239,7 @@ VPS cut-over:
 | 3 | DNS | Managed in **Cloudflare**. Add `CNAME preview → turaniha26.github.io`, **DNS only** (grey cloud) until Pages issues the certificate |
 | 4 | Planka | The team holds the API token. Board IDs and list → status mapping are collected in phase 2; the token goes only in VPS env, never in the repo |
 | 5 | Roles R1–R4 | **Answered 2026-12-07:** R1 Özgür Kağan Üstün, R2 Muhammet Slek; **2026-12-09:** R3 Şevval Yıldız, R4 Feryal Ceylin Erten. See § 12 |
-| 6 | Font | Space Grotesk (display) + IBM Plex Sans (body) + JetBrains Mono (figures) kept for now. Reason in `docs/design/DESIGN.md` |
+| 6 | Font | **2026-12-10:** Archivo (display) + IBM Plex Sans (body) + IBM Plex Mono (figures), interim until H29. Reason in `docs/design/DESIGN.md` |
 | 7 | Hero | Pre-rendered video in phase 1, **made by the team**. The site provides the slot (§ 7, item 6) |
 | 8 | Design tools | Use several, each in its own layer: see § 11 |
 | 9 | Sponsors | Real sponsors exist; the team adds them to `content/sponsors/` when ready. Until then the page shows the "on its way" state, never placeholders |
@@ -315,6 +315,16 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 ## 14. Implementation log
 
 Each change to the system's infrastructure is recorded here (newest first).
+
+### 2026-12-10 — Full-site AI-tell audit and fixes
+
+- **Fonts:** `@fontsource/space-grotesk` and `@fontsource/jetbrains-mono` were replaced by `@fontsource-variable/archivo` (weight 800, `font-stretch: 82 %` via the `--display-stretch` token) and `@fontsource/ibm-plex-mono`. The number of dependencies is unchanged.
+- **Home:**
+  - Removed the hero data bar (fake telemetry), the catalog meta line and the row counters.
+  - Section labels are now real headings.
+- **Team:** Removed the department numbers; the labels are normal headings.
+- **Footer:** Column heads are no longer uppercase mono.
+- Details in `AI-PATTERNS-TO-AVOID.md`, under "Full-site audit".
 
 ### 2026-12-09 — Human design principles (evidence-graded)
 
