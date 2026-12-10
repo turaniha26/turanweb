@@ -4,8 +4,6 @@
 .title { font-family: var(--font-display); font-size: var(--text-3xl); margin: 0; }
 .meta, .count { font-size: var(--text-sm); color: var(--color-text-muted); }
 .meta, .label { color: var(--color-text-muted); margin: 0; }
-.num { color: var(--color-signal-text); }
-.count small { color: var(--color-signal-text); font-size: 0.7rem; vertical-align: super; }
 
 .hero { margin-block: var(--space-8); }
 

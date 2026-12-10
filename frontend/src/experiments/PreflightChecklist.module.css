@@ -14,7 +14,7 @@
 .dept { font-size: var(--text-sm); color: var(--color-text-muted); }
 .go {
   margin: var(--space-6) 0 0; font-family: var(--font-display); font-weight: 800; font-stretch: var(--display-stretch);
-  font-size: var(--text-3xl); color: var(--color-signal-text);
+  font-size: var(--text-3xl); color: var(--color-text);
   opacity: 0; transition: opacity var(--duration-base) var(--ease-out);
 }
 .list[data-done='true'] .go { opacity: 1; }

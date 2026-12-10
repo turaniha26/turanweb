@@ -1,6 +1,7 @@
 /* EXPERIMENT styles for LiveryStickers.tsx. Sticker k flies in during its own third of --p and presses on with a small squash. */
 .stage { --p: 0; padding-block: var(--space-12); border-block: 1px solid var(--color-line-strong); overflow: hidden; }
-.svg { inline-size: 100%; block-size: auto; overflow: visible; }
+/* Clipped to its frame so flying stickers never cross the text above */
+.svg { inline-size: 100%; block-size: auto; overflow: hidden; }
 .body { fill: var(--color-text); }
 .sticker {
   --t: clamp(0, calc(var(--p) * 3.2 - var(--k) * 0.9), 1);

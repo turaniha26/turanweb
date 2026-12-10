@@ -316,6 +316,11 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-10 — Anti-slop audit after the experiments
+
+- **Fixed:** Removed dead red CSS in Team; the pre-flight "Kalkışa hazır." is in the text colour; LiveryStickers is clipped to its frame.
+- **Details:** `AI-PATTERNS-TO-AVOID.md` § "Full-site audit after the experiments".
+
 ### 2026-12-10 — Experiments: see-through scattered parts; full dimension set
 
 - **TeamAssembly:** While the parts are scattered they cross the department cards above. Their shapes now go from 15 % opacity to solid as they assemble, and the drawing is clipped to its own frame (`overflow: hidden`), so parts fly in from its edges and never cover the cards. The department names stay readable.

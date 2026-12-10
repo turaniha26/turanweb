@@ -204,3 +204,16 @@ Before a visual change ships:
 3. Fix the findings, then shoot again.
 
 **Why:** A model that cannot see its page draws blind. One-line briefs fall back to the average.
+
+### Full-site audit after the experiments (2026-12-10)
+
+**Checks run:** sloplint on `dist`; a promo-word grep (clean); an inventory of signal-red uses; full-page screenshots of all 5 pages at 1440.
+
+**Fixed:**
+- Dead CSS: unused red `.num` and `.count small` in `Team.module.css`.
+- "Kalkışa hazır." was a big red headline. It is now in the text colour; red stays on the ticks. One signal colour should mark actions and states, not decorate headings.
+- The sticker animation spilled over the text above. It is now clipped to its own frame, like TeamAssembly.
+
+**Open (experiments):**
+- sloplint F8: the Team page has 2 scroll-driven patterns (hangar door + checklist). Pick one before launch.
+- The "5 departman, 1 uçak." caption uses a tagline formula ("N X, 1 Y"). Keep it only if the team likes it.
