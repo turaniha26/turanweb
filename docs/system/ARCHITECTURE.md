@@ -316,6 +316,12 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-10 — First real copy (verified facts only)
+
+- **Filled:** Home hero intro and the "Biz kimiz" statement (TR + EN).
+- **Sources:** Only facts from `RESEARCH-SCHOOL-AND-TEAM.md`: school name and Başakşehir (official MEB site); club name, ~40 members and five departments (club).
+- **Left out:** Founding years (history kept off the site by the user's decision), results, the team-workflow text and aircraft (no source).
+
 ### 2026-12-10 — Visual check, desktop and mobile
 
 - **Checked:** 5 pages at 1440 and at 390 px.

@@ -56,7 +56,13 @@ export default function Home() {
             Turan<span className={styles.heroSub}>{b('İHA Kulübü', 'UAV Club')}</span>
           </h1>
           <div className={styles.heroAside}>
-            <Slot kind="text" label={b('Tek cümlelik tanıtım', 'One-line introduction')} />
+            {/* Facts: research note § 1–2 (school name: official site; departments and size: club) */}
+            <p className={styles.heroLede}>
+              {b(
+                'Hacı Şöhret Demiröz Fen Lisesi öğrencilerinin insansız hava aracı tasarlayıp ürettiği kulüp.',
+                'The club where students of Hacı Şöhret Demiröz Fen Lisesi design and build unmanned aircraft.',
+              )}
+            </p>
             <Slot kind="text" label={b('En güçlü doğrulanmış derece (varsa)', 'Strongest verified result (if any)')} />
           </div>
         </div>
@@ -68,7 +74,13 @@ export default function Home() {
       <section id="about" className={styles.about} aria-labelledby="about-title">
         <h2 id="about-title" className={styles.sectionTitle}>{b('Biz kimiz', 'Who we are')}</h2>
         <div className={styles.statement}>
-          <Slot kind="text" label={b('Büyük puntolu 2–3 satırlık açıklama', '2–3 lines in large type')} note={b("Okul, amaç, ne üretiyoruz (Instagram'dan)", 'School, mission, what we build (from Instagram)')} />
+          {/* Facts: research note § 2 (club name, ~40 members, five departments: given by the club) */}
+          <p className={styles.statementText}>
+            {b(
+              'Turan Havacılık ve Bilişim Kulübü, Başakşehir’deki Hacı Şöhret Demiröz Fen Lisesi’nin kulübü. Yaklaşık 40 öğrenci; mekanik, elektronik, yazılım, tasarım ve PR olmak üzere beş departmanda çalışıyor.',
+              'Turan Aviation and Informatics Club is the club of Hacı Şöhret Demiröz Fen Lisesi in Başakşehir, Istanbul. About 40 students work in five departments: mechanics, electronics, software, design and PR.',
+            )}
+          </p>
         </div>
         <div className={styles.aboutPhoto}>
           <Slot kind="image" label={b('Atölyede ekip', 'Team in the workshop')} ratio="3 / 2" />
