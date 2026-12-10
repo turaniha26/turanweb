@@ -316,6 +316,11 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-10 — Club name: full plus short
+
+- **Decision (user):** Full name "Turan Havacılık ve Bilişim Kulübü" in titles and meta descriptions; short name "Turan İHA" in the hero ("TURAN / İHA Kulübü", EN "UAV Club").
+- **School site:** It lists the club as "Demiröz İHA Kulübü"; the club says this is wrong. It is recorded in the research note, with no public source for the 2021 founding. The history `source` field is optional free text, so it can say "Kulübün kendi beyanı".
+
 ### 2026-12-10 — Official club name
 
 - The club's official name is **Turan Havacılık ve Bilişim Kulübü** (EN: Turan Aviation and Informatics Club).

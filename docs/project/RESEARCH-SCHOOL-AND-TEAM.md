@@ -47,7 +47,10 @@ Public facts about Hacı Şöhret Demiröz Fen Lisesi and the Turan UAV club, co
 | Existence and name | Known from the club itself and the Instagram account `turan.havacilik` | Club-internal; no independent public source found |
 | Link to the school | The school lists "İha, Siha" among its science activities, but **does not name "Turan"** | ✅ partly |
 | Founded | **2021** | 🟦 club (no dated source yet) |
-| **Official club name** | **Turan Havacılık ve Bilişim Kulübü** (EN: Turan Aviation and Informatics Club). Instagram `turan.havacilik` | 🟦 club (2026-12-10). The site was renamed from "Turan İHA Kulübü" the same day |
+| **Club name** | **Full name:** Turan Havacılık ve Bilişim Kulübü (EN: Turan Aviation and Informatics Club). **Short name:** Turan İHA. Instagram `turan.havacilik` | 🟦 club (2026-12-10). Use the short name in the hero and the full name in titles and descriptions |
+| School site listing | The school's site map lists the club as **"Demiröz İHA Kulübü"** (plain text, no page, no year) | ✅ official site map, but **wrong per the club**: the name is Turan İHA. Do not copy it. If possible, ask the school to correct it |
+| School TEKNOFEST page | "Teknofest Etkinliğimiz" (22.12.2022): 16 project groups from the school applied to TEKNOFEST 2023 and passed the first screening. No club name, no result | ✅ official. Shows school-wide TEKNOFEST activity, not specifically our club |
+| Public source for the 2021 founding | None. The club confirms it has no document or post | Use "2021" as the club's own statement ("Kulübümüz 2021'de kuruldu"); in the history JSON set `source` to the club itself, not a link |
 | Best introduction post | https://www.instagram.com/p/Dgk9L-Njgs3/ ("Turan Wrapped", December 2026): the club calls it the post that best introduces the club | 🟦 club. **Use it as the reference for the "Biz kimiz" copy (H12).** It is not a source for the 2021 founding date
 | Competitions, placements | — | ❌ no public source found (search engines do not index Instagram content well) |
 | Team size and departments | ~40 members; Mekanik, Elektronik, Yazılım, Tasarım, PR; alumni | Club-internal (given by R1) |
