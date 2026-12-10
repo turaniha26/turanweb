@@ -5,6 +5,7 @@ import { localizedPath, useLang } from '../app/paths';
 import { useDocumentMeta } from '../lib/seo/useDocumentMeta';
 import { FlightPath } from '../components/FlightPath';
 import { Slot } from '../components/Slot';
+import { SectionIndex } from '../components/SectionIndex';
 import styles from './Home.module.css';
 import { useBi } from '../lib/i18n/useBi';
 
@@ -24,7 +25,18 @@ export default function Home() {
   return (
     <>
       {/* Full-bleed hero: video fills the frame, title sits on top, title and a one-line intro beside it */}
-      <section className={styles.hero} aria-labelledby="hero-title">
+      <SectionIndex
+        label={b('Bu sayfada', 'On this page')}
+        after="hero"
+        items={[
+          { id: 'about', text: b('Biz kimiz', 'Who we are') },
+          { id: 'aircraft', text: b('Hava araçları', 'Aircraft') },
+          { id: 'results', text: b('Sonuçlar', 'Results') },
+          { id: 'team', text: b('Ekip', 'Team') },
+          { id: 'sponsors', text: b('Destekçilerimiz', 'Our supporters') },
+        ]}
+      />
+      <section id="hero" className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroVideo}>
           <Slot kind="video" label={b('Tam ekran uçuş görüntüsü', 'Full-screen flight footage')} note={b('Ekip hazırlayacak · WebM + MP4 + kapak · ≤ 2 MB · sessiz döngü', 'Made by the team · WebM + MP4 + poster · ≤ 2 MB · muted loop')} />
         </div>
@@ -42,7 +54,7 @@ export default function Home() {
       <div className={styles.flight}>
         <FlightPath />
       {/* About: one large statement, a narrow aside, a photo that breaks the column */}
-      <section className={styles.about} aria-labelledby="about-title">
+      <section id="about" className={styles.about} aria-labelledby="about-title">
         <h2 id="about-title" className={styles.sectionTitle}>{b('Biz kimiz', 'Who we are')}</h2>
         <div className={styles.statement}>
           <Slot kind="text" label={b('Büyük puntolu 2–3 satırlık açıklama', '2–3 lines in large type')} note={b("Okul, amaç, ne üretiyoruz (Instagram'dan)", 'School, mission, what we build (from Instagram)')} />
@@ -53,7 +65,7 @@ export default function Home() {
       </section>
 
       {/* Aircraft: one row per aircraft, photo + name + spec list */}
-      <section className={styles.catalog} aria-labelledby="aircraft-title">
+      <section id="aircraft" className={styles.catalog} aria-labelledby="aircraft-title">
         <h2 id="aircraft-title" className={styles.sectionTitle}>{b('Hava araçları', 'Aircraft')}</h2>
         <ol className={styles.catalogList}>
           {AIRCRAFT.map((n) => (
@@ -73,7 +85,7 @@ export default function Home() {
       </section>
 
       {/* Results: a dated ledger, not cards */}
-      <section className={styles.ledger} aria-labelledby="results-title">
+      <section id="results" className={styles.ledger} aria-labelledby="results-title">
         <h2 id="results-title" className={styles.sectionTitle}>{b('Sonuçlar', 'Results')}</h2>
         <table className={styles.table}>
           <thead><tr><th>{b('Yıl', 'Year')}</th><th>{b('Yarışma', 'Competition')}</th><th>{b('Derece', 'Placement')}</th><th>{b('Kaynak', 'Source')}</th></tr></thead>
@@ -86,7 +98,7 @@ export default function Home() {
       </section>
 
       {/* Team: three discipline columns separated by rules */}
-      <section className={styles.team} aria-labelledby="team-title">
+      <section id="team" className={styles.team} aria-labelledby="team-title">
         <h2 id="team-title" className={styles.sectionTitle}>{b('Ekip', 'Team')}</h2>
         <div className={styles.disciplines}>
           {DISCIPLINES.map((d) => (
@@ -99,7 +111,7 @@ export default function Home() {
       </section>
 
       {/* Sponsors: one horizontal strip */}
-      <section className={styles.sponsors} aria-labelledby="sponsors-title">
+      <section id="sponsors" className={styles.sponsors} aria-labelledby="sponsors-title">
         <h2 id="sponsors-title" className={styles.sectionTitle}>{b('Destekçilerimiz', 'Our supporters')}</h2>
         <div className={styles.strip}>
           {[1, 2, 3, 4, 5].map((i) => <Slot key={i} kind="image" label={b('Sponsor logosu', 'Sponsor logo')} />)}

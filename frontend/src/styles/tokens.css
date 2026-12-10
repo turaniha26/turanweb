@@ -60,6 +60,7 @@
 
   /* Layout */
   --container: 76rem;
+  /* Wide screens: content widens a little; the left margin holds the section index (SectionIndex) */
   --measure: 62ch;
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --radius: 2px;
@@ -108,3 +109,5 @@
     color-scheme: dark;
   }
 }
+
+@media (min-width: 100rem) { :root { --container: 84rem; } }

@@ -61,6 +61,10 @@ Light and dark are both defined. Contrast: WCAG 2.2 AA minimum.
 
 Every UI change follows `docs/design/HUMAN-DESIGN-PRINCIPLES.md` (evidence-graded) and is checked against `docs/design/AI-PATTERNS-TO-AVOID.md` (traits that make a site look AI-generated, with severities and a self-audit).
 
+## Wide screens
+
+From 100rem (1600 px) up, the content width grows from 76rem to 84rem, and the empty left margin holds a section index (`SectionIndex`): a plain list of the page's sections with the current one in bold. It is navigation, not decoration. It is hidden over the hero and below 100rem.
+
 ## Motion
 
 One signature motion: **flight path**. Below the hero, a faint dashed S-curve route runs down the page behind the content (`FlightPath.tsx`). A small, faint plane silhouette follows it as the visitor scrolls, nose along the route.

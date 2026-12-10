@@ -1,0 +1,16 @@
+/* Styles for SectionIndex.tsx: only on wide screens, fixed in the middle of the empty left margin; appears after the hero. */
+.index { display: none; }
+@media (min-width: 100rem) {
+  .index {
+    display: block; position: fixed; top: 50%; z-index: 1;
+    left: calc((100vw - var(--container)) / 4 - 5.5rem); width: 11rem;
+    transform: translateY(-50%); opacity: 0; visibility: hidden;
+    transition: opacity var(--duration-base) var(--ease-out), visibility 0s linear var(--duration-base);
+  }
+  .index[data-shown='true'] { opacity: 1; visibility: visible; transition-delay: 0s; }
+  .index ol { list-style: none; margin: 0; padding: 0 0 0 var(--space-4); border-inline-start: 1px solid var(--color-line); display: grid; gap: var(--space-3); }
+  .index a { color: var(--color-text-muted); text-decoration: none; font-size: var(--text-sm); }
+  .index a:hover { color: var(--color-text); }
+  .index a[aria-current='true'] { color: var(--color-text); font-weight: 600; }
+}
+@media (prefers-reduced-motion: reduce) { .index { transition: none; } }

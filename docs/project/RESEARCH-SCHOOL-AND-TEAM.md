@@ -78,3 +78,13 @@ Public facts about Hacı Şöhret Demiröz Fen Lisesi and the Turan UAV club, co
 - School official site, home page: https://hacisohretdemirozfl.meb.k12.tr/
 - Aggregators (scores, campus label): okul.com.tr, liseler.com.tr, lgstercihim.tr, sinavup.com, istanbulokulharitasi.com
 - KİTT-TURAN news (other school): haberler.com, olay53.com, haber1.com
+
+## 4. History draft (noted only; **not on the site**)
+
+The user decided on 2026-12-10 to keep these out of `content/history/` for now.
+
+| When | Event | Source |
+|---|---|---|
+| 2020–2021 school year | Hacı Şöhret Demiröz Fen Lisesi is operating, on the Demiröz Eğitim ve Yaşam Vadisi campus in Bahçeşehir, built by Demiröz Grup | Club; Demiröz Grup site (campus 2021) |
+| 2021 | Turan Havacılık ve Bilişim Kulübü (Turan İHA) is founded | The club's own statement; no public document |
+| 22.12.2022 | 16 project groups from the school pass the first TEKNOFEST 2023 screening (school-wide; not confirmed as the club's) | School site, "Teknofest Etkinliğimiz" |
