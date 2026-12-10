@@ -40,6 +40,7 @@ export default function Home() {
       <MarginLinks
         label={b('Hızlı bağlantılar', 'Quick links')}
         after="hero"
+        fadeBefore="contact"
         items={[
           { text: b("Instagram'da takip et", 'Follow on Instagram'), to: LINKS.instagram, external: true },
           { text: b('Sponsor ol', 'Become a sponsor'), to: localizedPath(lang, '/sponsors') },
@@ -129,7 +130,7 @@ export default function Home() {
       </section>
 
       {/* Calls to action: one row per audience, big type, arrow on the right */}
-      <section className={styles.audiences} aria-label={b('Bize ulaşın', 'Get in touch')}>
+      <section id="contact" className={styles.audiences} aria-label={b('Bize ulaşın', 'Get in touch')}>
         <ul>
           {AUDIENCES.map((a) => (
             <li key={a.act}>

@@ -63,7 +63,7 @@ Every UI change follows `docs/design/HUMAN-DESIGN-PRINCIPLES.md` (evidence-grade
 
 ## Wide screens
 
-From 100rem (1600 px) up, the content width grows from 76rem to 84rem, and the empty left margin holds a section index (`SectionIndex`): a plain list of the page's sections with the current one in bold. The right margin mirrors it with three actions (`MarginLinks`): follow on Instagram, become a sponsor, back to top. Both are navigation, not decoration. They are hidden over the hero and below 100rem.
+From 100rem (1600 px) up, the content width grows from 76rem to 84rem, and the empty left margin holds a section index (`SectionIndex`): a plain list of the page's sections with the current one in bold. The right margin mirrors it with three actions (`MarginLinks`): follow on Instagram, become a sponsor, back to top. The right list fades out gradually as the "Sponsor ol / Instagram" rows at the bottom of the page approach, and it is gone once they are on screen, so the same links never show twice. Both are navigation, not decoration. They are hidden over the hero and below 100rem.
 
 ## Motion
 
