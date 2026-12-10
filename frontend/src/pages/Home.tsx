@@ -114,7 +114,7 @@ export default function Home() {
           <thead><tr><th>{b('Yıl', 'Year')}</th><th>{b('Yarışma', 'Competition')}</th><th>{b('Derece', 'Placement')}</th><th>{b('Kaynak', 'Source')}</th></tr></thead>
           <tbody>
             {[1, 2, 3].map((i) => (
-              <tr key={i}><td>————</td><td>{b('Yarışma adı', 'Competition name')} {i}</td><td>—</td><td>{b('resmi liste bağlantısı', 'official results link')}</td></tr>
+              <tr key={i}><td>—</td><td>{b('Yarışma adı', 'Competition name')} {i}</td><td>—</td><td>{b('resmi liste bağlantısı', 'official results link')}</td></tr>
             ))}
           </tbody>
         </table>
@@ -149,12 +149,12 @@ export default function Home() {
               {a.external ? (
                 <a className={styles.row} href={a.to} target="_blank" rel="noopener noreferrer">
                   <span className={styles.who}>{a.who}</span>
-                  <span className={styles.act}>{a.act} <span aria-hidden="true">↗</span></span>
+                  <span className={styles.act}>{a.act}<span className={styles.arrow} aria-hidden="true">{'\u00a0'}↗</span></span>
                 </a>
               ) : (
                 <Link className={styles.row} to={localizedPath(lang, a.to)}>
                   <span className={styles.who}>{a.who}</span>
-                  <span className={styles.act}>{a.act} <span aria-hidden="true">→</span></span>
+                  <span className={styles.act}>{a.act}<span className={styles.arrow} aria-hidden="true">{'\u00a0'}→</span></span>
                 </Link>
               )}
             </li>

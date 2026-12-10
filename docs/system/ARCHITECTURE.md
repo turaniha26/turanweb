@@ -316,6 +316,23 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-10 — Screenshot + reviewer-agent loop; consistency fixes
+
+- **Method:** Taken from a Turkish talk on why AI-made sites look alike. Full-page screenshots at 1440 and 390 px are reviewed by a designer subagent, which returned 10 findings.
+- **Fixed:**
+  - One h1 size on every page.
+  - The CTA rows use the condensed heavy display face, and their arrow never wraps alone.
+  - The Team index is one scrolling row on phones.
+  - The sponsor strip is a filling grid.
+  - The results table hides the source column under 40rem and uses one dash style.
+  - Home sections share one thin strong rule.
+  - Home departments are a ruled list on phones.
+  - The Team lead tile is full width.
+- **Not applied:**
+  - Confining the flight path to the gutters: the user likes the plane as it is.
+  - Turning the red language switch neutral: brand colour, no user request.
+- **Not adopted from the talk:** AI-generated photos and video. The site shows only real club media.
+
 ### 2026-12-10 — Stronger nav; full settings sweep
 
 - **Nav:** Links are now in full text colour, weight 600 and body size; the current page has a 3px signal-red underline. Under 30rem the font is smaller and the gap tighter, so all five links fit on one line from 360 px up. Below 22rem (320 px phones) the gap is smaller and the weight is regular, so TR fits too (measured 288/288); 360 px is unchanged.

@@ -36,7 +36,7 @@
 .heroLede { margin: 0; font-size: var(--text-lg); line-height: var(--leading-body); max-width: 34ch; color: var(--color-band-text); }
 
 /* Aircraft catalog: rows, thick top rule */
-.catalog { padding-block: var(--space-16); border-block-start: 3px solid var(--color-line-strong); }
+.catalog { padding-block: var(--space-16); border-block-start: 1px solid var(--color-line-strong); }
 .catalogList { list-style: none; margin: 0; padding: 0; }
 .catalogRow { display: grid; gap: var(--space-6); padding-block: var(--space-8); border-block-start: 1px solid var(--color-line); }
 @media (min-width: 48rem) { .catalogRow { grid-template-columns: 5fr 6fr; } }
@@ -47,24 +47,26 @@
 .specs dd { margin: 0; }
 
 /* Results ledger */
-.ledger { padding-block: var(--space-16); display: grid; gap: var(--space-8); }
+.ledger { padding-block: var(--space-16); border-block-start: 1px solid var(--color-line-strong); display: grid; gap: var(--space-8); }
 .table { width: 100%; border-collapse: collapse; font-size: var(--text-base); }
 .table th { text-align: start; font-size: var(--text-sm); font-weight: 400; color: var(--color-text-muted); border-block-end: 2px solid var(--color-line-strong); padding: var(--space-2) var(--space-3) var(--space-2) 0; }
 .table td { padding: var(--space-4) var(--space-3) var(--space-4) 0; border-block-end: 1px solid var(--color-line); }
 .table td:first-child { font-family: var(--font-mono); }
+@media (max-width: 40rem) { .table th:nth-child(4), .table td:nth-child(4) { display: none; } }
 
 /* Team by discipline */
-.team { padding-block: var(--space-16); display: grid; gap: var(--space-6); }
+.team { padding-block: var(--space-16); border-block-start: 1px solid var(--color-line-strong); display: grid; gap: var(--space-6); }
 .disciplines { display: grid; }
-.disciplines { grid-template-columns: repeat(2, 1fr); }
+.disciplines { grid-template-columns: 1fr; }
+@media (max-width: 47.99rem) { .discipline { border-inline-start: 0; border-block-start: 1px solid var(--color-line); padding-inline: 0; grid-template-columns: 1fr 1fr; grid-template-rows: auto; align-items: start; } }
 @media (min-width: 48rem) { .disciplines { grid-template-columns: repeat(5, 1fr); } }
 .discipline { padding: var(--space-4); grid-template-rows: auto 1fr; border-inline-start: 1px solid var(--color-line); display: grid; gap: var(--space-4); }
 .discipline h3 { margin: 0; font-family: var(--font-display); font-size: var(--text-lg); }
 
 /* Sponsor strip */
-.sponsors { padding-block: var(--space-12); display: grid; gap: var(--space-4); border-block: 1px solid var(--color-line); }
-.strip { display: flex; gap: var(--space-4); overflow-x: auto; }
-.strip > * { flex: 0 0 11rem; min-height: 5rem; }
+.sponsors { padding-block: var(--space-16); display: grid; gap: var(--space-4); border-block-start: 1px solid var(--color-line-strong); }
+.strip { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+.strip > * { min-height: 5rem; }
 
 /* Audience actions: large ruled rows */
 .audiences ul { list-style: none; margin: 0; padding: 0; }
@@ -75,7 +77,9 @@
   padding-block: var(--space-8);
 }
 .who { font-size: var(--text-sm); color: var(--color-text-muted); }
-.act { font-family: var(--font-display); font-size: var(--text-3xl); }
+.act { font-family: var(--font-display); font-weight: 800; font-stretch: var(--display-stretch); font-size: var(--text-3xl); line-height: var(--leading-tight); }
+.arrow { white-space: nowrap; }
+@media (max-width: 30rem) { .act { font-size: var(--text-2xl); } }
 .row:hover .act, .row:focus-visible .act { color: var(--color-signal-text); }
 
 /* Wrapper for everything after the hero: holds the background flight path */

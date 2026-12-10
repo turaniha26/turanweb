@@ -195,3 +195,12 @@ Kept on purpose:
 - **"No overflow-x: clip":** False positive. The rule is in `reset.css`; the scanner only reads the HTML.
 - **Margin lists hidden at rest:** `SectionIndex` / `MarginLinks` are rendered by React. Without a script they do not exist at all, so nothing is lost.
 - **3 equal columns on Team:** These are placeholders. Revisit when the real member photos arrive (H10).
+
+### Review loop (2026-12-10)
+
+Before a visual change ships:
+1. Take full-page screenshots at 1440 and 390 px.
+2. Have a separate reviewer agent judge them as a designer: alignment, spacing, type sizes, phone overflow, template tells.
+3. Fix the findings, then shoot again.
+
+**Why:** A model that cannot see its page draws blind. One-line briefs fall back to the average.
