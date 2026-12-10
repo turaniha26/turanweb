@@ -8,6 +8,8 @@
     rotate(calc(var(--r) * (1 - var(--p)) * 1deg));
   transform-origin: 200px 100px;
 }
+/* Shapes are see-through while scattered (they cross the department cards above) and solid in place; the department names stay readable */
+.part > :not(.label) { opacity: calc(0.15 + 0.85 * var(--p) * var(--p)); }
 .body { fill: var(--color-text); }
 .chip { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 2; }
 .dot { fill: var(--color-signal); }
