@@ -65,6 +65,19 @@ Every UI change follows `docs/design/HUMAN-DESIGN-PRINCIPLES.md` (evidence-grade
 
 From 100rem (1600 px) up, the content width grows from 76rem to 84rem, and the empty left margin holds a section index (`SectionIndex`): a plain list of the page's sections with the current one in bold. The right margin mirrors it with three actions (`MarginLinks`): follow on Instagram, become a sponsor, back to top. The right list fades out gradually as the "Sponsor ol / Instagram" rows at the bottom of the page approach, and it is gone once they are on screen, so the same links never show twice. Both are navigation, not decoration. They are hidden over the hero and below 100rem.
 
+## Real-world reference rule (animations and drawings)
+
+Every animation or drawing of a real object (aircraft, door, mechanism) is checked against real references before it ships: photos, manufacturer pages, how-it-works explainers. When no source is available, use known engineering conventions and say so.
+
+Aircraft checklist (with the nose pointing right):
+- **Wings (top view):** Swept back or straight. The wing tip sits at or behind the root's leading edge, never ahead of it.
+- **Tail fin (side view):** The leading edge sweeps back, so the top of the fin is further aft than its base. The trailing edge is near vertical.
+- **Stabilisers (top view):** Swept back like the wings.
+- **Markings and stickers:** They stay fully inside the outline they sit on. Check the coordinates against the shape's edges.
+- **Moving parts:** Move as they do in reality. A sectional door's panels rise together and tip back into the ceiling at the top. Gear retracts after lift-off.
+
+**Why:** Wrong wing direction, a reversed tail and logos spilling off the fuselage were each caught by the user (2026-12-10). For an aviation club these are credibility errors, not style.
+
 ## Motion
 
 One signature motion: **flight path**. Below the hero, a faint dashed S-curve route runs down the page behind the content (`FlightPath.tsx`). A small, faint plane silhouette follows it as the visitor scrolls, nose along the route.

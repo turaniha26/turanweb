@@ -11,4 +11,4 @@
     scale(calc(1 + (1 - var(--t)) * 0.25));
 }
 .label { fill: var(--color-bg); stroke: var(--color-signal); stroke-width: 2; }
-.text { fill: var(--color-text); font-family: var(--font-display); font-weight: 800; font-size: 16px; text-anchor: middle; }
+.text { fill: var(--color-text); font-family: var(--font-display); font-weight: 800; font-size: 13px; text-anchor: middle; }

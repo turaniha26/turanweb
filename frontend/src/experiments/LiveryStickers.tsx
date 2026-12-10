@@ -6,9 +6,10 @@ import styles from './LiveryStickers.module.css';
 
 // Where each sticker lands (x, y, w, h) and where it starts (dx, dy, r)
 const STICKERS = [
-  { x: 210, y: 108, w: 120, h: 34, dx: -260, dy: -140, r: -30 },
-  { x: 360, y: 108, w: 120, h: 34, dx: 260, dy: -160, r: 25 },
-  { x: 92, y: 62, w: 52, h: 34, dx: -200, dy: 140, r: 40 },
+  // Sized to stay inside the fuselage (y 112–148) and the fin (checked against the outline below)
+  { x: 210, y: 119, w: 110, h: 22, dx: -260, dy: -140, r: -30 },
+  { x: 350, y: 119, w: 110, h: 22, dx: 260, dy: -160, r: 25 },
+  { x: 95, y: 74, w: 40, h: 18, dx: -200, dy: 140, r: 40, small: true },
 ];
 
 export function LiveryStickers() {
@@ -23,7 +24,7 @@ export function LiveryStickers() {
         {STICKERS.map((s, k) => (
           <g key={k} className={styles.sticker} style={{ '--dx': s.dx, '--dy': s.dy, '--r': s.r, '--k': k, '--cx': `${s.x + s.w / 2}px`, '--cy': `${s.y + s.h / 2}px` } as React.CSSProperties}>
             <rect x={s.x} y={s.y} width={s.w} height={s.h} className={styles.label} />
-            <text x={s.x + s.w / 2} y={s.y + s.h / 2 + 5} className={styles.text}>{en ? 'Logo' : 'Logo'}</text>
+            <text x={s.x + s.w / 2} y={s.y + s.h / 2 + 4} className={styles.text} style={'small' in s ? { fontSize: 10 } : undefined}>{en ? 'Logo' : 'Logo'}</text>
           </g>
         ))}
       </svg>

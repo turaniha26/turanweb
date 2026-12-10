@@ -8,11 +8,11 @@ import styles from './BlueprintDraw.module.css';
 const LINES = [
   'M60 150 H560', // centre line
   'M120 138 Q110 150 120 162 L520 160 Q560 150 520 140 Z', // fuselage
-  'M260 140 L300 30 L350 30 L340 140 Z', // left wing
-  'M260 160 L300 270 L350 270 L340 160 Z', // right wing
+  'M290 140 L305 30 L335 30 L360 140 Z', // left wing: swept back (tip behind the root's leading edge, nose is to the right)
+  'M290 160 L305 270 L335 270 L360 160 Z', // right wing (mirror)
   'M120 142 L95 100 L115 100 L150 142 Z M120 158 L95 200 L115 200 L150 158 Z', // tail
   'M560 125 V175', // propeller
-  'M300 20 H350 M300 280 H350', // span ticks
+  'M305 20 H335 M305 280 H335', // span ticks
   'M390 30 V270 M385 30 H395 M385 270 H395', // span dimension
 ];
 

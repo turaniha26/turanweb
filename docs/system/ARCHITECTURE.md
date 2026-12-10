@@ -316,6 +316,12 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-10 — Experiment shapes checked against real aircraft
+
+- **Fixed:** BlueprintDraw wings were forward-swept; they are now swept back. The Takeoff tail fin leaned the wrong way; its leading edge now sweeps back and its trailing edge is near vertical. LiveryStickers logos spilled off the fuselage and fin; they are now sized from the outline coordinates.
+- **Checked:** TeamAssembly (wings and tail already swept back) and HangarDoor (based on the sectional-door sources).
+- **New rule:** `DESIGN.md` § "Real-world reference rule".
+
 ### 2026-12-10 — EXPERIMENTS: one per remaining page (removable)
 
 - **`experiments/BlueprintDraw.*` (Projects):** A top-view UAV drawing draws itself line by line on scroll; the dimension and label show "—" (no real figures).
