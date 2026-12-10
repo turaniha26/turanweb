@@ -30,7 +30,7 @@ export default function Home() {
         </div>
         <div className={styles.heroCopy}>
           <h1 id="hero-title" className={styles.heroTitle}>
-            Turan<br />{b('İHA Takımı', 'UAV Team')}
+            Turan<span className={styles.heroSub}>{b('Havacılık ve Bilişim Kulübü', 'Aviation and Informatics Club')}</span>
           </h1>
           <div className={styles.heroAside}>
             <Slot kind="text" label={b('Tek cümlelik tanıtım', 'One-line introduction')} />

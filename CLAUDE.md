@@ -4,7 +4,7 @@ Rules Claude follows in this repo: project context, design philosophy, tool usag
 
 ## Project
 - Repo: turanweb (website). Work branch: `main` (since 2026-12-10; every push deploys the preview). `özgürünkurabiyedeposu` is the old work branch, kept but no longer used.
-- Client: Turan İHA (UAV) Club of Hacı Şöhret Demiröz Science High School. Domain: turanteam.tr.
+- Client: Turan Havacılık ve Bilişim Kulübü (Turan Aviation and Informatics Club, a UAV club) of Hacı Şöhret Demiröz Science High School. Not "KİTT-TURAN" (a different school's team). Domain: turanteam.tr.
 - Content source: the club's Instagram account (turan.havacilik). Never invent members, awards, numbers or quotes.
 - Site languages: Turkish (default) + English.
 - **System architecture: `docs/system/ARCHITECTURE.md` is binding** (17 decisions, monorepo layout, data adapter, phases, gates). Full planning context: `docs/archive/HANDOFF.md`.

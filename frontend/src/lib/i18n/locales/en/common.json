@@ -18,26 +18,26 @@
   },
   "pages": {
     "home": {
-      "title": "Turan UAV Team"
+      "title": "Turan Aviation and Informatics Club"
     },
     "projects": {
       "title": "Projects",
-      "description": "Unmanned aircraft designed and built by the Turan UAV Club: status, competitions and specifications."
+      "description": "Unmanned aircraft designed and built by the Turan Aviation and Informatics Club: status, competitions and specifications."
     },
     "project": {
       "back": "All projects"
     },
     "team": {
       "title": "Team",
-      "description": "The Turan UAV Club team: mechanical, electronics, software, design and PR departments, plus our alumni."
+      "description": "The Turan Aviation and Informatics Club team: mechanical, electronics, software, design and PR departments, plus our alumni."
     },
     "history": {
       "title": "History",
-      "description": "Key events of the Turan UAV Club since its founding, with sourced competition results."
+      "description": "Key events of the Turan Aviation and Informatics Club since its founding, with sourced competition results."
     },
     "sponsors": {
       "title": "Sponsors",
-      "description": "Organisations supporting the Turan UAV Club, and how to become a sponsor."
+      "description": "Organisations supporting the Turan Aviation and Informatics Club, and how to become a sponsor."
     }
   },
   "footer": {
@@ -49,7 +49,7 @@
     "plankaNote": "Our task board · member sign-in"
   },
   "meta": {
-    "description": "Turan UAV Club of Hacı Şöhret Demiröz Science High School: projects, team, history and sponsors."
+    "description": "Turan Aviation and Informatics Club of Hacı Şöhret Demiröz Science High School: projects, team, history and sponsors."
   },
   "homeLabel": "TURAN home",
   "theme": {

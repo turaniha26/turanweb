@@ -1,6 +1,6 @@
-# ✈️ TURAN İHA Kulübü Web Sitesi
+# ✈️ Turan Havacılık ve Bilişim Kulübü Web Sitesi
 
-**Hacı Şöhret Demiröz Fen Lisesi, Turan İHA Kulübü.** Web sitemizin bütün dosyaları burada.
+**Hacı Şöhret Demiröz Fen Lisesi, Turan Havacılık ve Bilişim Kulübü.** Web sitemizin bütün dosyaları burada.
 
 🌐 Önizleme adresi: `preview.turanteam.tr` (yakında) · 🏠 Asıl adres: `turanteam.tr` (2. fazda) · 📸 İçerik kaynağı: Instagram `turan.havacilik`
 

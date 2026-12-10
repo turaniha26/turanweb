@@ -5,7 +5,7 @@ Who the site is for, what it must achieve, and the tone it speaks in. Design dec
 > Written from the planning handoff and the team's answers. Refine it with `/impeccable` (init) when the team reviews it.
 
 ## Who
-- **Owner:** Turan İHA (UAV) Club, Hacı Şöhret Demiröz Science High School. A newly founded high-school UAV team.
+- **Owner:** Turan Havacılık ve Bilişim Kulübü (Turan Aviation and Informatics Club), Hacı Şöhret Demiröz Science High School. A high-school UAV club founded in 2021 (per the club).
 - **Audiences, in order:**
   1. Sponsors and potential sponsors: is this team serious and worth supporting?
   2. Competition juries and the aviation community: what have they built and flown?

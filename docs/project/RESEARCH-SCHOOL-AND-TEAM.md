@@ -1,4 +1,4 @@
-# Research: the school and the Turan UAV team
+# Research: the school and the Turan Havacılık ve Bilişim Kulübü
 
 Public facts about Hacı Şöhret Demiröz Fen Lisesi and the Turan UAV club, collected on 2026-12-10. Each fact has a source and a reliability level.
 
@@ -33,30 +33,30 @@ Public facts about Hacı Şöhret Demiröz Fen Lisesi and the Turan UAV club, co
 | Project areas | Erasmus, eTwinning, TÜBİTAK, TEKNOFEST | ✅ |
 | Sports teams | Gymnastics, volleyball, basketball, handball | ✅ |
 | Mission (short) | Raise students who read, question, think freely and are open to technology, bound to national and moral values, and who can work in teams | ✅ (paraphrased; full text on the about page) |
-| Founded | **2020** per the club; the builder says the campus ("Demiröz Eğitim ve Yaşam Vadisi") was **launched 24 May 2021** and opened in 2021 | 🟦 club vs 🏢 builder. ⚠️ **Conflict:** confirm which year the school opened (2020 or 2021) before publishing |
+| Founded | The school was **operating in the 2020–2021 school year** (club, 2026-12-10). The builder's page dates the campus project to 24 May 2021 | 🟦 club, 🏢 builder. On the site write "2020–2021 eğitim-öğretim yılı", not a single year |
 | Builder / name | **Demiröz Grup** built the campus from the family's own resources, in 9 months. The school is "Hacı Şöhret DEMİRÖZ adına yapılan fen lisesi", i.e. **named after a person, Hacı Şöhret Demiröz**, from the Demiröz family | 🏢 demirozgrup.com, education page |
 | Builder's figures for the school | 20 classrooms, 4 floors, 1,500 m² footprint, 6,000 m² built area | 🏢 (the official MEB page says 16 classrooms; use neither on the site) |
 | Campus | 47,000 m² in Bahçeşehir: primary and middle schools, the fen lisesi, a girls' dormitory, a family health centre, a mescit, 23,600 m² of green space | 🏢 |
 | Principal | — | ❌ not on the official site |
 | Awards | The "Başarılar" heading on the official site is empty | ❌ |
 
-## 2. The team: Turan İHA Kulübü
+## 2. The club: Turan Havacılık ve Bilişim Kulübü
 
 | Fact | Value | Reliability / source |
 |---|---|---|
 | Existence and name | Known from the club itself and the Instagram account `turan.havacilik` | Club-internal; no independent public source found |
 | Link to the school | The school lists "İha, Siha" among its science activities, but **does not name "Turan"** | ✅ partly |
 | Founded | **2021** | 🟦 club (no dated source yet) |
-| Instagram account name | `turan.havacilik`, display name **"TURAN Havacılık ve Bilişim Kulübü"** | Instagram (public metadata). ⚠️ This differs from "Turan İHA Kulübü" used on the site; decide on one official name |
-| Post given as "first post" (Dgk9L-Njgs3) | Caption "Karşınızdaaa Turan Wrapped !! #2026 …", dated December 2026 | Instagram. It is a recent year-in-review post, **not the club's first post**, so it cannot serve as the source for the 2021 founding
+| **Official club name** | **Turan Havacılık ve Bilişim Kulübü** (EN: Turan Aviation and Informatics Club). Instagram `turan.havacilik` | 🟦 club (2026-12-10). The site was renamed from "Turan İHA Kulübü" the same day |
+| Best introduction post | https://www.instagram.com/p/Dgk9L-Njgs3/ ("Turan Wrapped", December 2026): the club calls it the post that best introduces the club | 🟦 club. **Use it as the reference for the "Biz kimiz" copy (H12).** It is not a source for the 2021 founding date
 | Competitions, placements | — | ❌ no public source found (search engines do not index Instagram content well) |
 | Team size and departments | ~40 members; Mekanik, Elektronik, Yazılım, Tasarım, PR; alumni | Club-internal (given by R1) |
 
 ### ⚠️ Name clash: "KİTT-TURAN"
-- A **different** school's team, **KİTT-TURAN** from Kadıköy Anadolu İmam Hatip Lisesi, won the TEKNOFEST high-school UAV competition (rotary-wing category) three times, according to news reports.
+- A **different** school's team, **KİTT-TURAN** (confirmed by the club: not us) from Kadıköy Anadolu İmam Hatip Lisesi, won the TEKNOFEST high-school UAV competition (rotary-wing category) three times, according to news reports.
 - Searches for "Turan İHA" mostly return that team. **Risk:** visitors, journalists or sponsors may confuse the two teams, and copy-pasted results could be attributed wrongly.
 - **What we do:**
-  1. Always write the full name together with the school ("Hacı Şöhret Demiröz Fen Lisesi Turan İHA Kulübü"), at least on first mention, in the page title and in the meta description.
+  1. Always write the full name together with the school ("Hacı Şöhret Demiröz Fen Lisesi Turan Havacılık ve Bilişim Kulübü"), at least on first mention, in the page title and in the meta description.
   2. Never take a "Turan" result from the news without checking that it is our team.
   3. Give every result on the site a source link to the official results list (H32).
 

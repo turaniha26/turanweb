@@ -6,7 +6,7 @@ Bu repo'ya yeni katılan, yazılım ve sunucu konularını henüz bilmeyen ekip 
 
 ## 1. Bu repo ne?
 
-Burası **Turan İHA Kulübü web sitesinin** bütün dosyalarının durduğu yer. Kod, metinler, fotoğraflar ve belgeler hepsi burada.
+Burası **Turan Havacılık ve Bilişim Kulübü web sitesinin** bütün dosyalarının durduğu yer. Kod, metinler, fotoğraflar ve belgeler hepsi burada.
 
 - **Repo (depo):** Projenin bütün dosyalarını ve her değişikliğin geçmişini tutan klasör. Bizimki GitHub'da: `turaniha26/turanweb`.
 - **Git:** Dosyalardaki değişiklikleri kaydeden program. "Kim, neyi, ne zaman değiştirdi?" sorusunun cevabını tutar. Bir şey bozulursa eski hale dönebiliriz.

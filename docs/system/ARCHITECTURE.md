@@ -316,6 +316,16 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-10 — Official club name
+
+- The club's official name is **Turan Havacılık ve Bilişim Kulübü** (EN: Turan Aviation and Informatics Club).
+- **Site:** The TR/EN meta descriptions, the `index.html` description and the hero were renamed. The hero shows "TURAN" plus the full name on a smaller line (`.heroSub`).
+- **Docs:** CLAUDE.md, README, BASLANGIC-REHBERI, PRODUCT and the research note were updated. `TEST-RAPORU.md` keeps the old name, because it is a dated report.
+- **Facts added to the research note:**
+  - The school was operating in the 2020–2021 school year.
+  - The club was founded in 2021.
+  - KİTT-TURAN is confirmed as a different team.
+
 ### 2026-12-10 — School and team research
 
 - New `docs/project/RESEARCH-SCHOOL-AND-TEAM.md`: facts from the school's official MEB site (address, 496 students, 16 classrooms, boarding, 120 intake, "İha, Siha" listed as science activities, TEKNOFEST/TÜBİTAK project areas) and aggregator data, each marked with its reliability.

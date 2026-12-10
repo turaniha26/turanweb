@@ -18,26 +18,26 @@
   },
   "pages": {
     "home": {
-      "title": "Turan İHA Takımı"
+      "title": "Turan Havacılık ve Bilişim Kulübü"
     },
     "projects": {
       "title": "Projeler",
-      "description": "Turan İHA Kulübü'nün tasarladığı ve ürettiği insansız hava araçları: durum, yarışma ve teknik özellikler."
+      "description": "Turan Havacılık ve Bilişim Kulübü'nün tasarladığı ve ürettiği insansız hava araçları: durum, yarışma ve teknik özellikler."
     },
     "project": {
       "back": "Tüm projeler"
     },
     "team": {
       "title": "Ekip",
-      "description": "Turan İHA Kulübü ekibi: mekanik, elektronik, yazılım, tasarım ve PR departmanları ile mezunlarımız."
+      "description": "Turan Havacılık ve Bilişim Kulübü ekibi: mekanik, elektronik, yazılım, tasarım ve PR departmanları ile mezunlarımız."
     },
     "history": {
       "title": "Geçmiş",
-      "description": "Turan İHA Kulübü'nün kuruluşundan bugüne önemli olaylar ve kaynaklı yarışma sonuçları."
+      "description": "Turan Havacılık ve Bilişim Kulübü'nün kuruluşundan bugüne önemli olaylar ve kaynaklı yarışma sonuçları."
     },
     "sponsors": {
       "title": "Sponsorlar",
-      "description": "Turan İHA Kulübü'nü destekleyen kurumlar ve sponsorluk bilgileri."
+      "description": "Turan Havacılık ve Bilişim Kulübü'nü destekleyen kurumlar ve sponsorluk bilgileri."
     }
   },
   "footer": {
@@ -49,7 +49,7 @@
     "plankaNote": "Görev panomuz · üye girişi"
   },
   "meta": {
-    "description": "Hacı Şöhret Demiröz Fen Lisesi Turan İHA Kulübü: projeler, ekip, geçmiş ve sponsorlar."
+    "description": "Hacı Şöhret Demiröz Fen Lisesi Turan Havacılık ve Bilişim Kulübü: projeler, ekip, geçmiş ve sponsorlar."
   },
   "homeLabel": "TURAN ana sayfa",
   "theme": {
