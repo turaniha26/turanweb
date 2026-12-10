@@ -320,6 +320,7 @@ Each change to the system's infrastructure is recorded here (newest first).
 
 - **Wide screens (≥ 100rem):** `--container` goes from 76rem to 84rem.
 - **New `SectionIndex` component:** A fixed list in the left margin that links to the Home sections and marks the current one with IntersectionObserver. It is hidden while the hero is visible and respects reduced motion. Home sections got `id`s.
+- **Right margin:** `MarginLinks` mirrors it with Instagram, Sponsor ol and Başa dön (same visibility rules).
 - **History draft:** Written into `RESEARCH-SCHOOL-AND-TEAM.md` § 4 by the user's decision, not into `content/history/`.
 
 ### 2026-12-10 — Club name: full plus short

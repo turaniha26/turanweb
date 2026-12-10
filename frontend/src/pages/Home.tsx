@@ -6,6 +6,7 @@ import { useDocumentMeta } from '../lib/seo/useDocumentMeta';
 import { FlightPath } from '../components/FlightPath';
 import { Slot } from '../components/Slot';
 import { SectionIndex } from '../components/SectionIndex';
+import { MarginLinks } from '../components/MarginLinks';
 import styles from './Home.module.css';
 import { useBi } from '../lib/i18n/useBi';
 
@@ -34,6 +35,15 @@ export default function Home() {
           { id: 'results', text: b('Sonuçlar', 'Results') },
           { id: 'team', text: b('Ekip', 'Team') },
           { id: 'sponsors', text: b('Destekçilerimiz', 'Our supporters') },
+        ]}
+      />
+      <MarginLinks
+        label={b('Hızlı bağlantılar', 'Quick links')}
+        after="hero"
+        items={[
+          { text: b("Instagram'da takip et", 'Follow on Instagram'), to: LINKS.instagram, external: true },
+          { text: b('Sponsor ol', 'Become a sponsor'), to: localizedPath(lang, '/sponsors') },
+          { text: b('Başa dön ↑', 'Back to top ↑'), to: '#hero' },
         ]}
       />
       <section id="hero" className={styles.hero} aria-labelledby="hero-title">
