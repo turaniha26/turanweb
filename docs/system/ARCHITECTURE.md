@@ -316,6 +316,12 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-10 — School and team research
+
+- New `docs/project/RESEARCH-SCHOOL-AND-TEAM.md`: facts from the school's official MEB site (address, 496 students, 16 classrooms, boarding, 120 intake, "İha, Siha" listed as science activities, TEKNOFEST/TÜBİTAK project areas) and aggregator data, each marked with its reliability.
+- **No public source** names our team or its results.
+- **Name clash:** "KİTT-TURAN" is a different school's TEKNOFEST-winning UAV team. Rule: always pair "Turan" with the school name.
+
 ### 2026-12-10 — Lighthouse on every device, with and without media
 
 Lighthouse 12 was run locally on 5 pages × 3 devices: mobile, tablet 820×1180 and desktop. Each combination ran once, so the scores vary by a few points.

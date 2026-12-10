@@ -19,6 +19,7 @@ Pick your role, click the first document in its row, then follow the links. Not 
 | Folder | Document | What it is for |
 |---|---|---|
 | `project/` | `ROADMAP.md` | Weeks 1–7: each step, where it plugs in, when it is done |
+| | `RESEARCH-SCHOOL-AND-TEAM.md` | Verified public facts about the school and team; name clash with another "Turan" team |
 | | `HUMAN-TASKS.md` | Tasks only people can do (accounts, DNS, content, approvals) |
 | `system/` | `ARCHITECTURE.md` | Binding technical decisions and the implementation log (§ 14) |
 | | `REPO-MAP.md` | Every file: what it is and what it affects |

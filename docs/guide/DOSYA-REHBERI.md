@@ -48,6 +48,7 @@ Teknik ve daha ayrıntılı sürümü: `docs/system/REPO-MAP.md` (İngilizce).
 | `docs/guide/TEST-RAPORU.md` | Son kontrolün sonuçları: neler çalışıyor, hız ve erişilebilirlik puanları, hedefler | Herkes |
 | `docs/guide/GOREV-H23-FAZ2-ALTYAPI.md` | 2. faz için sunucu ihtiyaçları ve verilmesi gereken kararlar (K1–K10) | R1 |
 | `docs/project/ROADMAP.md` | Haftalara göre iş planı | Herkes |
+| `docs/project/RESEARCH-SCHOOL-AND-TEAM.md` | Okul ve takım hakkında kaynaklı bilgiler; başka bir "Turan" takımıyla isim karışıklığı uyarısı | R4, Claude |
 | `docs/project/HUMAN-TASKS.md` | Sadece insanların yapabileceği işlerin listesi (H1–H27). Bir iş bitince işaretlenir | Herkes |
 | `docs/system/ARCHITECTURE.md` | Sistemin teknik tasarımı ve yapılan her değişikliğin kaydı | R1, R2 |
 | `docs/system/REPO-MAP.md` | Bu rehberin teknik sürümü | R1, R2 |
