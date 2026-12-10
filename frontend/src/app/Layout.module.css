@@ -33,8 +33,14 @@
 }
 .nav ul::-webkit-scrollbar { display: none; }
 @media (min-width: 60rem) { .nav ul { justify-content: flex-end; padding-inline-end: var(--space-4); } }
-.nav a { display: inline-flex; align-items: center; min-height: 2.5rem; text-decoration: none; color: var(--color-text-muted); }
-.nav a:hover, .nav a[aria-current='page'] { color: var(--color-text); text-decoration: underline; }
+/* Links in full text colour at body size; the current page gets a thick signal-red underline */
+.nav a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none;
+  color: var(--color-text); font-size: var(--text-base); font-weight: 600;
+  text-decoration-thickness: 2px; text-underline-offset: 0.35em;
+}
+.nav a:hover { text-decoration-line: underline; }
+.nav a[aria-current='page'] { text-decoration-line: underline; text-decoration-color: var(--color-signal); text-decoration-thickness: 3px; }
 
 .main { padding-block: var(--space-12); min-height: 60svh; }
 
@@ -52,3 +58,5 @@
 .footerList a { color: var(--color-text); text-decoration: none; display: inline-flex; min-height: 1.75rem; align-items: center; gap: var(--space-1); }
 .footerList a:hover { color: var(--color-signal-text); text-decoration: underline; }
 .footerNote { display: block; color: var(--color-text-muted); }
+/* Narrow phones: all five links must fit on one line without sideways scrolling */
+@media (max-width: 30rem) { .nav ul { gap: var(--space-3); } .nav a { font-size: var(--text-sm); } }

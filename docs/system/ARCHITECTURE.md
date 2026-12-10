@@ -316,6 +316,13 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-10 — Stronger nav; full settings sweep
+
+- **Nav:** Links are now in full text colour, weight 600 and body size; the current page has a 3px signal-red underline. Under 30rem the font is smaller and the gap tighter, so all five links fit on one line from 360 px up. At 320 px TR it scrolls sideways by 23px (the existing fallback).
+- **Sweep:** 7 routes (incl. a project detail and a 404) × TR/EN × light/dark × 360/820/1440, automated.
+  - No console errors and no page-level horizontal scroll; exactly one h1 per page; the `lang` attribute is correct.
+  - Flags checked and accepted: the visually hidden theme label (intended); the sponsor strip scrolls sideways (intended).
+
 ### 2026-12-10 — First real copy (verified facts only)
 
 - **Filled:** Home hero intro and the "Biz kimiz" statement (TR + EN).
