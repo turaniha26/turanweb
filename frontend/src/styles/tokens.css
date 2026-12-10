@@ -24,7 +24,7 @@
   --color-signal-contrast: #0a0a0a;
   --color-focus: #0057ff;
   /* Hero band: white on the light theme, near-black on the dark theme */
-  --color-band-bg: #ffffff;
+  --color-band-bg: #fcfcfc;
   --color-band-text: #0a0a0a;
   --color-band-muted: #5c5c5c;
   --color-band-line: #dcdcdc;
@@ -85,7 +85,7 @@
   --color-signal-text: #ff4d4d;
   --color-focus: #6ea8ff;
   --color-band-bg: #161616;
-  --color-band-text: #ffffff;
+  --color-band-text: #f5f5f5;
   --color-band-muted: #a3a3a3;
   --color-band-line: #2e2e2e;
   color-scheme: dark;
@@ -103,7 +103,7 @@
     --color-signal-text: #ff4d4d;
     --color-focus: #6ea8ff;
     --color-band-bg: #161616;
-    --color-band-text: #ffffff;
+    --color-band-text: #f5f5f5;
     --color-band-muted: #a3a3a3;
     --color-band-line: #2e2e2e;
     color-scheme: dark;

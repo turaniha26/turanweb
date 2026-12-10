@@ -4,7 +4,7 @@
   inset-inline-start: var(--space-4);
   inset-block-start: var(--space-4);
   padding: var(--space-2) var(--space-4);
-  background: var(--brand-black);
+  background: var(--color-signal);
   color: var(--color-signal-contrast);
   transform: translateY(-200%);
 }

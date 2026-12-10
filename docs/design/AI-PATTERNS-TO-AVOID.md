@@ -182,3 +182,16 @@ Kept on purpose:
 - **Uppercase hero title:** One display moment.
 - **Mono:** Remains only for spec values and the temporary placeholder boxes.
 
+
+### Hallmark static scan (2026-12-10)
+
+**Fixed:**
+- **Skip link:** It was black text on black (1.00:1). Now black on signal red.
+- **Mono labels:** Spec labels (`dt`), table headers and the "Firmaysan / Merak ediyorsan" labels were in mono. They are now in the body face. Mono stays only for figures (year column, spec values).
+- **Pure white:** It is tinted (`--color-band-bg` #fcfcfc; dark band text #f5f5f5).
+
+**Accepted, with the reason:**
+- **"No Hallmark stamp":** This is Hallmark's own marker and does not apply to our site.
+- **"No overflow-x: clip":** False positive. The rule is in `reset.css`; the scanner only reads the HTML.
+- **Margin lists hidden at rest:** `SectionIndex` / `MarginLinks` are rendered by React. Without a script they do not exist at all, so nothing is lost.
+- **3 equal columns on Team:** These are placeholders. Revisit when the real member photos arrive (H10).

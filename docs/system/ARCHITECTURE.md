@@ -316,6 +316,12 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-10 — Anti-slop scan fixes
+
+- **Scan:** Hallmark sloplint on `dist`.
+- **Fixes:** skip-link contrast (black on black → black on red); mono label voice removed from `dt`, `th` and `.who`; pure `#fff` tinted.
+- **Details:** Remaining items and the reasons are in `AI-PATTERNS-TO-AVOID.md`.
+
 ### 2026-12-10 — Wide-screen layout; history draft noted
 
 - **Wide screens (≥ 100rem):** `--container` goes from 76rem to 84rem.

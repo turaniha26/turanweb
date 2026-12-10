@@ -39,7 +39,7 @@
 
 .alumni { padding-block: var(--space-16); display: grid; gap: var(--space-4); scroll-margin-top: 4rem; }
 .table { width: 100%; border-collapse: collapse; margin-block-start: var(--space-4); }
-.table th { text-align: start; font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 400; color: var(--color-text-muted); border-block-end: 2px solid var(--color-line-strong); padding: var(--space-2) var(--space-3) var(--space-2) 0; }
+.table th { text-align: start; font-size: var(--text-sm); font-weight: 400; color: var(--color-text-muted); border-block-end: 2px solid var(--color-line-strong); padding: var(--space-2) var(--space-3) var(--space-2) 0; }
 .table td { padding: var(--space-3) var(--space-3) var(--space-3) 0; border-block-end: 1px solid var(--color-line); }
 .table td:first-child { font-family: var(--font-mono); }
 @media (max-width: 40rem) { .table th:nth-child(4), .table td:nth-child(4) { display: none; } }
