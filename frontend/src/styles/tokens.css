@@ -20,7 +20,8 @@
   /* Signal: pure brand red for marks and large type; a darker red for small red text (AA 4.5:1 on white) */
   --color-signal: var(--brand-red);
   --color-signal-text: #d00000;
-  --color-signal-contrast: #ffffff;
+  /* Text on brand red: black (5.3:1). White on #FF0000 is only 4.0:1 and fails AA for normal text */
+  --color-signal-contrast: #0a0a0a;
   --color-focus: #0057ff;
   /* Hero band: white on the light theme, near-black on the dark theme */
   --color-band-bg: #ffffff;

@@ -316,6 +316,30 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-10 — Lighthouse on every device, with and without media
+
+Lighthouse 12 was run locally on 5 pages × 3 devices: mobile, tablet 820×1180 and desktop. Each combination ran once, so the scores vary by a few points.
+
+| | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| Placeholders, desktop | 100 | 96 → **100** | 100 | 100 |
+| Placeholders, mobile/tablet | 76–90 | 96 → **100** | 100 | 100 |
+| Temporary test images + video, desktop | 99–100 | 100 | 100 | 100 |
+| Temporary test images + video, mobile/tablet | 79–89 (LCP 3.1–3.8 s, the video poster) | 100 | 100 | 100 |
+
+**Fixed:**
+- **Language toggle, contrast:** White text on `#FF0000` is 4.0:1, which fails AA. The `--color-signal-contrast` token is now black (5.3:1).
+- **Language toggle, accessible name:** It now contains the visible text ("TR EN: …").
+
+**Found with media (to do when real media arrives):**
+1. **Responsive images:** Add `srcset`/`sizes` (about 100 KiB saved on mobile).
+2. **Hero poster:** It is the mobile LCP element; keep it ≤ 60 kB and preload it.
+3. **Hero text:** On desktop the title sits directly on the video, so readability depends on the footage. Give the copy a solid band, or choose footage that is calm bottom-left (H13).
+4. **Sponsor logos:** A small CLS (0.015); give them fixed dimensions.
+5. **Main mobile cost without media:** The JS bundle (≈ 130 kB gz) and the Archivo font (≈ 175 kB for latin + latin-ext). The planned fix is still prerendering (ROADMAP 4.1).
+
+The test media (generated sky images and an 8 s VP9 clip) lived only in `public/test-media/` and in a local `Slot` patch. Both were removed and were never committed.
+
 ### 2026-12-10 — Work moves to `main`
 
 - **Merge:** `özgürünkurabiyedeposu` was fast-forward merged into `main`.
