@@ -14,22 +14,35 @@ export function HangarDoor({ children, word }: { children: ReactNode; word: stri
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { set(1); return; }
     // Freeze trick: add scroll length R above the page and pull the page up by (R - scrollY) while scrollY < R,
     // so the page looks still while the scroll drives the door. At scrollY >= R nothing is transformed (normal layout).
-    let R = Math.round(window.innerHeight * 0.9);
-    root.style.paddingBlockStart = `${R}px`;
+    // Preferred: CSS scroll-driven animations (applied in the same frame as the scroll, so no shake on small steps).
+    // Fallback: the same maths in JS (one frame late, may wobble on step-by-step scrolling).
+    const css = CSS.supports('animation-timeline: scroll()');
+    const html = document.documentElement;
+    let R = 0;
+    const measure = () => {
+      R = Math.round(window.innerHeight * 0.9);
+      root.style.paddingBlockStart = `${R}px`;
+      html.style.setProperty('--hd-r', `${R}px`);
+    };
+    measure();
+    if (css) html.classList.add(styles.freeze);
     let frame = 0;
     const update = () => {
       frame = 0;
       const s = window.scrollY;
+      const p = Math.min(1, Math.max(0, s / (R * 0.95)));
+      if (css) { el.dataset.done = String(p >= 0.999); return; }
       root.style.transform = s < R ? `translateY(${s - R}px)` : '';
-      set(Math.min(1, Math.max(0, s / (R * 0.95))));
+      set(p);
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
-    const resize = () => { R = Math.round(window.innerHeight * 0.9); root.style.paddingBlockStart = `${R}px`; on(); };
+    const resize = () => { measure(); on(); };
     update();
     window.addEventListener('scroll', on, { passive: true });
     window.addEventListener('resize', resize);
     return () => {
       window.removeEventListener('scroll', on); window.removeEventListener('resize', resize); cancelAnimationFrame(frame);
+      html.classList.remove(styles.freeze); html.style.removeProperty('--hd-r');
       root.style.paddingBlockStart = ''; root.style.transform = '';
     };
   }, []);

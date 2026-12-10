@@ -322,7 +322,8 @@ Each change to the system's infrastructure is recorded here (newest first).
 - **`experiments/HangarDoor.*` (Team page):** A sectional door of 7 hinged panels with "EKİP" painted across it covers the team photo.
   - **Motion:** Modelled on how real sectional doors move (Wikipedia "Garage door"; Clopay track guide). The panels rise together, and each one rounds the top curve and tips back (rotateX to 90° with perspective) to lie flat under the ceiling, behind a header beam.
   - **Page freeze:** The whole page stays still while the door opens. 0.9 × screen height of scroll is added above `#root`, and `#root` is pulled up by (R − scrollY) while scrollY < R. From scrollY ≥ R nothing is transformed, so the normal layout and sticky elements work. Cleaned up on unmount.
-  - **Checked at 1440:** The layout is identical in all door frames and scrolls normally afterwards.
+  - **Shake fix:** The freeze and the door progress use CSS scroll-driven animations (`animation-timeline: scroll()`, `@property --p`) where supported. JS set them one frame after the scroll, which wobbled when people scrolled in small steps. The JS version stays as a fallback.
+  - **Measured at 1440 in 40px steps:** The title holds at 125px through the whole door phase, then scrolls normally.
   - To remove: unwrap the `Slot` in `Team.tsx`.
 - **`experiments/PreflightChecklist.*` (Team page, after Yönetim):** Five generic pre-flight items, one per department. They tick in order with scroll, then "Kalkışa hazır." appears. No club facts are used.
   - To remove: delete its line in `Team.tsx`.
