@@ -8,7 +8,6 @@ import { useLocalized } from '../lib/i18n/useLocalized';
 import { useDocumentMeta } from '../lib/seo/useDocumentMeta';
 import styles from './Team.module.css';
 import { HangarDoor } from '../experiments/HangarDoor';
-import { PreflightChecklist } from '../experiments/PreflightChecklist';
 
 // TODO(content): exact member counts per department come from content/team/index.json (field "department").
 const PLACEHOLDER_MEMBERS = 8;
@@ -64,7 +63,6 @@ export default function Team() {
           <Slot kind="text" label={b('Takımın nasıl çalıştığı (2–3 cümle)', 'How the team works (2–3 sentences)')} />
         </div>
       </section>
-      <PreflightChecklist />{/* EXPERIMENT: delete this line to remove */}
 
       <nav className={styles.index} aria-label={b('Departmanlar', 'Departments')}>
         {departments.map((d) => (

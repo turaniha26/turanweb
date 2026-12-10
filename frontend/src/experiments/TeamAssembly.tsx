@@ -52,7 +52,6 @@ export function TeamAssembly() {
         ))}
         <g className={styles.prop}><rect x="338" y="70" width="6" height="60" rx="3" className={styles.body} /></g>
       </svg>
-      <p className={styles.caption}>{b('5 departman, 1 uçak.', '5 departments, 1 aircraft.')}</p>
     </div>
   );
 }

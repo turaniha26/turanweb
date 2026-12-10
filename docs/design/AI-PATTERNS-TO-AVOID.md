@@ -214,6 +214,4 @@ Before a visual change ships:
 - "Kalkışa hazır." was a big red headline. It is now in the text colour; red stays on the ticks. One signal colour should mark actions and states, not decorate headings.
 - The sticker animation spilled over the text above. It is now clipped to its own frame, like TeamAssembly.
 
-**Open (experiments):**
-- sloplint F8: the Team page has 2 scroll-driven patterns (hangar door + checklist). Pick one before launch.
-- The "5 departman, 1 uçak." caption uses a tagline formula ("N X, 1 Y"). Keep it only if the team likes it.
+**Resolved later the same day:** The checklist and the tagline caption were removed by the user's decision.

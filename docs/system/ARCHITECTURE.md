@@ -316,6 +316,26 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-10 — Lighthouse: 320 / 360 / tablet / desktop
+
+- **Scope:** 5 pages × 4 devices.
+- **Scores:**
+
+  | Device | Accessibility · Best practices · SEO | Performance |
+  |---|---|---|
+  | Desktop | 100 · 100 · 100 | 99–100 |
+  | 320 px | 100 · 100 · 100 | 77–87 |
+  | 360 px | 100 · 100 · 100 | 76–87 |
+  | Tablet | 100 · 100 · 100 | 74–84 |
+
+  CLS ≤ 0.008 on every page.
+- **Fixed:** `LangToggle` failed label-content-name-mismatch: the visible text read "TREN" against the label "TR EN: …". A real space now sits between the spans; the audit passes.
+- **Why mobile performance is lower:** On mobile the LCP is about 3–3.9 s. It is text that appears only after the JS bundle (≈423 KB raw, ~72 KB unused on Home) renders, behind a render-blocking CSS file (simulated ≈1.5 s on slow 4G). The structural fix is prerendering the HTML (ROADMAP 4.1).
+
+### 2026-12-10 — Experiments trimmed
+
+- **Removed (user decision):** The "5 departman, 1 uçak." caption in TeamAssembly. The pre-flight checklist experiment and its files are deleted, so Team has one scroll pattern (the hangar door) and sloplint F8 is resolved.
+
 ### 2026-12-10 — Anti-slop audit after the experiments
 
 - **Fixed:** Removed dead red CSS in Team; the pre-flight "Kalkışa hazır." is in the text colour; LiveryStickers is clipped to its frame.

@@ -26,6 +26,7 @@ export function LangToggle({ lang }: { lang: Language }) {
     <Link className={styles.toggle} data-pos={pos} to={switchLanguagePath(pathname, other)} hrefLang={other} aria-label={`TR EN: ${t('langSwitchLabel')}`}>
       <span className={styles.thumb} aria-hidden="true" />
       <span className={styles.opt} data-active={lang === 'tr'} lang="tr" aria-hidden="true">TR</span>
+      {/* A real space so the visible text reads "TR EN", matching the start of the accessible name */}{' '}
       <span className={styles.opt} data-active={lang === 'en'} lang="en" aria-hidden="true">EN</span>
     </Link>
   );
