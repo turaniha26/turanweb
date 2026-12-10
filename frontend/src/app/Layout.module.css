@@ -60,3 +60,5 @@
 .footerNote { display: block; color: var(--color-text-muted); }
 /* Narrow phones: all five links must fit on one line without sideways scrolling */
 @media (max-width: 30rem) { .nav ul { gap: var(--space-3); } .nav a { font-size: var(--text-sm); } }
+/* 320 px phones only (below 22rem, so 360 px is untouched): tighter gaps and normal weight so the Turkish menu fits */
+@media (max-width: 21.9rem) { .nav ul { gap: var(--space-2); } .nav a { font-weight: 400; } }
