@@ -6,7 +6,8 @@
   fill: none; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--t));
 }
 .line { stroke: var(--color-text); stroke-width: 2.5; }
-.dim { stroke: var(--color-signal-text); stroke-width: 1.5; }
+/* Dimension lines fade in together with their labels while they draw */
+.dim { stroke: var(--color-signal-text); stroke-width: 1.5; opacity: var(--t); }
 .axis { stroke: var(--color-text-muted); stroke-width: 1; }
 /* A label fades in while its own dimension line draws */
 .label { --t: clamp(0, calc(var(--p) * var(--n) - var(--k)), 1); fill: var(--color-signal-text); font-family: var(--font-body); font-size: 14px; opacity: var(--t); }
