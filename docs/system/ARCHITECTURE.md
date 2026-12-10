@@ -316,6 +316,34 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-10 — Prerendering (ROADMAP 4.1, first part)
+
+- **What:** The build now writes ready-made HTML for all 10 public pages (5 × TR/EN).
+  - `vite build --ssr src/entry-server.tsx` renders each URL with React Router's static handler.
+  - `scripts/prerender.ts` puts the result into `dist/<path>/index.html` with the page's title, description, canonical, hreflang and its lazy chunk's CSS (from the Vite manifest).
+  - The main CSS is inlined.
+  - `404.html` stays the empty shell for unknown URLs and project details.
+- **Client:** `main.tsx` hydrates when `#root` has content. `prepareHydration()` sets the language and resolves the lazy page before the router is created, because the router copies routes at creation. `ThemeToggle` starts as 'light' like the build, then reads the real theme in an effect.
+- **No new dependencies.** `dist-ssr/` is gitignored.
+- **HangarDoor freeze is now pure CSS:** `:has(.frame)` + `@supports (animation-timeline: scroll())`, active from the first paint. Doing it in JS after hydration caused CLS 0.287 on Team desktop; it is now 0.008. The JS path remains only for browsers without scroll timelines.
+- **Checks:**
+  - No hydration errors on 8 pages (TR/EN).
+  - Client navigation works.
+  - The door still holds the page still (title at 125px through the door phase).
+- **Lighthouse after the change** (before → after, performance):
+
+  | Device | Before | After |
+  |---|---|---|
+  | 320 px | 77–87 | 86–97 |
+  | 360 px | 76–87 | 84–91 |
+  | Tablet | 74–84 | 78–90 |
+  | Desktop | 99–100 | 99–100 |
+
+  Accessibility, best practices and SEO stay at 100.
+- **What still limits mobile:** Mobile LCP is about 2.6–3.0 s, and it is almost all "render delay" under Lighthouse's 4× CPU throttle. The JS bundle (≈130 KB gzip: React, React Router, i18next, TanStack Query; about 72 KB unused on first load) runs before first paint in the simulation.
+- **Next levers (not done):** Trim or replace i18next and TanStack Query in phase 1, or delay hydration until after first paint.
+- **Testing note:** `vite preview` serves `/team` (no trailing slash) with the root HTML. GitHub Pages serves `team/index.html`, so test with `/team/`.
+
 ### 2026-12-10 — Lighthouse: 320 / 360 / tablet / desktop
 
 - **Scope:** 5 pages × 4 devices.

@@ -99,6 +99,7 @@ Run with Node 24 directly (TypeScript type stripping, no build step).
 | `validate-content.ts` | Parses every `content/*/index.json` with the shared schemas | 🧪 Blocks invalid content |
 | `check-budgets.ts` | Fails if `frontend/public/media/hero/` > 2 MB | 🧪 Blocks a heavy hero |
 | `generate-sitemap.ts` | Writes `dist/sitemap.xml` + `dist/robots.txt` after build (routes + project slugs, TR/EN); `SITE_URL` env overrides the base | 📦 🌐 Search engines |
+| `prerender.ts` | After build: renders every public page (TR + EN) to `dist/<path>/index.html` with `frontend/dist-ssr/entry-server.js`; adds each page's CSS/JS chunk, title, description, canonical and hreflang | 📦 🌐 Speed, SEO |
 
 ## `frontend/` — the site
 
@@ -129,9 +130,10 @@ Run with Node 24 directly (TypeScript type stripping, no build step).
 
 | Path | What it is | Affects |
 |---|---|---|
-| `main.tsx` | Entry: mounts `App`, loads `global.css` | 🌐 Everything |
+| `main.tsx` | Entry: hydrates prerendered HTML (or renders the empty 404 shell), loads `global.css` | 🌐 Everything |
+| `entry-server.tsx` | Build-time only: renders one URL to HTML for `scripts/prerender.ts` (never shipped) | 📦 Build |
 | `vite-env.d.ts` | Types for env variables and `__BUILD_TIME__` | 🧪 |
-| `app/App.tsx` | Providers: TanStack Query, i18n, router | 🌐 All pages |
+| `app/App.tsx` | Providers: TanStack Query, i18n, router; `prepareHydration()` sets the language and loads the lazy page before hydrating | 🌐 All pages |
 | `app/router.tsx` | Routes for `/` (TR) and `/en` (EN); Home eager, others lazy; panel routes go here in phase 2 | 🌐 Which URLs exist · 📦 chunks |
 | `app/paths.ts` | `useLang`, `localizedPath`, `switchLanguagePath` | 🌐 Every internal link, hreflang |
 | `app/Layout.tsx` + `.module.css` | Skip link, header, nav, language switch, footer (school + Instagram) | 🌐 Every page |
@@ -192,6 +194,6 @@ Run with Node 24 directly (TypeScript type stripping, no build step).
 | Add a project | `content/projects/index.json` + photo in `public/images/projects/` | `npm run check`, push, deploy |
 | Change a colour | `styles/tokens.css` (and record it in `docs/design/DESIGN.md`) | Check contrast in light and dark |
 | Change UI text | `lib/i18n/locales/tr/common.json` and `en/common.json` | Both languages, always |
-| Add a page | `pages/NewPage.tsx`, route in `app/router.tsx`, nav key in `Layout.tsx` + locales, path in `scripts/generate-sitemap.ts` | Log in ARCHITECTURE § 14, update this map |
+| Add a page | `pages/NewPage.tsx`, route in `app/router.tsx`, nav key in `Layout.tsx` + locales, path in `scripts/generate-sitemap.ts` and `PAGES` in `scripts/prerender.ts` | Log in ARCHITECTURE § 14, update this map |
 | Add a content field | `packages/shared/src/*.ts` → `content/*.json` → the page | CI validates both |
 | Change the domain | `public/CNAME`, `SITE_URL` in `useDocumentMeta.ts` and `generate-sitemap.ts`, Cloudflare (H3) | Redeploy |

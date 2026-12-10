@@ -12,20 +12,15 @@ export function HangarDoor({ children, word }: { children: ReactNode; word: stri
     if (!el || !root) return;
     const set = (p: number) => { el.style.setProperty('--p', p.toFixed(4)); el.dataset.done = String(p >= 0.999); };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { set(1); return; }
-    // Freeze trick: add scroll length R above the page and pull the page up by (R - scrollY) while scrollY < R,
-    // so the page looks still while the scroll drives the door. At scrollY >= R nothing is transformed (normal layout).
-    // Preferred: CSS scroll-driven animations (applied in the same frame as the scroll, so no shake on small steps).
-    // Fallback: the same maths in JS (one frame late, may wobble on step-by-step scrolling).
+    // With scroll-driven animations the CSS module does everything (see HangarDoor.module.css); JS only marks "done".
+    // Fallback for browsers without them: same freeze in JS (one frame late, may wobble on step-by-step scrolling).
     const css = CSS.supports('animation-timeline: scroll()');
-    const html = document.documentElement;
     let R = 0;
     const measure = () => {
       R = Math.round(window.innerHeight * 0.9);
-      root.style.paddingBlockStart = `${R}px`;
-      html.style.setProperty('--hd-r', `${R}px`);
+      if (!css) root.style.paddingBlockStart = `${R}px`;
     };
     measure();
-    if (css) html.classList.add(styles.freeze);
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -42,7 +37,6 @@ export function HangarDoor({ children, word }: { children: ReactNode; word: stri
     window.addEventListener('resize', resize);
     return () => {
       window.removeEventListener('scroll', on); window.removeEventListener('resize', resize); cancelAnimationFrame(frame);
-      html.classList.remove(styles.freeze); html.style.removeProperty('--hd-r');
       root.style.paddingBlockStart = ''; root.style.transform = '';
     };
   }, []);

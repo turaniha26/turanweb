@@ -27,15 +27,18 @@
 .header { position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 0.75rem; background: var(--color-text); z-index: 1; }
 .frame[data-done='true'] .door { visibility: hidden; }
 
-/* Scroll-driven version (when supported): the browser ties these to the scroll position itself, so the page never wobbles */
+/* Scroll-driven version (when supported): pure CSS, active from the first paint of the prerendered page (no layout shift),
+   and tied to the scroll position by the browser itself (no wobble). The page gets R = 90svh of extra scroll above it
+   and is pulled up by (R - scroll) until the door is open. */
 @property --p { syntax: '<number>'; inherits: true; initial-value: 0; }
-@keyframes hdLift { from { transform: translateY(calc(-1 * var(--hd-r))); } to { transform: none; } }
+@keyframes hdLift { from { transform: translateY(-90svh); } to { transform: none; } }
 @keyframes hdOpen { from { --p: 0; } to { --p: 1; } }
-.freeze :global(#root) {
-  animation: hdLift linear both; animation-timeline: scroll(root block);
-  animation-range: 0px var(--hd-r);
-}
-.freeze .frame {
-  animation: hdOpen linear both; animation-timeline: scroll(root block);
-  animation-range: 0px calc(var(--hd-r) * 0.95);
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html):has(.frame) :global(#root) {
+      padding-block-start: 90svh;
+      animation: hdLift linear both; animation-timeline: scroll(root block); animation-range: 0px 90svh;
+    }
+    .frame { animation: hdOpen linear both; animation-timeline: scroll(root block); animation-range: 0px 85.5svh; }
+  }
 }

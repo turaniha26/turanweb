@@ -45,7 +45,7 @@ One list for the whole team. Do the top first. **H…** are human tasks (`docs/p
 | 13 | ✖️ | ~~H15 How students join~~: closed, members are selected by the club | — | — |
 | 14 | 🟡 P2 | H17 Approve the design direction | Team | 12 |
 | 15 | 🟡 P2 | C6 Content pages, language polish, responsive pass (week 3) | Claude | 14 |
-| 16 | 🟡 P2 | C7 Performance ≥ 90 with prerendering (step 4.1) | Claude | 15 |
+| 16 | 🟡 P2 | C7 Performance ≥ 90 with prerendering (step 4.1). **In progress:** prerender done 2026-12-10 (mobile 84–97); JS trim still open | Claude | 15 |
 | 17 | 🟡 P2 | C8 axe tests, anti-slop gate, OG cards, JS budget (steps 4.2–4.5) | Claude | 15 |
 | 18 | 🟡 P2 | H14 YouTube videos, H19 three facts check, H18 proofreading | R4 | 15 |
 | 19 | 🟡 P2 | H20a + H20 Test on the live site and on real phones | Team | 16, 17 |

@@ -1,5 +1,5 @@
 // Light / dark switch. Remembers the choice in localStorage; before any choice the system setting is used.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './ThemeToggle.module.css';
 
@@ -13,7 +13,9 @@ function currentTheme(): Theme {
 
 export function ThemeToggle() {
   const { t } = useTranslation();
-  const [theme, setTheme] = useState<Theme>(currentTheme);
+  // Prerendered HTML cannot know the visitor's theme: start from 'light' (same as the build), then read the real one.
+  const [theme, setTheme] = useState<Theme>('light');
+  useEffect(() => setTheme(currentTheme()), []);
 
 
   const next: Theme = theme === 'dark' ? 'light' : 'dark';

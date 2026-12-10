@@ -152,6 +152,7 @@ Her kod dosyasının ilk satırında ne işe yaradığını anlatan bir açıkla
 | `validate-content.ts` | `content/` içindeki JSON'ları kurallara göre kontrol eder | `npm run validate:content` |
 | `check-budgets.ts` | Ana sayfa videosunun 2 MB'ı geçmediğini kontrol eder | `npm run check:budgets` |
 | `generate-sitemap.ts` | Arama motorları için site haritası (`sitemap.xml`) üretir. Derlemeden sonra kendiliğinden çalışır | (otomatik) |
+| `prerender.ts` | Her sayfanın hazır HTML'ini üretir; site telefonda yazılar JavaScript beklemeden görünsün diye. Derlemeden sonra kendiliğinden çalışır | (otomatik) |
 
 ## Bilgisayarında olan ama GitHub'a gitmeyen şeyler
 

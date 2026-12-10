@@ -1,5 +1,5 @@
 // Route list: which URL shows which page. Add a line here when you add a page. TR lives at /, EN at /en.
-import { createBrowserRouter, type RouteObject } from 'react-router';
+import type { RouteObject } from 'react-router';
 import Home from '../pages/Home';
 import NotFound from '../pages/NotFound';
 import { Layout } from './Layout';
@@ -18,7 +18,8 @@ const pages: RouteObject[] = [
   { path: '*', element: <NotFound /> },
 ];
 
-export const router = createBrowserRouter([
+// Shared by the browser router (App.tsx) and the build-time prerender (entry-server.tsx)
+export const routes: RouteObject[] = [
   { path: '/en', element: <Layout lang="en" />, children: pages },
   { path: '/', element: <Layout lang="tr" />, children: pages },
-]);
+];
