@@ -19,7 +19,7 @@
 }
 .prop { transform-box: fill-box; transform-origin: center; }
 .stage[data-done='true'] .prop { animation: spin 0.18s linear infinite; }
-@keyframes spin { to { transform: scaleY(-1); } }
+@keyframes spin { 50% { transform: scaleY(0.2); } }
 .caption {
   margin: 0; font-family: var(--font-display); font-weight: 800; font-stretch: var(--display-stretch);
   font-size: var(--text-2xl); opacity: 0; transition: opacity var(--duration-base) var(--ease-out);

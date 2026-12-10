@@ -319,11 +319,11 @@ Each change to the system's infrastructure is recorded here (newest first).
 ### 2026-12-10 — EXPERIMENT: team assembly animation (removable)
 
 - **What:** `frontend/src/experiments/TeamAssembly.*`, placed at the end of the Home team section. Five parts fly in with scroll and snap into one UAV:
-  - Mekanik: fuselage and wing
+  - Mekanik: fuselage, then the swept-back wings as a separate part
   - Elektronik: avionics box
   - Yazılım: `{ }` autopilot
   - Tasarım: tail
-  - PR: red stripe
+  - PR: one red stripe on each wing, mirrored
 
   Once assembled, the propeller spins and "5 departman, 1 uçak." appears.
 - **How it works:** Pure SVG and CSS, driven by one `--p` variable from scroll; no dependency. With reduced motion it shows the finished aircraft without spinning.

@@ -6,6 +6,7 @@ import styles from './TeamAssembly.module.css';
 // Each part starts scattered (dx, dy in viewBox units, r in degrees) and ends at 0,0,0
 const PARTS = [
   { key: 'mech', tr: 'Mekanik', en: 'Mechanics', dx: -260, dy: -90, r: -25 },
+  { key: 'wing', tr: '', en: '', dx: 120, dy: -170, r: 20 },
   { key: 'elec', tr: 'Elektronik', en: 'Electronics', dx: 40, dy: 150, r: 40 },
   { key: 'soft', tr: 'Yazılım', en: 'Software', dx: 250, dy: -110, r: 30 },
   { key: 'design', tr: 'Tasarım', en: 'Design', dx: -220, dy: 130, r: 35 },
@@ -44,8 +45,11 @@ export function TeamAssembly() {
           <g key={p.key} className={styles.part} style={{ '--dx': p.dx, '--dy': p.dy, '--r': p.r } as React.CSSProperties}>
             {p.key === 'mech' && (<>
               <rect x="70" y="88" width="270" height="24" rx="12" className={styles.body} />
-              <path d="M170 92 L215 0 L250 0 L235 92 Z M170 108 L215 200 L250 200 L235 108 Z" className={styles.body} />
             </>)}
+            {/* Wings swept back (the nose points right): tips sit behind the root */}
+            {p.key === 'wing' && (
+              <path d="M190 92 L175 0 L205 0 L250 92 Z M190 108 L175 200 L205 200 L250 108 Z" className={styles.body} />
+            )}
             {p.key === 'elec' && (<>
               <rect x="255" y="93" width="40" height="14" className={styles.chip} />
               <circle cx="263" cy="100" r="2" className={styles.dot} /><circle cx="275" cy="100" r="2" className={styles.dot} /><circle cx="287" cy="100" r="2" className={styles.dot} />
@@ -57,11 +61,11 @@ export function TeamAssembly() {
               <path d="M70 92 L40 50 L58 50 L95 92 Z M70 108 L40 150 L58 150 L95 108 Z" className={styles.body} />
             )}
             {p.key === 'pr' && (
-              <rect x="221" y="20" width="8" height="40" className={styles.signal} />
+              <><rect x="183" y="26" width="34" height="8" className={styles.signal} /><rect x="183" y="166" width="34" height="8" className={styles.signal} /></>
             )}
-            <text x={p.key === 'mech' ? 200 : p.key === 'design' ? 50 : p.key === 'pr' ? 225 : p.key === 'elec' ? 275 : 130}
-              y={p.key === 'mech' ? 222 : p.key === 'design' ? 175 : p.key === 'pr' ? 12 : p.key === 'elec' ? 130 : 75}
-              className={styles.label}>{b(p.tr, p.en)}</text>
+            <text x={p.key === 'mech' ? 200 : p.key === 'design' ? 50 : p.key === 'pr' ? 200 : p.key === 'elec' ? 275 : 130}
+              y={p.key === 'mech' ? 222 : p.key === 'design' ? 175 : p.key === 'pr' ? 16 : p.key === 'elec' ? 130 : 75}
+              className={styles.label}>{p.tr && b(p.tr, p.en)}</text>
           </g>
         ))}
         <g className={styles.prop}><rect x="338" y="70" width="6" height="60" rx="3" className={styles.body} /></g>
