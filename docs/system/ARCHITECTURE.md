@@ -316,6 +316,12 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-10 — Wing planform: straight trailing edge
+
+- **Change:** BlueprintDraw and TeamAssembly wings now have a straight trailing edge, at right angles to the fuselage, with only the leading edge swept back. Before, the trailing edge was angled too.
+- **TeamAssembly stripes:** Moved to stay inside the new outline.
+- **Rule:** Recorded in `DESIGN.md`.
+
 ### 2026-12-10 — Experiment shapes checked against real aircraft
 
 - **Fixed:** BlueprintDraw wings were forward-swept; they are now swept back. The Takeoff tail fin leaned the wrong way; its leading edge now sweeps back and its trailing edge is near vertical. LiveryStickers logos spilled off the fuselage and fin; they are now sized from the outline coordinates.

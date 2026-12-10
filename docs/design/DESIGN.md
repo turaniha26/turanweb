@@ -70,7 +70,7 @@ From 100rem (1600 px) up, the content width grows from 76rem to 84rem, and the e
 Every animation or drawing of a real object (aircraft, door, mechanism) is checked against real references before it ships: photos, manufacturer pages, how-it-works explainers. When no source is available, use known engineering conventions and say so.
 
 Aircraft checklist (with the nose pointing right):
-- **Wings (top view):** Swept back or straight. The wing tip sits at or behind the root's leading edge, never ahead of it.
+- **Wings (top view):** Default planform for our small UAVs is a straight-tapered wing. The trailing edge is straight, at right angles to the fuselage; the leading edge sweeps back toward a narrower tip. The tip never sits ahead of the root's leading edge. Source: Wikipedia "Wing configuration", trapezoidal wing with straight leading and trailing edges. The straight-trailing-edge variant is a common convention, not sourced to a specific type.
 - **Tail fin (side view):** The leading edge sweeps back, so the top of the fin is further aft than its base. The trailing edge is near vertical.
 - **Stabilisers (top view):** Swept back like the wings.
 - **Markings and stickers:** They stay fully inside the outline they sit on. Check the coordinates against the shape's edges.

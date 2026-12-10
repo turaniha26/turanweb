@@ -30,8 +30,8 @@ export function TeamAssembly() {
               <rect x="70" y="88" width="270" height="24" rx="12" className={styles.body} />
             </>)}
             {/* Wings swept back (the nose points right): tips sit behind the root */}
-            {p.key === 'wingL' && <path d="M190 92 L175 0 L205 0 L250 92 Z" className={styles.body} />}
-            {p.key === 'wingR' && <path d="M190 108 L175 200 L205 200 L250 108 Z" className={styles.body} />}
+            {p.key === 'wingL' && <path d="M190 92 L190 0 L220 0 L250 92 Z" className={styles.body} />}
+            {p.key === 'wingR' && <path d="M190 108 L190 200 L220 200 L250 108 Z" className={styles.body} />}
             {p.key === 'elec' && (<>
               <rect x="255" y="93" width="40" height="14" className={styles.chip} />
               <circle cx="263" cy="100" r="2" className={styles.dot} /><circle cx="275" cy="100" r="2" className={styles.dot} /><circle cx="287" cy="100" r="2" className={styles.dot} />
@@ -43,7 +43,7 @@ export function TeamAssembly() {
               <path d="M70 92 L40 50 L58 50 L95 92 Z M70 108 L40 150 L58 150 L95 108 Z" className={styles.body} />
             )}
             {p.key === 'pr' && (
-              <><rect x="183" y="26" width="34" height="8" className={styles.signal} /><rect x="183" y="166" width="34" height="8" className={styles.signal} /></>
+              <><rect x="193" y="26" width="32" height="8" className={styles.signal} /><rect x="193" y="166" width="32" height="8" className={styles.signal} /></>
             )}
             <text x={p.key === 'mech' ? 200 : p.key === 'design' ? 50 : p.key === 'pr' ? 200 : p.key === 'elec' ? 275 : 130}
               y={p.key === 'mech' ? 222 : p.key === 'design' ? 175 : p.key === 'pr' ? 16 : p.key === 'elec' ? 130 : 75}
