@@ -34,3 +34,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
+
+/* Short pages: the app root fills the screen and main grows, so the footer sits at the bottom, not mid-screen */
+#root { min-height: 100svh; display: flex; flex-direction: column; }
+#root > main { flex: 1 0 auto; }

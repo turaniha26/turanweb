@@ -316,6 +316,12 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-10 — Visual check, desktop and mobile
+
+- **Checked:** 5 pages at 1440 and at 390 px.
+- **Fixed:** On short pages the footer floated mid-screen; `#root` is now a full-height flex column. The Team header meta squeezed beside the title on mobile; it now stacks under 48rem.
+- **Accepted:** On mobile, the flight path crosses text faintly. It is a design choice and stays.
+
 ### 2026-12-10 — Anti-slop scan fixes
 
 - **Scan:** Hallmark sloplint on `dist`.
