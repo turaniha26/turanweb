@@ -5,7 +5,7 @@ How the remaining weeks are built, how each step plugs into what already exists,
 Every step follows the same loop:
 
 ```
-branch özgürünkurabiyedeposu → change → npm run check → commit → push → CI green
+branch main → change → npm run check → commit → push → CI green
 → (deploy preview) → log in ARCHITECTURE.md § 14 → tick HUMAN-TASKS.md / this file
 ```
 
@@ -92,7 +92,7 @@ Tools (see `docs/system/ARCHITECTURE.md` § 11): `brutalist-industrial` pack for
 | 3.3 Language switch polish | `Layout.tsx`, `paths.ts`, `useDocumentMeta` | Claude | Switching keeps the same page; every string translated; `lang` correct |
 | 3.4 Responsive pass | All `*.module.css`, tokens | Claude | Checked at 360 / 768 / 1280 / 1920 with screenshots (headless Chrome) |
 | 3.5 Optional signature | Boot-log intro or countdown (`docs/design/DESIGN-REFERENCES.md`) | Claude, if R3 approves | ≤ 1.5 s, skippable, once per session, off under reduced motion |
-| 3.6 Deploy on every push ✅ | `deploy-pages.yml` trigger | Decided 2026-12-09 (H21) | Every push to `özgürünkurabiyedeposu` deploys the preview |
+| 3.6 Deploy on every push ✅ | `deploy-pages.yml` trigger | Decided 2026-12-09 (H21) | Every push to `main` deploys the preview (moved from `özgürünkurabiyedeposu` on 2026-12-10) |
 
 ### Phase 1+ — site additions (weeks 3–4, static, no server)
 

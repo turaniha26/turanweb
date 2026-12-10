@@ -177,7 +177,7 @@ Security:
    - Inter on its own;
    - decorative 01/02/03 numbering;
    - stock photos, invented stats, empty marketing phrases.
-5. **Fonts:** not chosen yet. The proposal is Space Grotesk (display) + IBM Plex Sans (body) + JetBrains Mono (figures only), but Space Grotesk is a known cliché, so either justify it in `docs/design/DESIGN.md` or pick an alternative (§ 10). Every candidate must pass the Turkish glyph test `Iğdır Şişli Öğün İstanbul ıığşçöü`.
+5. **Fonts:** interim since 2026-12-10: Archivo (display) + IBM Plex Sans (body) + IBM Plex Mono (figures only); final choice H29. (Earlier proposal Space Grotesk + JetBrains Mono was dropped as an AI-default stack.)  Every candidate must pass the Turkish glyph test `Iğdır Şişli Öğün İstanbul ıığşçöü`.
 6. **Hero video:**
    - `hero.webm` (VP9) + `hero.mp4` (H.264) + `hero-poster.avif`, < 2 MB in total;
    - `muted playsinline loop preload="metadata"`;
@@ -226,7 +226,7 @@ VPS cut-over:
 6. Anti-slop gate on `dist/` (week 4)
 7. Lighthouse CI: accessibility ≥ 95 blocking; performance ≥ 90 warning until week 4 (live); axe-core checks (week 4)
 
-`deploy-pages.yml` runs content validation, the media budget and the build with phase 1 env, copies `404.html` and publishes to Pages. Since 2026-12-07 it is triggered on **every push to `özgürünkurabiyedeposu`** (plus `workflow_dispatch`). Reason: GitHub only offers the manual "Run workflow" button for workflows on the default branch (`main`), and `main` is not used. The preview is a staging site, so auto-deploy is acceptable; the production trigger is decided with H21.
+`deploy-pages.yml` runs content validation, the media budget and the build with phase 1 env, copies `404.html` and publishes to Pages. Since 2026-12-10 it is triggered on **every push to `main`** (plus `workflow_dispatch`). Reason: GitHub only offers the manual "Run workflow" button for workflows on the default branch (`main`), and `main` is not used. The preview is a staging site, so auto-deploy is acceptable; the production trigger is decided with H21.
 
 ---
 
@@ -315,6 +315,14 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 ## 14. Implementation log
 
 Each change to the system's infrastructure is recorded here (newest first).
+
+### 2026-12-10 — Work moves to `main`
+
+- **Merge:** `özgürünkurabiyedeposu` was fast-forward merged into `main`.
+- **Deploy:** `deploy-pages.yml` now runs on push to `main` (plus manual). H21 ✅.
+- **From now on:** Work happens on `main`. `özgürünkurabiyedeposu` is kept but unused.
+- **Docs:** The branch rules in CLAUDE.md, README (including all upload/edit links), BASLANGIC-REHBERI, DOSYA-REHBERI, CONVENTIONS, ROADMAP, REPO-MAP and HUMAN-TASKS were updated. Older log entries keep their original wording.
+- **Check:** The `github-pages` environment allows every branch ("No restriction", 2026-12-05), so `main` can deploy.
 
 ### 2026-12-10 — Placeholders calmed
 

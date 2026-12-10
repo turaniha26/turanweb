@@ -1,11 +1,9 @@
 name: Deploy preview to GitHub Pages
 
-# Runs on every push to the work branch, and by hand from the Actions tab.
-# Note: GitHub only shows the "Run workflow" button for workflows on the default branch (main),
-# so the push trigger is what makes deploys work from özgürünkurabiyedeposu.
+# Runs on every push to main (the deploy branch since 2026-12-10), and by hand from the Actions tab.
 on:
   push:
-    branches: [özgürünkurabiyedeposu]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

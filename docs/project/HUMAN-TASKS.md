@@ -13,7 +13,7 @@ All four roles were assigned on 2026-12-09. Each person's detailed brief, with l
 
 **Handover rule (2026-12-09):** R3 and R4 do not use GitHub. They **write text, find and choose photos and videos, and work on visuals**, then hand the material to R1 or R2 (shared folder or message). **R1/R2 (with Claude) do all entry and upload:** JSON files, translation files, compressing and uploading media. Where a task below names a file path, that is where R1/R2 put the material.
 
-Status: ⬜ open · 🟨 in progress · ✅ done · IDs (H1…H27) never change, even when the order does.
+Status: ⬜ open · 🟨 in progress · ✅ done · IDs (H1…H41) never change, even when the order does.
 
 ## Priority levels
 
@@ -34,7 +34,7 @@ Do these in this order; each one needs the previous one.
 |---|---|---|---|---|---|
 | 1 | H1 | Turn on GitHub Pages and set the custom domain | R1 (repo admin) | Step by step: [DNS ve Yayın Rehberi](../archive/DNS-VE-YAYIN-REHBERI.md) steps 1 and 3. Custom domain must be **`preview.turanteam.tr`**, not `turanteam.tr` | ✅ 2026-12-07: Source = GitHub Actions, custom domain `preview.turanteam.tr`, DNS check successful (screenshot 21:19) |
 | 2 | H3 | Cloudflare record for the preview | R1 (whoever has Cloudflare access) | Guide step 2: `CNAME preview → turaniha26.github.io`, **DNS only (grey cloud)** | ✅ 2026-12-07: `preview` is a `CNAME` to `turaniha26.github.io`, DNS only (GitHub IPs 185.199.108–111.153) |
-| 3 | H4 | First deploy | R1 | Automatic now: every push to `özgürünkurabiyedeposu` deploys. Only H1 (Source = **GitHub Actions**) is needed; then check ▶ Actions → "Deploy preview to GitHub Pages" is green and tell Claude | ✅ 2026-12-07: first deploy green (run 47888210411); site live over HTTP |
+| 3 | H4 | First deploy | R1 | Automatic now: every push to `main` deploys. Only H1 (Source = **GitHub Actions**) is needed; then check ▶ Actions → "Deploy preview to GitHub Pages" is green and tell Claude | ✅ 2026-12-07: first deploy green (run 47888210411); site live over HTTP |
 | 4 | H5 | Enforce HTTPS | R1 | Settings → Pages → Enforce HTTPS, once the certificate is issued (minutes to an hour after H4) | ✅ 2026-12-07: Enforce HTTPS on; `http://` redirects 301 to `https://` |
 | — | H28 | ~~Make `özgürünkurabiyedeposu` the default branch~~ | Team | **Decided 2026-12-07: no.** `main` stays the default branch. Consequence: the repo front page on GitHub shows `main`'s README; share the branch link `github.com/turaniha26/turanweb/tree/özgürünkurabiyedeposu` with the team | ✖️ closed |
 | — | H0 | Verify `turanteam.tr` in GitHub account Pages settings with a TXT record | R1 (Özgür Kağan Üstün) | Guide (archived): [GOREV-H0-ALAN-ADI-DOGRULAMA.md](../archive/GOREV-H0-ALAN-ADI-DOGRULAMA.md) | ✅ 2026-12-07: TXT `_github-pages-challenge-turaniha26` present; do not delete |
@@ -65,7 +65,7 @@ Do these in this order; each one needs the previous one.
 | 18 | H18 | Proofread TR and EN | R4 + a teacher | Spelling, Turkish characters, names, titles | ⬜ |
 | 19 | H20a | Re-run the checks in `docs/guide/TEST-RAPORU.md` § 7 on the live address | R1 + one apprentice | Compare with the report; tell Claude about any difference | ⬜ after H4 |
 | 20 | H20 | Test on real phones | Whole team | Android + iPhone, slow connection, rotation | ⬜ |
-| 21 | H21 | Choose the release branch | R1 + team | Which branch deploys the **live** site (`turanteam.tr`, phase 2); `main` only with the team's approval. The preview already deploys from `özgürünkurabiyedeposu` | 🟨 2026-12-09: preview deploys on every push to `özgürünkurabiyedeposu` (decided). Live-site branch still open (phase 2) |
+| 21 | H21 | Choose the release branch | R1 + team | Decided 2026-12-10: `main` deploys the preview on every push. In phase 2 the live site (`turanteam.tr`) will also deploy from `main` unless the team decides otherwise | ✅ 2026-12-10 |
 
 ## 🟢 P3: Later (phase 2 or optional)
 
@@ -101,7 +101,7 @@ Do these in this order; each one needs the previous one.
 ## Rules for humans
 
 - Never put passwords, tokens, e-mail addresses or phone numbers in the repo; it is public.
-- Never push to `main`. Work on `özgürünkurabiyedeposu`.
+- Work on `main` (since 2026-12-10). Every push goes live on the preview, so run `npm run check` first.
 - Run `npm run check` before pushing. If CI goes red, read the failing step; content errors name the exact field.
 - When you finish a task here, tell Claude, so that the docs and `docs/system/ARCHITECTURE.md` § 14 are updated.
 - Every open task that needs a step-by-step explanation gets its own guide in `docs/guide/GOREV-<ID>-<SHORT-NAME>.md`. When the task is done, the guide moves to `docs/archive/` (see `docs/system/CONVENTIONS.md` § 2).

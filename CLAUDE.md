@@ -3,12 +3,12 @@
 Rules Claude follows in this repo: project context, design philosophy, tool usage and workflow. People new to the repo should read `docs/guide/BASLANGIC-REHBERI.md` instead.
 
 ## Project
-- Repo: turanweb (website). Work branch: `özgürünkurabiyedeposu` — never commit or push to `main`.
+- Repo: turanweb (website). Work branch: `main` (since 2026-12-10; every push deploys the preview). `özgürünkurabiyedeposu` is the old work branch, kept but no longer used.
 - Client: Turan İHA (UAV) Club of Hacı Şöhret Demiröz Science High School. Domain: turanteam.tr.
 - Content source: the club's Instagram account (turan.havacilik). Never invent members, awards, numbers or quotes.
 - Site languages: Turkish (default) + English.
 - **System architecture: `docs/system/ARCHITECTURE.md` is binding** (17 decisions, monorepo layout, data adapter, phases, gates). Full planning context: `docs/archive/HANDOFF.md`.
-- Current state: week 1 infrastructure done (see `docs/system/ARCHITECTURE.md` § 14). Open decisions are answered (§ 10).
+- Current state (2026-12-10): phase 1 site built with placeholders, waiting for real content (H9–H13); phase 2 (VPS) on hold. Log: `docs/system/ARCHITECTURE.md` § 14.
 - Naming and file layout: follow `docs/system/CONVENTIONS.md` (every new code file starts with a one-line plain explanation); docs index in `docs/README.md`.
 - Node 24 (nvm default). Where content and media files go: `README.md` § Where to put your files.
 - Commands (repo root): `npm run dev`, `npm run check` (lint + typecheck + content validation + media budget + build + sitemap). Run `check` before every commit.

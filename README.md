@@ -12,23 +12,23 @@
 
 ## 🧭 Ne yapmak istiyorsun?
 
-Bağlantılar doğrudan doğru klasöre, doğru dala (`özgürünkurabiyedeposu`) açılır. Önce GitHub'a giriş yapmış olman gerekir.
+Bağlantılar doğrudan doğru klasöre, doğru dala (`main`) açılır. Önce GitHub'a giriş yapmış olman gerekir.
 
 | | Yapmak istediğim | 🔗 Tıkla | Sonra |
 |---|---|---|---|
-| 📷 | **Proje fotoğrafı** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/public/images/projects) | Dosyaları sürükle bırak → **Commit changes** |
-| 👤 | **Ekip fotoğrafı** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/public/images/team) | ⚠️ Önce kişinin (ve velisinin) iznini al |
-| 🗓️ | **Geçmiş / etkinlik fotoğrafı** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/public/images/history) | Sürükle bırak → **Commit changes** |
-| 🎬 | **Ana sayfa videosu** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/public/media/hero) | Toplam 2 MB'ı geçmesin |
-| 🎨 | **Logo** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/public/brand) | `logo.svg`, `favicon.svg` |
-| 🤝 | **Sponsor logosu** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/public/images/sponsors) | ⚠️ Sponsorun yazılı izni olmalı |
-| ✏️ | **Proje bilgisi** eklemek / düzeltmek | [Düzenle](https://github.com/turaniha26/turanweb/edit/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/content/projects/index.json) | Aşağıdaki örneği kopyala → **Commit changes** |
-| ✏️ | **Ekip üyesi** eklemek | [Düzenle](https://github.com/turaniha26/turanweb/edit/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/content/team/index.json) | ❌ E-posta ya da telefon yazma. Departman: `mechanical` (mekanik), `electronics` (elektronik), `software` (yazılım), `design` (tasarım), `pr`. Mezun ise `"active": false` ve `"graduationYear": 2025` |
-| ✏️ | **Geçmiş / başarı** eklemek | [Düzenle](https://github.com/turaniha26/turanweb/edit/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/content/history/index.json) | Kaynağını (`source`) mutlaka yaz |
-| ✏️ | **Sponsor** eklemek | [Düzenle](https://github.com/turaniha26/turanweb/edit/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/content/sponsors/index.json) | Logoyu önce yükle |
-| 💬 | **Sitedeki Türkçe yazıları** değiştirmek | [Düzenle](https://github.com/turaniha26/turanweb/edit/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/src/lib/i18n/locales/tr/common.json) | Sadece `"..."` içindeki yazıyı değiştir |
-| 💬 | **Sitedeki İngilizce yazıları** değiştirmek | [Düzenle](https://github.com/turaniha26/turanweb/edit/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/frontend/src/lib/i18n/locales/en/common.json) | Türkçesini de değiştirdiysen bunu da değiştir |
-| 🖌️ | **Tasarım kaynak dosyası** (Illustrator) saklamak | [Yükle](https://github.com/turaniha26/turanweb/upload/%C3%B6zg%C3%BCr%C3%BCnkurabiyedeposu/design) | Sitede yayınlanmaz, sadece saklanır |
+| 📷 | **Proje fotoğrafı** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/main/frontend/public/images/projects) | Dosyaları sürükle bırak → **Commit changes** |
+| 👤 | **Ekip fotoğrafı** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/main/frontend/public/images/team) | ⚠️ Önce kişinin (ve velisinin) iznini al |
+| 🗓️ | **Geçmiş / etkinlik fotoğrafı** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/main/frontend/public/images/history) | Sürükle bırak → **Commit changes** |
+| 🎬 | **Ana sayfa videosu** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/main/frontend/public/media/hero) | Toplam 2 MB'ı geçmesin |
+| 🎨 | **Logo** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/main/frontend/public/brand) | `logo.svg`, `favicon.svg` |
+| 🤝 | **Sponsor logosu** yüklemek | [Yükle](https://github.com/turaniha26/turanweb/upload/main/frontend/public/images/sponsors) | ⚠️ Sponsorun yazılı izni olmalı |
+| ✏️ | **Proje bilgisi** eklemek / düzeltmek | [Düzenle](https://github.com/turaniha26/turanweb/edit/main/content/projects/index.json) | Aşağıdaki örneği kopyala → **Commit changes** |
+| ✏️ | **Ekip üyesi** eklemek | [Düzenle](https://github.com/turaniha26/turanweb/edit/main/content/team/index.json) | ❌ E-posta ya da telefon yazma. Departman: `mechanical` (mekanik), `electronics` (elektronik), `software` (yazılım), `design` (tasarım), `pr`. Mezun ise `"active": false` ve `"graduationYear": 2025` |
+| ✏️ | **Geçmiş / başarı** eklemek | [Düzenle](https://github.com/turaniha26/turanweb/edit/main/content/history/index.json) | Kaynağını (`source`) mutlaka yaz |
+| ✏️ | **Sponsor** eklemek | [Düzenle](https://github.com/turaniha26/turanweb/edit/main/content/sponsors/index.json) | Logoyu önce yükle |
+| 💬 | **Sitedeki Türkçe yazıları** değiştirmek | [Düzenle](https://github.com/turaniha26/turanweb/edit/main/frontend/src/lib/i18n/locales/tr/common.json) | Sadece `"..."` içindeki yazıyı değiştir |
+| 💬 | **Sitedeki İngilizce yazıları** değiştirmek | [Düzenle](https://github.com/turaniha26/turanweb/edit/main/frontend/src/lib/i18n/locales/en/common.json) | Türkçesini de değiştirdiysen bunu da değiştir |
+| 🖌️ | **Tasarım kaynak dosyası** (Illustrator) saklamak | [Yükle](https://github.com/turaniha26/turanweb/upload/main/design) | Sitede yayınlanmaz, sadece saklanır |
 | 🌐 | Yayın ve alan adı ayarları nasıl yapılmıştı? (tamamlandı) | [DNS ve Yayın](docs/archive/DNS-VE-YAYIN-REHBERI.md) · [Alan adı doğrulama](docs/archive/GOREV-H0-ALAN-ADI-DOGRULAMA.md) | Yayın bozulursa hata tablolarına bak |
 | 👥 | **Kim neden sorumlu?** | [Roller](docs/project/HUMAN-TASKS.md) | R1 Özgür Kağan Üstün · R2 Muhammet Slek · R3 Şevval Yıldız · R4 Feryal Ceylin Erten |
 | ✅ | **Yaptığım değişiklik sorunsuz mu?** | [Kontrollere bak](https://github.com/turaniha26/turanweb/actions) | En üstteki satır 🟢 yeşilse tamam, 🔴 kırmızıysa sor |
@@ -145,7 +145,7 @@ Bir yazım hatası yaparsan 🤖 GitHub'ın otomatik kontrolü kırmızı olur v
 
 | | |
 |---|---|
-| ❌ | `main` dalına bir şey yükleme. Her zaman `özgürünkurabiyedeposu` dalında çalış (yukarıdaki bağlantılar zaten oraya açılır) |
+| ⚠️ | `main` dalına yüklenen her şey birkaç dakika içinde siteye çıkar. Yüklemeden önce bir kez daha kontrol et; GitHub'daki kontrol kırmızı olursa site güncellenmez |
 | ❌ | E-posta, telefon, şifre ya da token yazma. **Bu repo herkese açık** |
 | ❌ | Sayı, başarı, alıntı ya da kişi uydurma. Her bilginin bir kaynağı olsun |
 | ❌ | İzinsiz fotoğraf yükleme (öğrenciler reşit değil, veli izni gerekir) |
@@ -185,6 +185,6 @@ npm run check      # lint + typecheck + content + media budget + build
 | [`docs/design/DESIGN.md`](docs/design/DESIGN.md) | Design system |
 | [`CLAUDE.md`](CLAUDE.md) | Rules for Claude |
 
-Work on `özgürünkurabiyedeposu`, never `main`. Run `npm run check` before every push.
+Work on `main`; every push deploys the preview. Run `npm run check` before every push.
 
 </details>

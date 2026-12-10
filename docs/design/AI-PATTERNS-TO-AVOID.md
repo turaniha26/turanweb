@@ -39,7 +39,7 @@ The traits that make a website look AI-generated, collected from published anti-
 
 | Trait | Why | Severity | Our rule |
 |---|---|---|---|
-| Centered hero stack: logo, headline, subline, two buttons, blob | The safe default | 🔴 | Full-bleed real flight video; left-aligned title; telemetry bar |
+| Centered hero stack: logo, headline, subline, two buttons, blob | The safe default | 🔴 | Full-bleed real flight video; left-aligned title |
 | Hero → 3 feature cards → testimonials → pricing → FAQ → footer | Template section order | 🔴 | Each section has its own structure: catalog rows, ledger table, department rows |
 | Three (or 4×4) identical cards in a row | The most common AI layout | 🔴 | Rows, tables, asymmetric splits; equal grids only for genuinely equal items (members, logos) |
 | Cards around everything, cards inside cards | Container reflex | 🔴 | Rules (lines) and spacing separate content; no card shadows |
@@ -97,7 +97,7 @@ The traits that make a website look AI-generated, collected from published anti-
 
 | Trait | Severity | Our rule |
 |---|---|---|
-| **Default "AI fonts":** Inter, Geist, **Space Grotesk** | 🟠 | Our display font Space Grotesk is on these lists. Fonts are temporary (H29): choose a less common grotesk or condensed face for the final version |
+| **Default "AI fonts":** Inter, Geist, **Space Grotesk** | 🟠 | Space Grotesk was our display font until 2026-12-10 (now Archivo). Fonts are temporary (H29): choose a less common grotesk or condensed face for the final version |
 | Pure white page with no tonal layering | 🟡 | Page ground is now off-white `#F6F6F3`; the hero band is white and separates by tone |
 | Shadows on everything; hover lift / zoom / glow on every element | 🔴 | No shadows; hover only on real controls (colour or underline) |
 | Rainbow colour coding (each feature its own colour) | 🔴 | One signal colour |
@@ -125,7 +125,7 @@ Newer lists warn that banning the old defaults just creates **new** shared defau
 |---|---|---|
 | **"Indie pastiche":** warm oatmeal/beige page + serif-and-mono type pairing | 🟠 | Neutral grey ground `#F3F3F3` (changed from warm `#F6F6F3`); no serif display face |
 | **Mono "eyebrows":** a tiny uppercase `// 02 — CONFIG` label stacked above a real heading to fake hierarchy | 🔴 | No eyebrow above headings. A small mono label may **be** the heading (one element), never an extra layer |
-| **Fake telemetry:** "ACTIVE / VERIFIED / SYNCED" badges, live dots on a static page | 🔴 | Removed. The hero data bar is allowed **only with real, sourced numbers**; while empty it shows "—" and must be filled before launch (H19) |
+| **Fake telemetry:** "ACTIVE / VERIFIED / SYNCED" badges, live dots on a static page | 🔴 | Removed (status tag 12-09, hero data bar 12-10). Any future figure is allowed **only with real, sourced numbers**; while empty it shows "—" and must be filled before launch (H19) |
 | **Context leakage:** copy that names the tech ("Built with React", "client-side", "no mocks") | 🔴 | Visitors never see stack names; checked by grep (clean) |
 | Aurora palette (indigo `#6366F1`, 135° gradient blobs) | 🔴 | Not used |
 | Card inception (dense grids of nested cards) | 🔴 | Not used |

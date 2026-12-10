@@ -19,7 +19,7 @@ Burası **Turan İHA Kulübü web sitesinin** bütün dosyalarının durduğu ye
 | **Commit** | Bir değişikliği "kaydet" demek. Her commit'in kısa bir açıklaması olur |
 | **Push** | Bilgisayarındaki commit'leri GitHub'a göndermek |
 | **Pull** | GitHub'daki yeni değişiklikleri bilgisayarına almak |
-| **Branch (dal)** | Ana çizgiyi bozmadan çalışmak için ayrı bir kopya. Bizim çalışma dalımız: `özgürünkurabiyedeposu`. **`main` dalına asla push yapılmaz** |
+| **Branch (dal)** | Ana çizgiyi bozmadan çalışmak için ayrı bir kopya. Bizim çalışma dalımız 10 Aralık 2026'dan beri `main`. **`main`'e yapılan her push siteyi günceller**, o yüzden önce `npm run check` çalıştır |
 | **Node.js** | JavaScript'i bilgisayarda çalıştıran program. Siteyi hazırlamak için gerekir (sürüm 24) |
 | **npm** | Node ile gelen paket yöneticisi. `npm install` gerekli kütüphaneleri indirir, `npm run ...` hazır komutları çalıştırır |
 | **Paket / kütüphane** | Başkalarının yazdığı, bizim kullandığımız hazır kod (React gibi) |
@@ -43,7 +43,7 @@ Fotoğraf yüklemek, içerik eklemek ya da yazı düzeltmek için **hiçbir prog
 
 1. GitHub'a giriş yap.
 2. Repo'nun [ana sayfasındaki](../../README.md) 🧭 **"Ne yapmak istiyorsun?"** tablosundan işini bul.
-3. 🔗 bağlantıya tıkla. Doğru klasör, doğru dalda (`özgürünkurabiyedeposu`) açılır.
+3. 🔗 bağlantıya tıkla. Doğru klasör, doğru dalda (`main`) açılır.
 4. Dosyanı sürükle bırak ya da metni düzenle, sonra yeşil **Commit changes** düğmesine bas.
 5. Birkaç dakika sonra [Actions](https://github.com/turaniha26/turanweb/actions) sayfasında en üst satır 🟢 yeşilse iş tamam.
 
@@ -57,7 +57,7 @@ Aşağıdaki kurulum sadece bilgisayarında siteyi görmek ya da kod yazmak iste
    ```bash
    git clone https://github.com/turaniha26/turanweb.git
    cd turanweb
-   git checkout özgürünkurabiyedeposu
+   git checkout main
    ```
 4. **Kütüphaneleri indir:** `npm install`
 5. **Siteyi kendi bilgisayarında aç:** `npm run dev` yaz, sonra tarayıcıda <http://localhost:5173> adresine git. Durdurmak için terminalde `Ctrl + C`.
@@ -75,7 +75,7 @@ Aşağıdaki kurulum sadece bilgisayarında siteyi görmek ya da kod yazmak iste
    ```bash
    git add .
    git commit -m "Add TURAN-1 project"
-   git push origin özgürünkurabiyedeposu
+   git push origin main
    ```
 7. GitHub'da **Actions** sekmesine bak. Yeşil ✓ görürsen tamamdır.
 

@@ -25,7 +25,7 @@ Legend for **Affects**: 🌐 the live site · 🧪 CI result · 📦 the build o
 | Path | What it is | Affects |
 |---|---|---|
 | `ci.yml` | On every push/PR: `npm ci` → lint → typecheck → content validation → media budget → build → panel-leak check → Lighthouse | 🧪 Red/green on every commit |
-| `deploy-pages.yml` | On every push to `özgürünkurabiyedeposu` (and manual): validate → budget → build with phase 1 env → upload `frontend/dist` → deploy to GitHub Pages | 🌐 What `preview.turanteam.tr` serves |
+| `deploy-pages.yml` | On every push to `main` (and manual): validate → budget → build with phase 1 env → upload `frontend/dist` → deploy to GitHub Pages | 🌐 What `preview.turanteam.tr` serves |
 
 ## `docs/` — all documentation, grouped by purpose
 
@@ -36,7 +36,7 @@ Start at `docs/README.md`. Naming rules: `docs/system/CONVENTIONS.md`.
 | `docs/README.md` | Index: which document to read for what, by role | 📄 |
 | **`docs/project/`** | *Planning and people* | |
 | `docs/project/ROADMAP.md` | Week-by-week plan, integration points, done criteria | 📄 |
-| `docs/project/HUMAN-TASKS.md` | Tasks only people can do (H1…H27) | 📄 |
+| `docs/project/HUMAN-TASKS.md` | Tasks only people can do (H1…H41) | 📄 |
 | **`docs/system/`** | *How the system is built* | |
 | `docs/system/ARCHITECTURE.md` | **Binding** system design and implementation log (§ 14) | 📄 Source of truth for technical changes |
 | `docs/system/REPO-MAP.md` | This file | 📄 |

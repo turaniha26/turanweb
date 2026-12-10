@@ -112,7 +112,7 @@ Rules: lowercase, `kebab-case`, ASCII, no spaces, no dates in the name unless it
 
 | Item | Format | Example |
 |---|---|---|
-| Work branch | `özgürünkurabiyedeposu` (fixed). Never push to `main` | |
+| Work branch | `main` (since 2026-12-10). Every push deploys the preview, so `npm run check` must pass first | |
 | Commit message | Imperative English, ≤ 72 characters, capitalized, no period | `Add team page layout` |
 | Larger change | Title line + blank line + body (why) | |
 

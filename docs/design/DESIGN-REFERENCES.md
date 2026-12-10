@@ -48,7 +48,7 @@ Use these as patterns to adapt, not to copy. Every number, achievement, sponsor 
 ## 2. Distinctive interaction ideas
 
 - **Boot-log loading screen:** a terminal-style intro that prints system steps (starting motors, calibrating sensors, loading the autonomous routine, syncing team data) and ends with a "team ready" line. Keep it short (under ~1.5 s), skippable, shown once per session, and disabled under reduced motion.
-- **Mission-control tone:** status tags such as "SYSTEM ONLINE", technical chips (vision model, flight controller, onboard computer) and a monospace accent for telemetry only.
+- **Mission-control tone:** technical chips (vision model, flight controller, onboard computer) and a monospace accent for telemetry only.
 - **Scroll-driven mission walkthrough:** scrolling advances a flight (takeoff → transition → survey → detection → return) with HUD readouts (altitude, speed, heading, battery, targets found).
 - **Live vision panel:** an image-processing demo with FPS, detection and latency readouts.
 - **Progress meter:** the current aircraft's integration progress shown as a percentage.
