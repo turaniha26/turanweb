@@ -316,6 +316,15 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-10 — Placeholders calmed
+
+- **`Slot`:**
+  - Media placeholders are flat `--color-surface` frames with a small caption ("Görsel gelecek"); text placeholders are muted lines.
+  - Removed: dashed borders, the red uppercase tags and mono type.
+  - All labels are now sentence case, and the "TODO" markers are gone.
+- **`PagePlan`:** The heading is muted sans and the rule is thin.
+- **Mobile hero:** The video slot is 16:9 and the forced full-screen height now applies only from 60rem up. This removes the empty gap under the video on phones.
+
 ### 2026-12-10 — Full-site AI-tell audit and fixes
 
 - **Fonts:** `@fontsource/space-grotesk` and `@fontsource/jetbrains-mono` were replaced by `@fontsource-variable/archivo` (weight 800, `font-stretch: 82 %` via the `--display-stretch` token) and `@fontsource/ibm-plex-mono`. The number of dependencies is unchanged.

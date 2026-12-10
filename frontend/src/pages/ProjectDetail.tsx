@@ -28,11 +28,11 @@ export default function ProjectDetail() {
       <p>{l(project.summaryTr, project.summaryEn)}</p>
       {/* TODO(content): remove the plan when the detail content exists */}
       <PagePlan items={[
-        { kind: 'image', label: b('GÖRSEL: büyük proje fotoğrafı', 'IMAGE: large project photo'), ratio: '16 / 9', wide: true },
-        { kind: 'text', label: b('TABLO: teknik özellikler', 'TABLE: specifications'), note: b('kanat açıklığı, uçuş süresi, ağırlık, uçuş kontrolcüsü', 'wingspan, endurance, weight, flight controller') },
-        { kind: 'text', label: b('ZAMAN ÇİZELGESİ: yapım aşamaları', 'TIMELINE: build stages') },
-        { kind: 'image', label: b('GALERİ: 3–6 fotoğraf', 'GALLERY: 3–6 photos'), wide: true },
-        { kind: 'video', label: b('VİDEO: test uçuşu (varsa)', 'VIDEO: test flight (if any)'), ratio: '16 / 9', wide: true },
+        { kind: 'image', label: b('Büyük proje fotoğrafı', 'Large project photo'), ratio: '16 / 9', wide: true },
+        { kind: 'text', label: b('Tablo: teknik özellikler', 'Table: specifications'), note: b('kanat açıklığı, uçuş süresi, ağırlık, uçuş kontrolcüsü', 'wingspan, endurance, weight, flight controller') },
+        { kind: 'text', label: b('Zaman çizelgesi: yapım aşamaları', 'Timeline: build stages') },
+        { kind: 'image', label: b('Galeri: 3–6 fotoğraf', 'Gallery: 3–6 photos'), wide: true },
+        { kind: 'video', label: b('Test uçuşu (varsa)', 'Test flight (if any)'), ratio: '16 / 9', wide: true },
       ]} />
     </article>
   );

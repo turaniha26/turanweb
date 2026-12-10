@@ -48,7 +48,7 @@ export default function Team() {
 
       {/* TODO(content): replace the plan below with real members */}
       <div className={styles.hero}>
-        <Slot kind="image" label={b('GÖRSEL: toplu ekip fotoğrafı (tüm 40 kişi)', 'IMAGE: full team photo (all 40)')} ratio="21 / 9" />
+        <Slot kind="image" label={b('Toplu ekip fotoğrafı (tüm 40 kişi)', 'Full team photo (all 40)')} ratio="21 / 9" />
       </div>
 
       <section className={styles.leads} aria-labelledby="leads-title">
@@ -56,7 +56,7 @@ export default function Team() {
         <div className={styles.leadRow}>
           <Slot kind="image" label={b('Danışman öğretmen', 'Advisor teacher')} note={b('fotoğraf + ad', 'photo + name')} ratio="4 / 5" />
           <Slot kind="image" label={b('Takım kaptanı', 'Team captain')} note={b('fotoğraf + ad', 'photo + name')} ratio="4 / 5" />
-          <Slot kind="text" label={b('METİN: takımın nasıl çalıştığı (2–3 cümle)', 'TEXT: how the team works (2–3 sentences)')} />
+          <Slot kind="text" label={b('Takımın nasıl çalıştığı (2–3 cümle)', 'How the team works (2–3 sentences)')} />
         </div>
       </section>
 
@@ -74,7 +74,7 @@ export default function Team() {
           <div className={styles.deptSide}>
             <h2 id={`dep-${d.id}-title`} className={styles.deptName}>{d.name}</h2>
             <p className={styles.deptWhat}>{d.what}</p>
-            <p className={styles.count}>{b('Üye sayısı', 'Members')}: — <small>TODO</small></p>
+            <p className={styles.count}>{b('Üye sayısı', 'Members')}: —</p>
             <Slot kind="image" label={b('Departman sorumlusu', 'Department lead')} note={b('fotoğraf + ad', 'photo + name')} ratio="4 / 5" />
           </div>
           <ul className={styles.members}>
@@ -103,7 +103,7 @@ export default function Team() {
             {[1, 2, 3, 4].map((n) => (
               <tr key={n}>
                 <td>————</td>
-                <td>{b('METİN: ad soyad', 'TEXT: full name')}</td>
+                <td>{b('Ad soyad', 'Full name')}</td>
                 <td>—</td>
                 <td>{b('üniversite / bölüm (isteğe bağlı)', 'university / programme (optional)')}</td>
               </tr>

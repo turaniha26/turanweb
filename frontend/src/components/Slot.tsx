@@ -3,7 +3,7 @@ import { useBi } from '../lib/i18n/useBi';
 import styles from './Slot.module.css';
 
 type Kind = 'video' | 'image' | 'text';
-const TAG: Record<Kind, [string, string]> = { video: ['VİDEO', 'VIDEO'], image: ['GÖRSEL', 'IMAGE'], text: ['METİN', 'TEXT'] };
+const TAG: Record<Kind, [string, string]> = { video: ['Video gelecek', 'Video to come'], image: ['Görsel gelecek', 'Image to come'], text: ['Metin gelecek', 'Text to come'] };
 
 export function Slot({ kind, label, note, ratio }: { kind: Kind; label: string; note?: string; ratio?: string }) {
   const b = useBi();

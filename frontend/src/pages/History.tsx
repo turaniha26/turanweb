@@ -31,10 +31,10 @@ export default function History() {
       {/* TODO(content): remove the plan when this page's content exists */}
       <PagePlan
         items={[
-        { kind: 'text', label: b('METİN: kuruluş hikâyesi (kısa paragraf)', 'TEXT: founding story (short paragraph)'), wide: true },
-        { kind: 'text', label: b('ZAMAN ÇİZELGESİ: tarih + olay + kaynak bağlantısı', 'TIMELINE: date + event + source link'), note: 'content/history/index.json', wide: true },
-        { kind: 'image', label: b('GÖRSEL: olaylara ait fotoğraflar', 'IMAGE: photos of the events'), ratio: '4 / 3' },
-        { kind: 'text', label: b('TABLO: yarışma sonuçları (yıl · yarışma · derece · resmi liste)', 'TABLE: competition results (year · competition · placement · official list)') },
+        { kind: 'text', label: b('Kuruluş hikâyesi (kısa paragraf)', 'Founding story (short paragraph)'), wide: true },
+        { kind: 'text', label: b('Zaman çizelgesi: tarih + olay + kaynak bağlantısı', 'Timeline: date + event + source link'), note: 'content/history/index.json', wide: true },
+        { kind: 'image', label: b('Olaylara ait fotoğraflar', 'Photos of the events'), ratio: '4 / 3' },
+        { kind: 'text', label: b('Tablo: yarışma sonuçları (yıl · yarışma · derece · resmi liste)', 'Table: competition results (year · competition · placement · official list)') },
       ]}
       />
     </>

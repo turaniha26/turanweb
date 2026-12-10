@@ -33,10 +33,10 @@ export default function Projects() {
       {/* TODO(content): remove the plan when this page's content exists */}
       <PagePlan
         items={[
-        { kind: 'text', label: b('METİN: projeler sayfası giriş cümlesi', 'TEXT: projects page intro sentence'), wide: true },
-        { kind: 'image', label: b('PROJE KARTI: fotoğraf', 'PROJECT CARD: photo'), ratio: '4 / 3' },
-        { kind: 'text', label: b('PROJE KARTI: ad · durum (fikir / prototip / uçtu) · yarışma ve yıl · özellik etiketleri', 'PROJECT CARD: name · status (concept / prototype / flown) · competition and year · spec tags') },
-        { kind: 'text', label: b('FİLTRE: duruma göre süzme (içerik 4+ proje olunca)', 'FILTER: by status (once there are 4+ projects)'), wide: true },
+        { kind: 'text', label: b('Projeler sayfası giriş cümlesi', 'Projects page intro sentence'), wide: true },
+        { kind: 'image', label: b('Proje kartı: fotoğraf', 'Project card: photo'), ratio: '4 / 3' },
+        { kind: 'text', label: b('Proje kartı: ad · durum (fikir / prototip / uçtu) · yarışma ve yıl · özellik etiketleri', 'Project card: name · status (concept / prototype / flown) · competition and year · spec tags') },
+        { kind: 'text', label: b('Filtre: duruma göre süzme (içerik 4+ proje olunca)', 'Filter: by status (once there are 4+ projects)'), wide: true },
       ]}
       />
     </>

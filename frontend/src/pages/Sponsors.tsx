@@ -27,10 +27,10 @@ export default function Sponsors() {
       {/* TODO(content): remove the plan when this page's content exists */}
       <PagePlan
         items={[
-        { kind: 'text', label: b('METİN: destekçilere teşekkür cümlesi', 'TEXT: thank-you line for supporters'), wide: true },
-        { kind: 'image', label: b('LOGOLAR: seviyeye göre (platin / altın / gümüş / destekçi)', 'LOGOS: by tier (platinum / gold / silver / supporter)'), wide: true },
-        { kind: 'text', label: b('METİN: neden bize destek olmalı', 'TEXT: why support us'), note: b('gerçek kazanımlar, uydurma rakam yok', 'real outcomes, no invented numbers') },
-        { kind: 'text', label: b('ÇAĞRI: sponsor ol · iletişim / sunum dosyası', 'CALL: become a sponsor · contact / deck') },
+        { kind: 'text', label: b('Destekçilere teşekkür cümlesi', 'Thank-you line for supporters'), wide: true },
+        { kind: 'image', label: b('Logolar: seviyeye göre (platin / altın / gümüş / destekçi)', 'Logos: by tier (platinum / gold / silver / supporter)'), wide: true },
+        { kind: 'text', label: b('Neden bize destek olmalı', 'Why support us'), note: b('gerçek kazanımlar, uydurma rakam yok', 'real outcomes, no invented numbers') },
+        { kind: 'text', label: b('Çağrı: sponsor ol · iletişim / sunum dosyası', 'Call: become a sponsor · contact / deck') },
       ]}
       />
     </>

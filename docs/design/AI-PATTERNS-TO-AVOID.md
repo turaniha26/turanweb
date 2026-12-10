@@ -150,7 +150,7 @@ Newer lists warn that banning the old defaults just creates **new** shared defau
 |---|---|---|
 | "● SİSTEM ÇEVRİMİÇİ" in the hero | Fake status dot: claims a live state that doesn't exist | ✅ Removed 2026-12-09. A real signal (e.g. the next competition date, H33) may take its place later |
 | Department index numbered 01–05 | Numbers imply an order the departments don't have | ✅ Numbers removed 2026-12-10 |
-| Labelled Slot boxes, "— TODO" values | Visible placeholders | 🟡 Temporary by design; must all be gone before launch (H19) |
+| Labelled Slot boxes, "— TODO" values | Visible placeholders | ✅ Calmed 2026-12-10: flat tonal frames for media, muted lines for text, sentence case, no dashed borders, red tags or "TODO"; still must all be gone before launch (H19) |
 | Mono for labels, specs and counters | Mono used for metadata only | ✅ Matches the rule |
 | Catalog rows, ledger tables, department rows | Varied section structures | ✅ |
 | No gradients, glass, shadows, emoji or stock imagery | — | ✅ |

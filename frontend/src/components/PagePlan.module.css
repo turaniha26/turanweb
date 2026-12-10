@@ -1,6 +1,6 @@
 /* Styles for PagePlan.tsx: a ruled block of placeholder boxes on a 2-column grid. */
-.plan { margin-block-start: var(--space-12); padding-block-start: var(--space-6); border-block-start: 3px solid var(--color-line-strong); }
-.head { font-family: var(--font-mono); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-signal-text); margin: 0 0 var(--space-6); }
+.plan { margin-block-start: var(--space-12); padding-block-start: var(--space-6); border-block-start: 1px solid var(--color-line); }
+.head { font-size: var(--text-sm); color: var(--color-text-muted); margin: 0 0 var(--space-6); }
 .grid { display: grid; gap: var(--space-6); }
 /* Each cell stretches its box to the row height, so neighbours line up */
 .grid > div { display: grid; }

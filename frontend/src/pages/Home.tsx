@@ -26,15 +26,15 @@ export default function Home() {
       {/* Full-bleed hero: video fills the frame, title sits on top, title and a one-line intro beside it */}
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroVideo}>
-          <Slot kind="video" label={b('HERO VİDEO: tam ekran uçuş görüntüsü', 'HERO VIDEO: full-screen flight footage')} note={b('Ekip hazırlayacak · WebM + MP4 + kapak · ≤ 2 MB · sessiz döngü', 'Made by the team · WebM + MP4 + poster · ≤ 2 MB · muted loop')} />
+          <Slot kind="video" label={b('Tam ekran uçuş görüntüsü', 'Full-screen flight footage')} note={b('Ekip hazırlayacak · WebM + MP4 + kapak · ≤ 2 MB · sessiz döngü', 'Made by the team · WebM + MP4 + poster · ≤ 2 MB · muted loop')} />
         </div>
         <div className={styles.heroCopy}>
           <h1 id="hero-title" className={styles.heroTitle}>
             Turan<br />{b('İHA Takımı', 'UAV Team')}
           </h1>
           <div className={styles.heroAside}>
-            <Slot kind="text" label={b('METİN 1: tek cümlelik tanıtım', 'TEXT 1: one-line introduction')} />
-            <Slot kind="text" label={b('ROZET: en güçlü doğrulanmış derece (varsa)', 'BADGE: strongest verified result (if any)')} />
+            <Slot kind="text" label={b('Tek cümlelik tanıtım', 'One-line introduction')} />
+            <Slot kind="text" label={b('En güçlü doğrulanmış derece (varsa)', 'Strongest verified result (if any)')} />
           </div>
         </div>
       </section>
@@ -45,10 +45,10 @@ export default function Home() {
       <section className={styles.about} aria-labelledby="about-title">
         <h2 id="about-title" className={styles.sectionTitle}>{b('Biz kimiz', 'Who we are')}</h2>
         <div className={styles.statement}>
-          <Slot kind="text" label={b('METİN 2: büyük puntolu 2–3 satırlık açıklama', 'TEXT 2: 2–3 lines in large type')} note={b("Okul, amaç, ne üretiyoruz (Instagram'dan)", 'School, mission, what we build (from Instagram)')} />
+          <Slot kind="text" label={b('Büyük puntolu 2–3 satırlık açıklama', '2–3 lines in large type')} note={b("Okul, amaç, ne üretiyoruz (Instagram'dan)", 'School, mission, what we build (from Instagram)')} />
         </div>
         <div className={styles.aboutPhoto}>
-          <Slot kind="image" label={b('GÖRSEL 1: atölyede ekip', 'IMAGE 1: team in the workshop')} ratio="3 / 2" />
+          <Slot kind="image" label={b('Atölyede ekip', 'Team in the workshop')} ratio="3 / 2" />
         </div>
       </section>
 
@@ -79,7 +79,7 @@ export default function Home() {
           <thead><tr><th>{b('Yıl', 'Year')}</th><th>{b('Yarışma', 'Competition')}</th><th>{b('Derece', 'Placement')}</th><th>{b('Kaynak', 'Source')}</th></tr></thead>
           <tbody>
             {[1, 2, 3].map((i) => (
-              <tr key={i}><td>————</td><td>{b('METİN: yarışma adı', 'TEXT: competition name')} {i}</td><td>—</td><td>{b('resmi liste bağlantısı', 'official results link')}</td></tr>
+              <tr key={i}><td>————</td><td>{b('Yarışma adı', 'Competition name')} {i}</td><td>—</td><td>{b('resmi liste bağlantısı', 'official results link')}</td></tr>
             ))}
           </tbody>
         </table>
@@ -102,7 +102,7 @@ export default function Home() {
       <section className={styles.sponsors} aria-labelledby="sponsors-title">
         <h2 id="sponsors-title" className={styles.sectionTitle}>{b('Destekçilerimiz', 'Our supporters')}</h2>
         <div className={styles.strip}>
-          {[1, 2, 3, 4, 5].map((i) => <Slot key={i} kind="image" label={`LOGO ${i}`} />)}
+          {[1, 2, 3, 4, 5].map((i) => <Slot key={i} kind="image" label={b('Sponsor logosu', 'Sponsor logo')} />)}
         </div>
       </section>
 

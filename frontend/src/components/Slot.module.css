@@ -1,11 +1,13 @@
-/* Styles for Slot.tsx: dashed, clearly temporary placeholder boxes. */
+/* Styles for Slot.tsx: quiet temporary placeholders. Media = a flat tonal frame (like an empty photo), text = muted lines. No dashed borders, no red tags. */
 .slot {
-  display: flex; flex-direction: column; justify-content: center; gap: var(--space-2);
-  padding: var(--space-4); border: 2px dashed var(--color-line-strong); border-radius: var(--radius);
-  font-family: var(--font-mono); color: inherit;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-1);
+  padding: var(--space-4); border-radius: var(--radius);
   height: 100%; box-sizing: border-box; min-width: 0; overflow-wrap: anywhere;
+  color: var(--color-text-muted);
 }
-.video, .image { min-height: 10rem; align-items: center; text-align: center; }
-.tag { font-size: var(--text-sm); font-weight: 700; color: var(--color-signal-text); letter-spacing: 0.08em; }
-.label { font-size: var(--text-base); }
-.note { font-size: var(--text-sm); opacity: 0.7; }
+.video, .image { min-height: 10rem; background: var(--color-surface); }
+.text { padding: 0; justify-content: flex-start; }
+.tag { font-size: var(--text-sm); }
+.label { font-size: var(--text-base); color: var(--color-text); }
+.text .label { font-size: inherit; }
+.note { font-size: var(--text-sm); }
