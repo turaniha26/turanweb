@@ -1,0 +1,28 @@
+/* EXPERIMENT styles for TeamAssembly.tsx. --p (0..1) comes from scroll; parts travel from their offset to their place. */
+.stage { --p: 0; display: grid; justify-items: center; gap: var(--space-4); padding-block: var(--space-8); }
+.svg { width: min(100%, 40rem); height: auto; overflow: visible; }
+.part {
+  transform-box: view-box;
+  transform:
+    translate(calc(var(--dx) * (1 - var(--p)) * 1px), calc(var(--dy) * (1 - var(--p)) * 1px))
+    rotate(calc(var(--r) * (1 - var(--p)) * 1deg));
+  transform-origin: 200px 100px;
+}
+.body { fill: var(--color-text); }
+.chip { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 2; }
+.dot { fill: var(--color-signal); }
+.signal { fill: var(--color-signal); }
+.code { fill: var(--color-bg); font-family: var(--font-mono); font-size: 18px; font-weight: 700; }
+.label {
+  fill: var(--color-text-muted); font-family: var(--font-body); font-size: 13px; text-anchor: middle;
+  opacity: calc(1 - var(--p));
+}
+.prop { transform-box: fill-box; transform-origin: center; }
+.stage[data-done='true'] .prop { animation: spin 0.18s linear infinite; }
+@keyframes spin { to { transform: scaleY(-1); } }
+.caption {
+  margin: 0; font-family: var(--font-display); font-weight: 800; font-stretch: var(--display-stretch);
+  font-size: var(--text-2xl); opacity: 0; transition: opacity var(--duration-base) var(--ease-out);
+}
+.stage[data-done='true'] .caption { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .stage[data-done='true'] .prop { animation: none; } .caption { transition: none; } }

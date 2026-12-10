@@ -7,6 +7,7 @@ import { FlightPath } from '../components/FlightPath';
 import { Slot } from '../components/Slot';
 import { SectionIndex } from '../components/SectionIndex';
 import { MarginLinks } from '../components/MarginLinks';
+import { TeamAssembly } from '../experiments/TeamAssembly';
 import styles from './Home.module.css';
 import { useBi } from '../lib/i18n/useBi';
 
@@ -131,6 +132,7 @@ export default function Home() {
             </div>
           ))}
         </div>
+        <TeamAssembly />{/* EXPERIMENT: delete this line and src/experiments/ to remove */}
       </section>
 
       {/* Sponsors: one horizontal strip */}
