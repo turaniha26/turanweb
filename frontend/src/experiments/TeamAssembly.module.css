@@ -1,6 +1,7 @@
 /* EXPERIMENT styles for TeamAssembly.tsx. --p (0..1) comes from scroll; parts travel from their offset to their place. */
 .stage { --p: 0; display: grid; justify-items: center; gap: var(--space-4); padding-block: var(--space-8); }
-.svg { width: min(100%, 40rem); height: auto; overflow: visible; }
+/* Clipped to its own frame: the parts fly in from its edges and never cover the department cards above */
+.svg { width: min(100%, 40rem); height: auto; overflow: hidden; }
 .part {
   transform-box: view-box;
   transform:

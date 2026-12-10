@@ -318,7 +318,7 @@ Each change to the system's infrastructure is recorded here (newest first).
 
 ### 2026-12-10 — Experiments: see-through scattered parts; full dimension set
 
-- **TeamAssembly:** While the parts are scattered they cross the department cards above. Their shapes now go from 15 % opacity to solid as they assemble; the department names stay readable.
+- **TeamAssembly:** While the parts are scattered they cross the department cards above. Their shapes now go from 15 % opacity to solid as they assemble, and the drawing is clipped to its own frame (`overflow: hidden`), so parts fly in from its edges and never cover the cards. The department names stay readable.
 - **BlueprintDraw:** Three dimensions: wingspan, overall length (tail tip to propeller) and tail span. Each has extension lines and arrowheads, and its red line draws and fades in together with its label. All values stay "—" until real figures exist.
 
 ### 2026-12-10 — Wing planform: straight trailing edge
