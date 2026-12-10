@@ -6,7 +6,8 @@ import styles from './TeamAssembly.module.css';
 // Each part starts scattered (dx, dy in viewBox units, r in degrees) and ends at 0,0,0
 const PARTS = [
   { key: 'mech', tr: 'Mekanik', en: 'Mechanics', dx: -260, dy: -90, r: -25 },
-  { key: 'wing', tr: '', en: '', dx: 120, dy: -170, r: 20 },
+  { key: 'wingL', tr: '', en: '', dx: 120, dy: -190, r: 25 },
+  { key: 'wingR', tr: '', en: '', dx: -60, dy: 200, r: -30 },
   { key: 'elec', tr: 'Elektronik', en: 'Electronics', dx: 40, dy: 150, r: 40 },
   { key: 'soft', tr: 'Yazılım', en: 'Software', dx: 250, dy: -110, r: 30 },
   { key: 'design', tr: 'Tasarım', en: 'Design', dx: -220, dy: 130, r: 35 },
@@ -47,9 +48,8 @@ export function TeamAssembly() {
               <rect x="70" y="88" width="270" height="24" rx="12" className={styles.body} />
             </>)}
             {/* Wings swept back (the nose points right): tips sit behind the root */}
-            {p.key === 'wing' && (
-              <path d="M190 92 L175 0 L205 0 L250 92 Z M190 108 L175 200 L205 200 L250 108 Z" className={styles.body} />
-            )}
+            {p.key === 'wingL' && <path d="M190 92 L175 0 L205 0 L250 92 Z" className={styles.body} />}
+            {p.key === 'wingR' && <path d="M190 108 L175 200 L205 200 L250 108 Z" className={styles.body} />}
             {p.key === 'elec' && (<>
               <rect x="255" y="93" width="40" height="14" className={styles.chip} />
               <circle cx="263" cy="100" r="2" className={styles.dot} /><circle cx="275" cy="100" r="2" className={styles.dot} /><circle cx="287" cy="100" r="2" className={styles.dot} />

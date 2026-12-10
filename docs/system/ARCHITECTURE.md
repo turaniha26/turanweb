@@ -319,7 +319,7 @@ Each change to the system's infrastructure is recorded here (newest first).
 ### 2026-12-10 — EXPERIMENT: team assembly animation (removable)
 
 - **What:** `frontend/src/experiments/TeamAssembly.*`, placed at the end of the Home team section. Five parts fly in with scroll and snap into one UAV:
-  - Mekanik: fuselage, then the swept-back wings as a separate part
+  - Mekanik: fuselage, then each swept-back wing as its own part from a different direction
   - Elektronik: avionics box
   - Yazılım: `{ }` autopilot
   - Tasarım: tail
