@@ -51,7 +51,7 @@ One list for the whole team. Do the top first. **H…** are human tasks (`docs/p
 | 19 | 🟡 P2 | H20a + H20 Test on the live site and on real phones | Team | 16, 17 |
 | 20 | 🟡 P2 | H21 Choose the release branch → launch (step 4.7) | R1 + team | 19 |
 | 21 | 🟢 P3 | H16 Sponsors, when ready | R4 | — |
-| 22 | 🟢 P3 | Phase 2: H23 VPS, H24 Planka, then C9 backend/panel (steps 5.1–5.9), H26 admin, H25 DNS cut-over | R1, Claude | 20 |
+| 22 | ⏸ on hold (VPS to be discussed) | Phase 2: H23 VPS, H24 Planka, then C9 backend/panel (steps 5.1–5.9), H26 admin, H25 DNS cut-over | R1, Claude | 20 |
 | 23 | 🟢 P3 | H6 Claude GitHub App (optional) | R1 | — |
 | 24 | 🟡 P2 | H31 sponsorship deck, H32 results → C10 site additions (steps 3.7–3.9) | R4, Claude | 15 |
 | 25 | 🟢 P3 | H35 roles, H37 KVKK rules for member data | R1, advisor | before 22 |
