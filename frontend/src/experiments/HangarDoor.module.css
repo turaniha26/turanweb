@@ -1,21 +1,28 @@
-/* EXPERIMENT styles for HangarDoor.tsx. The runway adds scroll length; the photo is sticky inside it while the curtain slides up (--p) into the drum at the top. */
-.runway { --p: 0; }
-/* Scroll length after the photo. A real block, not padding: sticky can only travel inside the content box */
-.runway::after { content: ''; display: block; block-size: 80svh; }
-.runway[data-reduced='true']::after { display: none; }
-.pin { position: sticky; top: 12svh; overflow: hidden; }
-.door { position: absolute; inset: 0; pointer-events: none; }
-/* The whole curtain rises: the top slat disappears into the drum first, like a real roller door */
-.curtain {
-  position: absolute; inset: 0; display: grid; grid-template-rows: repeat(9, 1fr);
-  transform: translateY(calc(var(--p) * -100%));
+/* EXPERIMENT styles for HangarDoor.tsx.
+   Door travel d = --p * n panels. Panel i sits at offset (i - d) panel heights from the top:
+   >= 0 → flat, slid up by d; between 0 and -1 → rounding the top curve, tipping back up to 90°; below -1 → in the ceiling (gone). */
+.frame { --p: 0; position: relative; overflow: hidden; }
+.door { position: absolute; inset: 0; pointer-events: none; perspective: 60rem; perspective-origin: 50% 0; }
+.panel {
+  --off: calc(var(--i) - var(--p) * var(--n));
+  position: absolute; inset-inline: 0; inset-block-start: 0; block-size: calc(100% / var(--n));
+  overflow: hidden; background: var(--color-text);
+  border-block-end: 2px solid var(--color-bg);
+  transform-origin: top;
+  transform:
+    translateY(calc(max(var(--off), 0) * 100%))
+    rotateX(calc(clamp(0, -1 * var(--off), 1) * -90deg));
+  opacity: clamp(0, calc((var(--off) + 1) * 50), 1);
+  will-change: transform;
 }
-.slat { background: var(--color-text); border-block-end: 2px solid var(--color-bg); }
+/* The word is painted across the closed door; each panel shows its own band of it */
 .word {
-  position: absolute; inset: 0; display: grid; place-items: center;
+  position: absolute; inset-inline: 0;
+  inset-block-start: calc(var(--i) * -100%); block-size: calc(var(--n) * 100%);
+  display: grid; place-items: center;
   color: var(--color-bg); font-family: var(--font-display); font-weight: 800; font-stretch: var(--display-stretch);
   font-size: clamp(4rem, 18vw, 14rem); line-height: 1; text-transform: uppercase;
 }
-/* Drum housing: a solid bar along the top edge the curtain rolls into */
-.drum { position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 0.75rem; background: var(--color-text); }
-.runway[data-done='true'] .door { visibility: hidden; }
+/* Header beam at the top of the opening, which the panels go behind */
+.header { position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 0.75rem; background: var(--color-text); z-index: 1; }
+.frame[data-done='true'] .door { visibility: hidden; }
