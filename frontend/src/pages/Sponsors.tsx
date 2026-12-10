@@ -5,6 +5,7 @@ import { useSponsors } from '../lib/data/hooks';
 import { PagePlan } from '../components/PagePlan';
 import { useDocumentMeta } from '../lib/seo/useDocumentMeta';
 import { useBi } from '../lib/i18n/useBi';
+import { LiveryStickers } from '../experiments/LiveryStickers';
 
 // Sponsors are real; the team adds them to content/sponsors when ready.
 export default function Sponsors() {
@@ -33,6 +34,7 @@ export default function Sponsors() {
         { kind: 'text', label: b('Çağrı: sponsor ol · iletişim / sunum dosyası', 'Call: become a sponsor · contact / deck') },
       ]}
       />
+      <LiveryStickers />{/* EXPERIMENT: delete this line and its import to remove */}
     </>
   );
 }

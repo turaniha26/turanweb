@@ -1,0 +1,15 @@
+/* EXPERIMENT styles for Takeoff.tsx. --p: 0–0.45 ground roll, 0.4–0.55 rotation, 0.5–1 climb out of frame; gear retracts after 0.65. */
+.stage { --p: 0; padding-block: var(--space-12); border-block: 1px solid var(--color-line-strong); overflow: hidden; }
+.svg { inline-size: 100%; block-size: auto; overflow: visible; }
+.ground { stroke: var(--color-text); stroke-width: 2; }
+.dash { fill: var(--color-line-strong); }
+.call { fill: var(--color-text-muted); font-family: var(--font-body); font-size: 13px; text-anchor: middle; }
+.plane {
+  transform-box: view-box;
+  transform:
+    translate(calc((60 + var(--p) * 820) * 1px), calc((194 - max(0, var(--p) - 0.5) * 2 * 260) * 1px))
+    rotate(calc(clamp(0, (var(--p) - 0.4) * 7, 1) * -12deg));
+}
+.body { fill: var(--color-text); }
+.wing { fill: var(--color-signal); }
+.gear { fill: var(--color-text); opacity: clamp(0, calc((0.65 - var(--p)) * 20), 1); }

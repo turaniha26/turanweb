@@ -316,6 +316,15 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-10 — EXPERIMENTS: one per remaining page (removable)
+
+- **`experiments/BlueprintDraw.*` (Projects):** A top-view UAV drawing draws itself line by line on scroll; the dimension and label show "—" (no real figures).
+- **`experiments/Takeoff.*` (History):** A plane rolls down a runway past V1 / VR, rotates, retracts its gear and climbs away.
+- **`experiments/LiveryStickers.*` (Sponsors):** Three "Logo" stickers fly in and press onto an aircraft. ⚠️ This implies sponsor logos go on the aircraft; confirm with the team before real use.
+- **Removing:** Each is one line plus an import at the end of its page.
+- **Scroll ranges:** Tuned so each reaches 1 on short pages; measured at 1440.
+- **sloplint:** It flags "2 scroll patterns on one page" for Team (hangar door + checklist), against its budget of one per page. Accepted while these are experiments; pick one before launch.
+
 ### 2026-12-10 — EXPERIMENTS: hangar door and pre-flight checklist (removable)
 
 - **`experiments/useScrollProgress.ts`:** A shared helper, also used by TeamAssembly. It writes scroll progress 0..1 into `--p`. Reduced motion sets 1 immediately.

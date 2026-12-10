@@ -1,0 +1,14 @@
+/* EXPERIMENT styles for LiveryStickers.tsx. Sticker k flies in during its own third of --p and presses on with a small squash. */
+.stage { --p: 0; padding-block: var(--space-12); border-block: 1px solid var(--color-line-strong); overflow: hidden; }
+.svg { inline-size: 100%; block-size: auto; overflow: visible; }
+.body { fill: var(--color-text); }
+.sticker {
+  --t: clamp(0, calc(var(--p) * 3.2 - var(--k) * 0.9), 1);
+  transform-box: view-box; transform-origin: var(--cx) var(--cy);
+  transform:
+    translate(calc(var(--dx) * (1 - var(--t)) * 1px), calc(var(--dy) * (1 - var(--t)) * 1px))
+    rotate(calc(var(--r) * (1 - var(--t)) * 1deg))
+    scale(calc(1 + (1 - var(--t)) * 0.25));
+}
+.label { fill: var(--color-bg); stroke: var(--color-signal); stroke-width: 2; }
+.text { fill: var(--color-text); font-family: var(--font-display); font-weight: 800; font-size: 16px; text-anchor: middle; }

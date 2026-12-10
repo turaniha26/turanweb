@@ -148,6 +148,9 @@ Run with Node 24 directly (TypeScript type stripping, no build step).
 | `experiments/TeamAssembly.*` | **Experiment, removable:** department parts assemble into a UAV on scroll (Home team section) | 🌐 Home |
 | `experiments/HangarDoor.*` | **Experiment, removable:** roller hangar door over the team photo, opens on scroll | 🌐 Team |
 | `experiments/PreflightChecklist.*` | **Experiment, removable:** pre-flight checklist ticked per department on scroll | 🌐 Team |
+| `experiments/BlueprintDraw.*` | **Experiment, removable:** UAV drawing draws itself on scroll | 🌐 Projects |
+| `experiments/Takeoff.*` | **Experiment, removable:** runway take-off on scroll | 🌐 History |
+| `experiments/LiveryStickers.*` | **Experiment, removable:** logo stickers stick onto an aircraft | 🌐 Sponsors |
 | `experiments/useScrollProgress.ts` | Scroll progress helper for the experiments | 🌐 |
 | `components/LangToggle.*` | TR/EN switch with sliding thumb | 🌐 Header |
 | `components/PagePlan.*` | Temporary "page plan" block of Slot boxes | 🌐 Inner pages (temporary) |

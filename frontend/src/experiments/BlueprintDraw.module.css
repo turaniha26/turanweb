@@ -1,0 +1,12 @@
+/* EXPERIMENT styles for BlueprintDraw.tsx. Line k draws between --p = k/n and (k+1)/n. */
+.sheet { --p: 0; padding-block: var(--space-12); border-block: 1px solid var(--color-line-strong); }
+.svg { inline-size: 100%; block-size: auto; }
+.line, .dim, .axis {
+  --t: clamp(0, calc(var(--p) * var(--n) - var(--k)), 1);
+  fill: none; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--t));
+}
+.line { stroke: var(--color-text); stroke-width: 2.5; }
+.dim { stroke: var(--color-signal-text); stroke-width: 1.5; }
+.axis { stroke: var(--color-text-muted); stroke-width: 1; }
+.label { fill: var(--color-signal-text); font-family: var(--font-body); font-size: 14px; opacity: clamp(0, calc(var(--p) * 8 - 7), 1); }
+.stamp { margin: var(--space-4) 0 0; font-size: var(--text-sm); color: var(--color-text-muted); opacity: clamp(0, calc(var(--p) * 8 - 7), 1); }

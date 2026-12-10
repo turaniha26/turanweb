@@ -6,6 +6,7 @@ import { useLocalized } from '../lib/i18n/useLocalized';
 import { PagePlan } from '../components/PagePlan';
 import { useDocumentMeta } from '../lib/seo/useDocumentMeta';
 import { useBi } from '../lib/i18n/useBi';
+import { Takeoff } from '../experiments/Takeoff';
 
 export default function History() {
   const b = useBi();
@@ -37,6 +38,7 @@ export default function History() {
         { kind: 'text', label: b('Tablo: yarışma sonuçları (yıl · yarışma · derece · resmi liste)', 'Table: competition results (year · competition · placement · official list)') },
       ]}
       />
+      <Takeoff />{/* EXPERIMENT: delete this line and its import to remove */}
     </>
   );
 }
