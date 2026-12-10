@@ -1,5 +1,6 @@
 // EXPERIMENT (removable): five department parts fly in as you scroll and snap into one UAV. Delete this folder and its one line in Home.tsx to remove it.
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
+import { useScrollProgress } from './useScrollProgress';
 import { useLang } from '../app/paths';
 import styles from './TeamAssembly.module.css';
 
@@ -17,26 +18,7 @@ const PARTS = [
 export function TeamAssembly() {
   const ref = useRef<HTMLDivElement>(null);
   const lang = useLang();
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.style.setProperty('--p', '1'); el.dataset.done = 'true'; return; }
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const b = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      // 0 when the box enters at the bottom, 1 when its centre reaches 45% of the screen height
-      const p = Math.min(1, Math.max(0, (vh - b.top) / (vh * 0.55 + b.height / 2)));
-      el.style.setProperty('--p', p.toFixed(3));
-      el.dataset.done = String(p >= 0.999);
-    };
-    const on = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', on, { passive: true });
-    window.addEventListener('resize', on);
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(frame); };
-  }, []);
+  useScrollProgress(ref, 0.55);
   const b = (tr: string, en: string) => (lang === 'en' ? en : tr);
   return (
     <div ref={ref} className={styles.stage} data-done="false">

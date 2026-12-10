@@ -7,6 +7,8 @@ import { useBi } from '../lib/i18n/useBi';
 import { useLocalized } from '../lib/i18n/useLocalized';
 import { useDocumentMeta } from '../lib/seo/useDocumentMeta';
 import styles from './Team.module.css';
+import { HangarDoor } from '../experiments/HangarDoor';
+import { PreflightChecklist } from '../experiments/PreflightChecklist';
 
 // TODO(content): exact member counts per department come from content/team/index.json (field "department").
 const PLACEHOLDER_MEMBERS = 8;
@@ -48,7 +50,10 @@ export default function Team() {
 
       {/* TODO(content): replace the plan below with real members */}
       <div className={styles.hero}>
-        <Slot kind="image" label={b('Toplu ekip fotoğrafı (tüm 40 kişi)', 'Full team photo (all 40)')} ratio="21 / 9" />
+        {/* EXPERIMENT: HangarDoor wraps the photo; to remove, keep only the Slot */}
+        <HangarDoor word={b('Ekip', 'Team')}>
+          <Slot kind="image" label={b('Toplu ekip fotoğrafı (tüm 40 kişi)', 'Full team photo (all 40)')} ratio="21 / 9" />
+        </HangarDoor>
       </div>
 
       <section className={styles.leads} aria-labelledby="leads-title">
@@ -59,6 +64,7 @@ export default function Team() {
           <Slot kind="text" label={b('Takımın nasıl çalıştığı (2–3 cümle)', 'How the team works (2–3 sentences)')} />
         </div>
       </section>
+      <PreflightChecklist />{/* EXPERIMENT: delete this line to remove */}
 
       <nav className={styles.index} aria-label={b('Departmanlar', 'Departments')}>
         {departments.map((d) => (

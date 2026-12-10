@@ -146,6 +146,9 @@ Run with Node 24 directly (TypeScript type stripping, no build step).
 | `components/SectionIndex.*` | "On this page" list in the left margin on screens ≥ 100rem; marks the current section, hidden over the hero | 🌐 Home |
 | `components/MarginLinks.*` | Right-margin twin of SectionIndex: Instagram, Sponsor ol, Başa dön (screens ≥ 100rem) | 🌐 Home |
 | `experiments/TeamAssembly.*` | **Experiment, removable:** department parts assemble into a UAV on scroll (Home team section) | 🌐 Home |
+| `experiments/HangarDoor.*` | **Experiment, removable:** roller hangar door over the team photo, opens on scroll | 🌐 Team |
+| `experiments/PreflightChecklist.*` | **Experiment, removable:** pre-flight checklist ticked per department on scroll | 🌐 Team |
+| `experiments/useScrollProgress.ts` | Scroll progress helper for the experiments | 🌐 |
 | `components/LangToggle.*` | TR/EN switch with sliding thumb | 🌐 Header |
 | `components/PagePlan.*` | Temporary "page plan" block of Slot boxes | 🌐 Inner pages (temporary) |
 | `components/Slot.*` | Temporary labelled box (VİDEO / GÖRSEL / METİN) marking where content goes; removed as content arrives | 🌐 Home (temporary) |
