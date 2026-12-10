@@ -1,19 +1,21 @@
-/* EXPERIMENT styles for HangarDoor.tsx. Each slat folds up (scaleY) after the one below it, driven by --p. */
-.frame { --p: 0; position: relative; overflow: hidden; }
-.door { position: absolute; inset: 0; display: grid; grid-template-rows: repeat(9, 1fr); pointer-events: none; }
-.slat {
-  /* local progress of this slat: starts after the slats below have begun */
-  --t: clamp(0, calc(var(--p) * 1.8 - var(--i) / var(--n)), 1);
-  position: relative; overflow: hidden; background: var(--color-text);
-  border-block-end: 2px solid var(--color-bg);
-  transform-origin: top; transform: scaleY(calc(1 - var(--t)));
+/* EXPERIMENT styles for HangarDoor.tsx. The runway adds scroll length; the photo is sticky inside it while the curtain slides up (--p) into the drum at the top. */
+.runway { --p: 0; }
+/* Scroll length after the photo. A real block, not padding: sticky can only travel inside the content box */
+.runway::after { content: ''; display: block; block-size: 80svh; }
+.runway[data-reduced='true']::after { display: none; }
+.pin { position: sticky; top: 12svh; overflow: hidden; }
+.door { position: absolute; inset: 0; pointer-events: none; }
+/* The whole curtain rises: the top slat disappears into the drum first, like a real roller door */
+.curtain {
+  position: absolute; inset: 0; display: grid; grid-template-rows: repeat(9, 1fr);
+  transform: translateY(calc(var(--p) * -100%));
 }
+.slat { background: var(--color-text); border-block-end: 2px solid var(--color-bg); }
 .word {
-  position: absolute; inset-inline: 0;
-  /* the word is painted across the whole door: shift it up by this slat's row */
-  inset-block-start: calc(var(--row) * -100%); block-size: calc(var(--n) * 100%);
-  display: grid; place-items: center;
+  position: absolute; inset: 0; display: grid; place-items: center;
   color: var(--color-bg); font-family: var(--font-display); font-weight: 800; font-stretch: var(--display-stretch);
   font-size: clamp(4rem, 18vw, 14rem); line-height: 1; text-transform: uppercase;
 }
-.frame[data-done='true'] .door { visibility: hidden; }
+/* Drum housing: a solid bar along the top edge the curtain rolls into */
+.drum { position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 0.75rem; background: var(--color-text); }
+.runway[data-done='true'] .door { visibility: hidden; }

@@ -319,7 +319,8 @@ Each change to the system's infrastructure is recorded here (newest first).
 ### 2026-12-10 — EXPERIMENTS: hangar door and pre-flight checklist (removable)
 
 - **`experiments/useScrollProgress.ts`:** A shared helper, also used by TeamAssembly. It writes scroll progress 0..1 into `--p`. Reduced motion sets 1 immediately.
-- **`experiments/HangarDoor.*` (Team page):** A roller door of 9 slats with "EKİP" painted across it covers the team photo. As you scroll, the slats fold up one by one from the bottom. Its `fromLoad` mode starts it closed even though it is on screen when the page loads.
+- **`experiments/HangarDoor.*` (Team page):** A roller door with "EKİP" painted across it covers the team photo. The photo is pinned (sticky, top 12svh) over an 80svh scroll runway while the whole curtain slides up into a drum bar at the top, so the top slat goes in first. The door is fully up at 95 % of the runway, then the page scrolls on.
+  - **Note:** The runway is a real `::after` block, not padding; sticky travels only inside the content box.
   - To remove: unwrap the `Slot` in `Team.tsx`.
 - **`experiments/PreflightChecklist.*` (Team page, after Yönetim):** Five generic pre-flight items, one per department. They tick in order with scroll, then "Kalkışa hazır." appears. No club facts are used.
   - To remove: delete its line in `Team.tsx`.
