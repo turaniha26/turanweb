@@ -316,6 +316,16 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-13 — Sponsors: LiveryStickers experiment removed
+
+- **What:** Deleted the aircraft-with-logo-stickers scroll animation from the Sponsors page.
+  - Removed the import and the single line in `Sponsors.tsx`.
+  - Deleted `frontend/src/experiments/LiveryStickers.tsx` and its CSS module (used nowhere else).
+  - Removed its row from `REPO-MAP.md`.
+- **Why:** Requested by the team; the stickers also implied sponsor logos go on the aircraft, which was never confirmed.
+- **Not touched:** `useScrollProgress.ts` (shared with the other experiments) and the remaining experiments.
+- **Note:** The old log entries about LiveryStickers above are kept as history.
+
 ### 2026-12-10 — Prerendering (ROADMAP 4.1, first part)
 
 - **What:** The build now writes ready-made HTML for all 10 public pages (5 × TR/EN).
