@@ -316,6 +316,16 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-14 — Home: first aircraft photos
+
+- **What:** The three image `Slot`s in the Home "Hava araçları / Aircraft" section are now real photos sent by the team.
+  - Files: `frontend/public/images/projects/fixed-wing.avif`, `quadcopter.avif`, `high-wing.avif`.
+  - Cropped to 4:3 (the slot ratio; also removes the rounded screenshot corners) and saved as AVIF: 1180×885 (46 kB), 1188×891 (69 kB), 336×252 (5 kB). All under the 400 kB project-photo limit in `README.md`.
+  - `<img>` with `width`/`height` (no layout shift), `loading="lazy"`, TR/EN alt text that only describes what the photo shows. New `.catalogPhoto` rule in `Home.module.css`.
+- **Not done (no source yet):** names, year/competition and specs stay as `Slot`/"—" (H9, H44). File names are neutral and can be renamed to the project slug once names exist (`CONVENTIONS.md`).
+- **Known gap:** the high-wing photo arrived at only 348×360 px, so it looks soft on wide screens; a larger original should replace it.
+- **Checks:** `npm run check` passes; the prerendered TR and EN home pages contain the three images.
+
 ### 2026-12-13 — Sponsors: LiveryStickers experiment removed
 
 - **What:** Deleted the aircraft-with-logo-stickers scroll animation from the Sponsors page.

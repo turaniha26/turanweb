@@ -12,7 +12,12 @@ import styles from './Home.module.css';
 import { useBi } from '../lib/i18n/useBi';
 
 // TODO(content): replace every <Slot> with real content from the team. No invented numbers, names or results.
-const AIRCRAFT = ['1', '2', '3'];
+// Aircraft photos sent by the team (2026-12-14). Names, years and specs are still to come, so the alt text only describes what the photo shows.
+const AIRCRAFT = [
+  { n: '1', src: '/images/projects/fixed-wing.avif', width: 1180, height: 885, altTr: 'Beyaz gövdeli, kanat uçları turuncu sabit kanatlı İHA, ofis sandalyesinin üzerinde', altEn: 'White fixed-wing UAV with orange wingtips, resting on an office chair' },
+  { n: '2', src: '/images/projects/quadcopter.avif', width: 1188, height: 891, altTr: 'Turuncu gövdeli, yeşil pervaneli, CubePilot uçuş kontrolcülü dört rotorlu İHA, masanın üzerinde', altEn: 'Orange-framed quadcopter with green propellers and a CubePilot flight controller, on a table' },
+  { n: '3', src: '/images/projects/high-wing.avif', width: 336, height: 252, altTr: 'Beyaz-lacivert, yüksek kanatlı küçük model uçak, karo zeminde', altEn: 'Small white and navy high-wing model aeroplane on a tiled floor' },
+];
 // No "join the team" action: members are selected by the club, there is no open application.
 
 export default function Home() {
@@ -92,9 +97,9 @@ export default function Home() {
       <section id="aircraft" className={styles.catalog} aria-labelledby="aircraft-title">
         <h2 id="aircraft-title" className={styles.sectionTitle}>{b('Hava araçları', 'Aircraft')}</h2>
         <ol className={styles.catalogList}>
-          {AIRCRAFT.map((n) => (
+          {AIRCRAFT.map(({ n, src, width, height, altTr, altEn }) => (
             <li key={n} className={styles.catalogRow}>
-              <Slot kind="image" label={b(`İHA ${n} fotoğrafı`, `UAV ${n} photo`)} ratio="4 / 3" />
+              <img className={styles.catalogPhoto} src={src} width={width} height={height} alt={b(altTr, altEn)} loading="lazy" decoding="async" />
               <div className={styles.catalogText}>
                 <Slot kind="text" label={b(`İHA ${n}: ad + yarışma / yıl`, `UAV ${n}: name + competition / year`)} />
                 <dl className={styles.specs}>
