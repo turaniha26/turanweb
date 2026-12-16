@@ -10,7 +10,7 @@ Sitedeki her gri "yer tutucu" kutunun yerine gelecek dosyalar. Dosya adları `do
 | Tam ekran uçuş videosu | 16:9 | `frontend/public/media/hero/hero.webm` + `hero.mp4` | Sessiz, döngülü; video ve kapak toplam ≤ 2 MB |
 | Video kapak resmi | 16:9 | `media/hero/hero-poster.avif` | Videonun ilk karesi |
 | Atölyede ekip | 3:2 | `images/team/atolye.avif` | "Biz kimiz" bölümü |
-| İHA fotoğrafları (her uçak için 1) | 4:3 | `images/projects/<slug>.avif` | Projeler sayfasıyla aynı dosya |
+| İHA fotoğrafları (her uçak için 1) | 4:3 | `images/projects/<slug>.avif` | ✅ 3 tane eklendi: `fixed-wing`, `high-wing`, `quadcopter`. Yeni uçak olursa ekle |
 | Departman sorumluları (5 kişi) | 4:5 | `images/team/<ad-soyad>.avif` | Ekip sayfasıyla aynı dosya |
 | Sponsor logoları | serbest | `images/sponsors/<id>.svg` | Sponsor varsa |
 
