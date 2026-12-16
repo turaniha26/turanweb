@@ -37,7 +37,8 @@ Start at `docs/README.md`. Naming rules: `docs/system/CONVENTIONS.md`.
 | **`docs/project/`** | *Planning and people* | |
 | `docs/project/ROADMAP.md` | Week-by-week plan, integration points, done criteria | 📄 |
 | `docs/project/RESEARCH-SCHOOL-AND-TEAM.md` | Public facts about the school and team with sources and reliability | 📄 Input for H11/H12 copy |
-| `docs/project/HUMAN-TASKS.md` | Tasks only people can do (H1…H41) | 📄 |
+| `docs/project/HUMAN-TASKS.md` | Tasks only people can do (H1…H46) | 📄 |
+| `docs/project/GEREKEN-GORSELLER.md` | Every photo, video and logo the site still needs, with ratio, folder and file name (Turkish) | 📄 |
 | **`docs/system/`** | *How the system is built* | |
 | `docs/system/ARCHITECTURE.md` | **Binding** system design and implementation log (§ 14) | 📄 Source of truth for technical changes |
 | `docs/system/REPO-MAP.md` | This file | 📄 |
