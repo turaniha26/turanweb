@@ -120,7 +120,6 @@ Her kod dosyasının ilk satırında ne işe yaradığını anlatan bir açıkla
 | `app/App.tsx` | Her şeyi birbirine bağlayan ana parça |
 | `pages/` | Her sayfa için bir dosya: `Home` (ana sayfa), `Projects` (projeler), `ProjectDetail` (tek proje), `Team` (ekip), `History` (geçmiş), `Sponsors` (sponsorlar), `NotFound` (sayfa bulunamadı) |
 | `components/` | Birçok sayfada kullanılan küçük parçalar |
-| `experiments/` | **Deneysel animasyonlar**: uçak birleştirme (ana sayfa), hangar kapısı (Ekip), teknik çizim (Projeler), kalkış (Geçmiş), logo etiketleri (Sponsorlar). Her biri silinebilir; nasıl silineceği `docs/system/ARCHITECTURE.md` § 14'te yazıyor |
 | `features/` | Ana sayfadaki büyük bölümler (video, proje ızgarası). 2. haftada dolacak |
 | `lib/data/` | İçeriği `content/` klasöründen (ileride sunucudan) alan kod |
 | `lib/i18n/` | Türkçe/İngilizce çeviri sistemi |

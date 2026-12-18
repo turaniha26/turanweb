@@ -8,7 +8,6 @@ import { useLocalized } from '../lib/i18n/useLocalized';
 import { PagePlan } from '../components/PagePlan';
 import { useDocumentMeta } from '../lib/seo/useDocumentMeta';
 import { useBi } from '../lib/i18n/useBi';
-import { BlueprintDraw } from '../experiments/BlueprintDraw';
 
 export default function Projects() {
   const b = useBi();
@@ -40,7 +39,6 @@ export default function Projects() {
         { kind: 'text', label: b('Filtre: duruma göre süzme (içerik 4+ proje olunca)', 'Filter: by status (once there are 4+ projects)'), wide: true },
       ]}
       />
-      <BlueprintDraw />{/* EXPERIMENT: delete this line and its import to remove */}
     </>
   );
 }

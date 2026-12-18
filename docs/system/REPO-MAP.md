@@ -14,6 +14,7 @@ Legend for **Affects**: 🌐 the live site · 🧪 CI result · 📦 the build o
 | `package-lock.json` | Exact dependency versions | 🧪 📦 `npm ci` in CI; commit it with every dependency change |
 | `.nvmrc` | Node 24 | 🧪 CI uses this version |
 | `design/README.md`, `scripts/README.md`, `frontend/README.md`, `packages/shared/README.md` | Short folder introductions | 📄 |
+| `design/archive/experiments/` | Archived scroll animations, not in the build (removed from the site 2026-12-18); README explains how to restore | 📄 |
 | `.gitignore` | Ignores `node_modules`, `dist`, `.env*` (except the examples), `INSPIRATION.md`, `.lighthouseci/` | 🔒 What can leak into the public repo |
 | `lighthouserc.json` | Lighthouse CI: 3 runs; accessibility ≥ 0.95 blocking; performance ≥ 0.90 warning; Chrome flags | 🧪 CI pass/fail |
 | `README.md` | Front door, in Turkish: 🧭 one-click upload/edit links to the work branch, coloured folder map, content examples, rules; developer section collapsed. Root, so GitHub shows it | 📄 Links break if folders move |
@@ -148,11 +149,6 @@ Run with Node 24 directly (TypeScript type stripping, no build step).
 | `components/FlightPath.*` | Faint dashed route + plane that follows it on scroll (home background) | 🌐 Home |
 | `components/SectionIndex.*` | "On this page" list in the left margin on screens ≥ 100rem; marks the current section, hidden over the hero | 🌐 Home |
 | `components/MarginLinks.*` | Right-margin twin of SectionIndex: Instagram, Sponsor ol, Başa dön (screens ≥ 100rem) | 🌐 Home |
-| `experiments/TeamAssembly.*` | **Experiment, removable:** department parts assemble into a UAV on scroll (Home team section) | 🌐 Home |
-| `experiments/HangarDoor.*` | **Experiment, removable:** roller hangar door over the team photo, opens on scroll | 🌐 Team |
-| `experiments/BlueprintDraw.*` | **Experiment, removable:** UAV drawing draws itself on scroll | 🌐 Projects |
-| `experiments/Takeoff.*` | **Experiment, removable:** runway take-off on scroll | 🌐 History |
-| `experiments/useScrollProgress.ts` | Scroll progress helper for the experiments | 🌐 |
 | `components/LangToggle.*` | TR/EN switch with sliding thumb | 🌐 Header |
 | `components/PagePlan.*` | Temporary "page plan" block of Slot boxes | 🌐 Inner pages (temporary) |
 | `components/Slot.*` | Temporary labelled box (VİDEO / GÖRSEL / METİN) marking where content goes; removed as content arrives | 🌐 Home (temporary) |
