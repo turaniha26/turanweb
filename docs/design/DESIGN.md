@@ -80,8 +80,5 @@ Aircraft checklist (with the nose pointing right):
 
 ## Motion
 
-One signature motion: **flight path**. Below the hero, a faint dashed S-curve route runs down the page behind the content (`FlightPath.tsx`). A small, faint plane silhouette follows it as the visitor scrolls, nose along the route.
-- Opacity is about 0.15: it should be felt, not noticed.
-- Nothing moves without scrolling, and nothing loops.
-- Under reduced motion the plane stays parked at the start.
+No background motion. The flight-path plane (a faint dashed route with a plane following it on scroll) was removed on 2026-12-18 with the scroll experiments; it is archived in `design/archive/experiments/`.
 - The earlier "scan-in" reveal was removed (2026-12-08). Add no other motion without a stated purpose.

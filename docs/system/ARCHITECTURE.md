@@ -321,6 +321,7 @@ Each change to the system's infrastructure is recorded here (newest first).
 - **Why:** the team's feedback on the animations was not positive.
 - **What:** TeamAssembly (Home), HangarDoor (Team), BlueprintDraw (Projects) and Takeoff (History) are no longer rendered. Their files moved from `frontend/src/experiments/` to `design/archive/experiments/` (outside the build; README there explains how to bring one back). The Team photo is a plain Slot again; the page-freeze CSS is gone with it.
 - **Check:** `npm run check` passes; prerender wrote 10 pages.
+- **Same day:** the grey background plane (`components/FlightPath.*`, Home) was removed too and archived next to the experiments.
 
 ### 2026-12-14 — Home: first aircraft photos
 

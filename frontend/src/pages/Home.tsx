@@ -3,7 +3,6 @@ import { Link } from 'react-router';
 import { LINKS } from '../app/links';
 import { localizedPath, useLang } from '../app/paths';
 import { useDocumentMeta } from '../lib/seo/useDocumentMeta';
-import { FlightPath } from '../components/FlightPath';
 import { Slot } from '../components/Slot';
 import { SectionIndex } from '../components/SectionIndex';
 import { MarginLinks } from '../components/MarginLinks';
@@ -74,7 +73,6 @@ export default function Home() {
       </section>
 
       <div className={styles.flight}>
-        <FlightPath />
       {/* About: one large statement, a narrow aside, a photo that breaks the column */}
       <section id="about" className={styles.about} aria-labelledby="about-title">
         <h2 id="about-title" className={styles.sectionTitle}>{b('Biz kimiz', 'Who we are')}</h2>
