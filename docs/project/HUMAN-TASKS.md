@@ -71,7 +71,7 @@ Do these in this order; each one needs the previous one.
 | 24 | H44 | Real aircraft dimensions | Mechanics department → R1/R2 | Wingspan, length and tail span for the Projects drawing (now "—"), with the aircraft's name |❌ 2026-12-19: dropped by the team |
 | 25 | H45 | Check the two live texts | R4 | The Home intro sentence and the "Biz kimiz" text are filled from verified facts (`RESEARCH-SCHOOL-AND-TEAM.md`); R4 confirms the wording with the club | ⬜ |
 | 26 | H46 | Ask the school to fix the club's name | R1 or the advisor teacher | The school site's map lists "Demiröz İHA Kulübü"; the club's name is Turan Havacılık ve Bilişim Kulübü (Turan İHA) |❌ 2026-12-19: dropped by the team |
-| 27 | H47 | Login and account storage | R1 (Özgür) | Set up sign-in and where account details are kept safely (phase 2 panel; see `docs/system/ARCHITECTURE.md`). No secrets in the repo | ⬜ |
+| 27 | H47 | Login and account storage | R1 (Özgür) | Phase 2, needs the VPS (H23) first. Set up sign-in and safe storage of account details, then create the first admin account on the server with the seed script (was H26); invites to others go out from the panel after that. No secrets in the repo | ⬜ after H23 |
 | 28 | H48 | Collect the needed images | R3 (Şevval) | Every photo, video and logo in `docs/project/GEREKEN-GORSELLER.md`, with permissions | ⬜ |
 
 ## 🟢 P3: Later (phase 2 or optional)
@@ -81,7 +81,7 @@ Do these in this order; each one needs the previous one.
 | 29 | H16 | Sponsors (when the time comes) | R4 gathers → R1/R2 enter | `content/sponsors/index.json` + logos in `frontend/public/images/sponsors/`. **Written permission** from each sponsor to show the logo | ⬜ |
 | 30 | H23 | VPS access | R1 | SSH key for the deploy user; Docker and nginx on the server | ⏸ on hold 2026-12-09: VPS to be discussed by the team; decisions K1–K10 in `docs/guide/GOREV-H23-FAZ2-ALTYAPI.md` |
 | 31 | H24 | Planka details | R1 | Address known: `https://planka.turanteam.tr`. Still needed: version, board IDs, list → status mapping. The API token goes **only** into the VPS `.env`, never into the repo or a chat | ⬜ |
-| 32 | H26 | First admin account | R1 | Created on the server with the seed script; invites are sent from the panel after that | ⬜ after H23 |
+| 32 | H26 | First admin account | R1 | Merged into H47 (the admin account is created as part of the login setup) | ❌ 2026-12-19: merged into H47 |
 | 33 | H25 | DNS cut-over | R1 (Cloudflare) | Apex `turanteam.tr` → VPS IP; `preview.` stays on Pages as staging | ⬜ last step of phase 2 |
 | 34 | H6 | Install the Claude GitHub App (optional) | R1 (repo admin) | `/install-github-app` failed with "Couldn't access repository". Install the app from GitHub as the repo admin and follow the claude-code-action manual setup guide (`docs/setup.md` in that repo) | ⬜ optional |
 | 35 | H29 | Choose the final fonts | R3 (Şevval) | Interim since 2026-12-10: Archivo + IBM Plex Sans + IBM Plex Mono. Avoid fonts on AI-default lists (Inter, Geist, Space Grotesk, JetBrains Mono; see `docs/design/AI-PATTERNS-TO-AVOID.md` § 8). Current fonts (Space Grotesk, IBM Plex Sans, JetBrains Mono) are temporary. Send the font names (and licence: must be free for web, e.g. OFL). Claude swaps them in `frontend/src/styles/global.css` and `tokens.css` (`--font-*`); nothing else changes | ⬜ later |
