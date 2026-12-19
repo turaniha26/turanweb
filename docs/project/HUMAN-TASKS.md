@@ -71,13 +71,13 @@ Do these in this order; each one needs the previous one.
 | 24 | H44 | Real aircraft dimensions | Mechanics department → R1/R2 | Wingspan, length and tail span for the Projects drawing (now "—"), with the aircraft's name |❌ 2026-12-19: dropped by the team |
 | 25 | H45 | Check the two live texts | R4 | The Home intro sentence and the "Biz kimiz" text are filled from verified facts (`RESEARCH-SCHOOL-AND-TEAM.md`); R4 confirms the wording with the club | ⬜ |
 | 26 | H46 | Ask the school to fix the club's name | R1 or the advisor teacher | The school site's map lists "Demiröz İHA Kulübü"; the club's name is Turan Havacılık ve Bilişim Kulübü (Turan İHA) |❌ 2026-12-19: dropped by the team |
-| 27 | H47 | Login and account storage | R1 (Özgür) | Phase 2, needs the VPS (H23) first. Set up sign-in and safe storage of account details, then create the first admin account on the server with the seed script (was H26); invites to others go out from the panel after that. No secrets in the repo | ⬜ after H23 |
-| 28 | H48 | Collect the needed images | R3 (Şevval) | Every photo, video and logo in `docs/project/GEREKEN-GORSELLER.md`, with permissions | ⬜ |
+| 27 | H48 | Collect the needed images | R3 (Şevval) | Every photo, video and logo in `docs/project/GEREKEN-GORSELLER.md`, with permissions | ⬜ |
 
 ## 🟢 P3: Later (phase 2 or optional)
 
 | Order | # | Task | Owner | Notes | Status |
 |---|---|---|---|---|---|
+| 28 | H47 | Login and account storage | R1 (Özgür) — phase 2 | Phase 2, needs the VPS (H23) first. Set up sign-in and safe storage of account details, then create the first admin account on the server with the seed script (was H26); invites to others go out from the panel after that. No secrets in the repo | ⬜ after H23 |
 | 29 | H16 | Sponsors (when the time comes) | R4 gathers → R1/R2 enter | `content/sponsors/index.json` + logos in `frontend/public/images/sponsors/`. **Written permission** from each sponsor to show the logo | ⬜ |
 | 30 | H23 | VPS access | R1 | SSH key for the deploy user; Docker and nginx on the server | ⏸ on hold 2026-12-09: VPS to be discussed by the team; decisions K1–K10 in `docs/guide/GOREV-H23-FAZ2-ALTYAPI.md` |
 | 31 | H24 | Planka details | R1 | Address known: `https://planka.turanteam.tr`. Still needed: version, board IDs, list → status mapping. The API token goes **only** into the VPS `.env`, never into the repo or a chat | ⬜ |
