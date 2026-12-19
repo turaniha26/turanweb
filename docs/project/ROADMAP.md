@@ -102,7 +102,6 @@ Tools (see `docs/system/ARCHITECTURE.md` § 11): `brutalist-industrial` pack for
 | 3.8 Sponsorship page + PDF | `pages/Sponsors.tsx`, `public/files/` | Claude + H31 | Tiers, "why support us" (real outcomes only), download link, contact |
 | 3.9 News / blog | New `content/news/` + `newsPost` schema in `packages/shared`, `pages/News.tsx`, `NewsPost.tsx`, sitemap | Claude + H35 | List + detail pages in TR/EN; dates; category tags |
 | 3.10 Countdown (⏸ shelved 2026-12-09: no competition planned) | Small component on Home, data in `content/meta` | Claude + H33 | Shows the next competition; hides itself after the date |
-| 3.11 Press (optional) | `content/press/` list on History or Sponsors | Claude + H34 | Each item links to the source |
 
 ## Week 4 — quality gates and launch
 
