@@ -59,47 +59,49 @@ Do these in this order; each one needs the previous one.
 
 | Order | # | Task | Owner | Notes | Status |
 |---|---|---|---|---|---|
-| 15 | H17 | Approve the design direction | Whole team | Review the hero and home on the preview; give feedback once, in writing | ⬜ |
-| 16 | H14 | Flight videos on YouTube | R4 finds videos → R1/R2 upload | R4 picks the flight videos; R1/R2 upload them to the club's YouTube account and add the link to `links.youtube` | ⬜ |
+| 15 | H17 | Approve the design direction | Whole team | Review the hero and home on the preview; give feedback once, in writing |❌ 2026-12-19: dropped by the team |
+| 16 | H14 | Flight videos on YouTube | R4 finds videos → R1/R2 upload | R4 picks the flight videos; R1/R2 upload them to the club's YouTube account and add the link to `links.youtube` |❌ 2026-12-19: dropped by the team |
 | 17 | H19 | Three facts check | R4 | Every page has ≥ 3 sourced facts; no invented numbers | ⬜ |
 | 18 | H18 | Proofread TR and EN | R4 + a teacher | Spelling, Turkish characters, names, titles | ⬜ |
 | 19 | H20a | Re-run the checks in `docs/guide/TEST-RAPORU.md` § 7 on the live address | R1 + one apprentice | Compare with the report; tell Claude about any difference | ⬜ after H4 |
 | 20 | H20 | Test on real phones | Whole team | Android + iPhone, slow connection, rotation | ⬜ |
 | 21 | H21 | Choose the release branch | R1 + team | Decided 2026-12-10: `main` deploys the preview on every push. In phase 2 the live site (`turanteam.tr`) will also deploy from `main` unless the team decides otherwise | ✅ 2026-12-10 |
 | 22 | H42 | Decide which experiments stay | Whole team | Look at the five scroll animations on the preview: aircraft assembly (Home), hangar door (Team), blueprint (Projects), take-off (History), logo stickers (Sponsors). Say which to keep; Claude removes the rest (`frontend/src/experiments/`) | ✅ 2026-12-18: none kept; archived in `design/archive/experiments/` |
-| 23 | H43 | Confirm the logo-sticker idea | R1 + whoever handles sponsors | The Sponsors animation suggests that sponsor logos go on the aircraft. Confirm that this is true, or have it changed or removed | ⬜ |
-| 24 | H44 | Real aircraft dimensions | Mechanics department → R1/R2 | Wingspan, length and tail span for the Projects drawing (now "—"), with the aircraft's name | ⬜ |
+| 23 | H43 | Confirm the logo-sticker idea | R1 + whoever handles sponsors | The Sponsors animation suggests that sponsor logos go on the aircraft. Confirm that this is true, or have it changed or removed |❌ 2026-12-19: dropped by the team |
+| 24 | H44 | Real aircraft dimensions | Mechanics department → R1/R2 | Wingspan, length and tail span for the Projects drawing (now "—"), with the aircraft's name |❌ 2026-12-19: dropped by the team |
 | 25 | H45 | Check the two live texts | R4 | The Home intro sentence and the "Biz kimiz" text are filled from verified facts (`RESEARCH-SCHOOL-AND-TEAM.md`); R4 confirms the wording with the club | ⬜ |
-| 26 | H46 | Ask the school to fix the club's name | R1 or the advisor teacher | The school site's map lists "Demiröz İHA Kulübü"; the club's name is Turan Havacılık ve Bilişim Kulübü (Turan İHA) | ⬜ |
+| 26 | H46 | Ask the school to fix the club's name | R1 or the advisor teacher | The school site's map lists "Demiröz İHA Kulübü"; the club's name is Turan Havacılık ve Bilişim Kulübü (Turan İHA) |❌ 2026-12-19: dropped by the team |
+| 27 | H47 | Login and account storage | R1 (Özgür) | Set up sign-in and where account details are kept safely (phase 2 panel; see `docs/system/ARCHITECTURE.md`). No secrets in the repo | ⬜ |
+| 28 | H48 | Collect the needed images | R3 (Şevval) | Every photo, video and logo in `docs/project/GEREKEN-GORSELLER.md`, with permissions | ⬜ |
 
 ## 🟢 P3: Later (phase 2 or optional)
 
 | Order | # | Task | Owner | Notes | Status |
 |---|---|---|---|---|---|
-| 27 | H16 | Sponsors (when the time comes) | R4 gathers → R1/R2 enter | `content/sponsors/index.json` + logos in `frontend/public/images/sponsors/`. **Written permission** from each sponsor to show the logo | ⬜ |
-| 28 | H23 | VPS access | R1 | SSH key for the deploy user; Docker and nginx on the server | ⏸ on hold 2026-12-09: VPS to be discussed by the team; decisions K1–K10 in `docs/guide/GOREV-H23-FAZ2-ALTYAPI.md` |
-| 29 | H24 | Planka details | R1 | Address known: `https://planka.turanteam.tr`. Still needed: version, board IDs, list → status mapping. The API token goes **only** into the VPS `.env`, never into the repo or a chat | ⬜ |
-| 30 | H26 | First admin account | R1 | Created on the server with the seed script; invites are sent from the panel after that | ⬜ after H23 |
-| 31 | H25 | DNS cut-over | R1 (Cloudflare) | Apex `turanteam.tr` → VPS IP; `preview.` stays on Pages as staging | ⬜ last step of phase 2 |
-| 32 | H6 | Install the Claude GitHub App (optional) | R1 (repo admin) | `/install-github-app` failed with "Couldn't access repository". Install the app from GitHub as the repo admin and follow the claude-code-action manual setup guide (`docs/setup.md` in that repo) | ⬜ optional |
-| 33 | H29 | Choose the final fonts | R3 (Şevval) | Interim since 2026-12-10: Archivo + IBM Plex Sans + IBM Plex Mono. Avoid fonts on AI-default lists (Inter, Geist, Space Grotesk, JetBrains Mono; see `docs/design/AI-PATTERNS-TO-AVOID.md` § 8). Current fonts (Space Grotesk, IBM Plex Sans, JetBrains Mono) are temporary. Send the font names (and licence: must be free for web, e.g. OFL). Claude swaps them in `frontend/src/styles/global.css` and `tokens.css` (`--font-*`); nothing else changes | ⬜ later |
-| 34 | H30 | Team list: ~40 members + alumni | R4 gathers → R1/R2 enter | For each person: name, department (mechanical / electronics / software / design / pr), role, lead yes/no, photo with consent. Alumni: graduation year. Plus the advisor teacher and the team captain. No e-mail or phone | ⬜ |
+| 29 | H16 | Sponsors (when the time comes) | R4 gathers → R1/R2 enter | `content/sponsors/index.json` + logos in `frontend/public/images/sponsors/`. **Written permission** from each sponsor to show the logo | ⬜ |
+| 30 | H23 | VPS access | R1 | SSH key for the deploy user; Docker and nginx on the server | ⏸ on hold 2026-12-09: VPS to be discussed by the team; decisions K1–K10 in `docs/guide/GOREV-H23-FAZ2-ALTYAPI.md` |
+| 31 | H24 | Planka details | R1 | Address known: `https://planka.turanteam.tr`. Still needed: version, board IDs, list → status mapping. The API token goes **only** into the VPS `.env`, never into the repo or a chat | ⬜ |
+| 32 | H26 | First admin account | R1 | Created on the server with the seed script; invites are sent from the panel after that | ⬜ after H23 |
+| 33 | H25 | DNS cut-over | R1 (Cloudflare) | Apex `turanteam.tr` → VPS IP; `preview.` stays on Pages as staging | ⬜ last step of phase 2 |
+| 34 | H6 | Install the Claude GitHub App (optional) | R1 (repo admin) | `/install-github-app` failed with "Couldn't access repository". Install the app from GitHub as the repo admin and follow the claude-code-action manual setup guide (`docs/setup.md` in that repo) | ⬜ optional |
+| 35 | H29 | Choose the final fonts | R3 (Şevval) | Interim since 2026-12-10: Archivo + IBM Plex Sans + IBM Plex Mono. Avoid fonts on AI-default lists (Inter, Geist, Space Grotesk, JetBrains Mono; see `docs/design/AI-PATTERNS-TO-AVOID.md` § 8). Current fonts (Space Grotesk, IBM Plex Sans, JetBrains Mono) are temporary. Send the font names (and licence: must be free for web, e.g. OFL). Claude swaps them in `frontend/src/styles/global.css` and `tokens.css` (`--font-*`); nothing else changes | ⬜ later |
+| 36 | H30 | Team list: ~40 members + alumni | R4 gathers → R1/R2 enter | For each person: name, department (mechanical / electronics / software / design / pr), role, lead yes/no, photo with consent. Alumni: graduation year. Plus the advisor teacher and the team captain. No e-mail or phone | ⬜ |
 
 ### Site additions and member platform (planned 2026-12-08; plan in `docs/project/ROADMAP.md` § Phase 1+ and § Phase 3)
 
 | Order | # | Task | Owner | Notes | Status |
 |---|---|---|---|---|---|
-| 35 | H31 | Sponsorship deck (PDF) | R4 text + R3 design → R1/R2 upload | Who we are, what sponsors get, contact. Put it in `frontend/public/files/sponsorluk-dosyasi.pdf`, under 5 MB | ⬜ |
-| 36 | H32 | Results with sources | R4 gathers → R1/R2 enter | Year, competition, placement and a link to the official results list for each result. Goes into `content/history/` | ⬜ |
-| 37 | H33 | Next competition and date | R1 | Name, date and official link, used for the countdown. Optional | ⏸ shelved 2026-12-09: no competition planned yet |
-| 38 | H34 | Press links | R4 | Links to news articles about the team. Optional | ⬜ optional |
-| 39 | H35 | First news / blog posts | R4 + departments | 2–3 posts to start (competition diary, "how we built it"). Can be adapted from Instagram posts | ⬜ |
-| 40 | H36 | Panel roles and permissions | R1 + advisor | Confirm the role list: admin, advisor, department lead, member, alumni. Decide who approves what | ⬜ before phase 2 |
-| 41 | H37 | KVKK rules for member data | Club advisor | What the member platform may store, for how long, and who sees it. No phone numbers or addresses of minors. Photo consent is recorded per person | ⬜ before phase 2 |
-| 42 | H38 | Choose the first member apps | Team | Recommended first: tasks (Planka), announcements, calendar. Confirm or change the order in ROADMAP § Phase 3 | ⬜ |
-| 43 | H39 | Inventory starting list | Electronics + Mechanical leads | Parts (motors, batteries, boards…): name, quantity, who has it. A spreadsheet is fine; Claude imports it | ⬜ phase 3 |
-| 44 | H40 | Knowledge base starting documents | Department leads | Assembly guides, software setup, competition rules: existing files or notes | ⬜ phase 3 |
-| 45 | H41 | Alumni contact consent | R4 | Which alumni agree to be listed and contacted for mentoring | ⬜ phase 3 |
+| 37 | H31 | Sponsorship deck (PDF) | R4 text + R3 design → R1/R2 upload | Who we are, what sponsors get, contact. Put it in `frontend/public/files/sponsorluk-dosyasi.pdf`, under 5 MB | ⬜ |
+| 38 | H32 | Results with sources | R4 gathers → R1/R2 enter | Year, competition, placement and a link to the official results list for each result. Goes into `content/history/` | ⬜ |
+| 39 | H33 | Next competition and date | R1 | Name, date and official link, used for the countdown. Optional | ⏸ shelved 2026-12-09: no competition planned yet |
+| 40 | H34 | Press links | R4 | Links to news articles about the team. Optional | ⬜ optional |
+| 41 | H35 | First news / blog posts | R4 + departments | 2–3 posts to start (competition diary, "how we built it"). Can be adapted from Instagram posts | ⬜ |
+| 42 | H36 | Panel roles and permissions | R1 + advisor | Confirm the role list: admin, advisor, department lead, member, alumni. Decide who approves what | ⬜ before phase 2 |
+| 43 | H37 | KVKK rules for member data | Club advisor | What the member platform may store, for how long, and who sees it. No phone numbers or addresses of minors. Photo consent is recorded per person | ⬜ before phase 2 |
+| 44 | H38 | Choose the first member apps | Team | Recommended first: tasks (Planka), announcements, calendar. Confirm or change the order in ROADMAP § Phase 3 | ⬜ |
+| 45 | H39 | Inventory starting list | Electronics + Mechanical leads | Parts (motors, batteries, boards…): name, quantity, who has it. A spreadsheet is fine; Claude imports it | ⬜ phase 3 |
+| 46 | H40 | Knowledge base starting documents | Department leads | Assembly guides, software setup, competition rules: existing files or notes | ⬜ phase 3 |
+| 47 | H41 | Alumni contact consent | R4 | Which alumni agree to be listed and contacted for mentoring | ⬜ phase 3 |
 
 ---
 
