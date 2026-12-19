@@ -316,6 +316,12 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-19 — Team: department lead aligned with the member grid
+
+- On screens ≥ 60rem the lead photo fills the side column down to the last member row (`grid-template-rows: auto auto auto 1fr`), so both end on one line, and it is shorter than the old 4:5 (≈270px at 1440px). The side column is no longer sticky.
+- The member grid has 4 columns from 60rem (was 75rem), so the lead stays short at 960–1200px too.
+- Phones keep the 4:5 lead above the grid. Measured at 1440, 1024 and 960px: bottoms match to the pixel.
+
 ### 2026-12-18 — All scroll experiments removed from the site
 
 - **Why:** the team's feedback on the animations was not positive.

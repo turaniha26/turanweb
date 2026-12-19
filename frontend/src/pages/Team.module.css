@@ -24,15 +24,22 @@
 .index a:hover { background: var(--color-surface); }
 
 .dept { display: grid; gap: var(--space-6); padding-block: var(--space-12); border-block-end: 1px solid var(--color-line); scroll-margin-top: 4rem; }
-@media (min-width: 60rem) { .dept { grid-template-columns: 18rem minmax(0, 1fr); gap: var(--space-12); } .deptSide { position: sticky; top: 5rem; align-self: start; } }
 .deptSide { display: grid; gap: var(--space-3); }
+.lead { aspect-ratio: 4 / 5; }
+/* Wide screens: the lead photo fills the side column down to the bottom of the last member row, so both end on one line */
+@media (min-width: 60rem) {
+  .dept { grid-template-columns: 18rem minmax(0, 1fr); gap: var(--space-12); }
+  .deptSide { grid-template-rows: auto auto auto 1fr; }
+  .lead { aspect-ratio: auto; display: grid; }
+  .lead > * { min-height: 8rem; }
+}
 .deptName { font-family: var(--font-display); font-size: var(--text-2xl); margin: 0; }
 .deptWhat { color: var(--color-text-muted); margin: 0; }
 .count { margin: 0; }
 
 .members { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; gap: var(--space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 40rem) { .members { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 75rem) { .members { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 60rem) { .members { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .members > li { display: grid; min-width: 0; }
 
 .alumni { padding-block: var(--space-16); display: grid; gap: var(--space-4); scroll-margin-top: 4rem; }

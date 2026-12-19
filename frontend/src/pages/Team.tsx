@@ -75,7 +75,9 @@ export default function Team() {
             <h2 id={`dep-${d.id}-title`} className={styles.deptName}>{d.name}</h2>
             <p className={styles.deptWhat}>{d.what}</p>
             <p className={styles.count}>{b('Üye sayısı', 'Members')}: —</p>
-            <Slot kind="image" label={b('Departman sorumlusu', 'Department lead')} note={b('fotoğraf + ad', 'photo + name')} ratio="4 / 5" />
+            <div className={styles.lead}>
+              <Slot kind="image" label={b('Departman sorumlusu', 'Department lead')} note={b('fotoğraf + ad', 'photo + name')} />
+            </div>
           </div>
           <ul className={styles.members}>
             {Array.from({ length: PLACEHOLDER_MEMBERS }, (_, n) => (
