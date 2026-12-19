@@ -94,14 +94,13 @@ Do these in this order; each one needs the previous one.
 | 37 | H31 | Sponsorship deck (PDF) | R4 text + R3 design → R1/R2 upload | Who we are, what sponsors get, contact. Put it in `frontend/public/files/sponsorluk-dosyasi.pdf`, under 5 MB | ⬜ |
 | 38 | H32 | Results with sources | R4 gathers → R1/R2 enter | Year, competition, placement and a link to the official results list for each result. Goes into `content/history/` | ⬜ |
 | 39 | H33 | Next competition and date | R1 | Name, date and official link, used for the countdown. Optional | ⏸ shelved 2026-12-09: no competition planned yet |
-| 40 | H34 | Press links | R4 | Links to news articles about the team. Optional | ❌ 2026-12-19: dropped by the team |
-| 41 | H35 | First news / blog posts | R4 + departments | 2–3 posts to start (competition diary, "how we built it"). Can be adapted from Instagram posts | ⬜ |
-| 42 | H36 | Panel roles and permissions | R1 + advisor | Confirm the role list: admin, advisor, department lead, member, alumni. Decide who approves what | ⬜ before phase 2 |
-| 43 | H37 | KVKK rules for member data | Club advisor | What the member platform may store, for how long, and who sees it. No phone numbers or addresses of minors. Photo consent is recorded per person | ⬜ before phase 2 |
-| 44 | H38 | Choose the first member apps | Team | Recommended first: tasks (Planka), announcements, calendar. Confirm or change the order in ROADMAP § Phase 3 | ⬜ |
-| 45 | H39 | Inventory starting list | Electronics + Mechanical leads | Parts (motors, batteries, boards…): name, quantity, who has it. A spreadsheet is fine; Claude imports it | ⬜ phase 3 |
-| 46 | H40 | Knowledge base starting documents | Department leads | Assembly guides, software setup, competition rules: existing files or notes | ⬜ phase 3 |
-| 47 | H41 | Alumni contact consent | R4 | Which alumni agree to be listed and contacted for mentoring | ❌ 2026-12-19: dropped by the team |
+| 40 | H35 | First news / blog posts | R4 + departments | 2–3 posts to start (competition diary, "how we built it"). Can be adapted from Instagram posts | ⬜ |
+| 41 | H36 | Panel roles and permissions | R1 + advisor | Confirm the role list: admin, advisor, department lead, member, alumni. Decide who approves what | ⬜ before phase 2 |
+| 42 | H37 | KVKK rules for member data | Club advisor | What the member platform may store, for how long, and who sees it. No phone numbers or addresses of minors. Photo consent is recorded per person | ⬜ before phase 2 |
+| 43 | H38 | Choose the first member apps | Team | Recommended first: tasks (Planka), announcements, calendar. Confirm or change the order in ROADMAP § Phase 3 | ⬜ |
+| 44 | H39 | Inventory starting list | Electronics + Mechanical leads | Parts (motors, batteries, boards…): name, quantity, who has it. A spreadsheet is fine; Claude imports it | ⬜ phase 3 |
+| 45 | H40 | Knowledge base starting documents | Department leads | Assembly guides, software setup, competition rules: existing files or notes | ⬜ phase 3 |
+| 46 | H41 | Alumni contact consent | R4 | Which alumni agree to be listed and contacted for mentoring | ❌ 2026-12-19: dropped by the team |
 
 ---
 
