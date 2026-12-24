@@ -330,6 +330,7 @@ Each change to the system's infrastructure is recorded here (newest first).
 - **Projects page:** a real ruled list (photo, name, "Planned" for concept projects, summary) replaces the plan boxes. **Project detail** shows the cover photo and long text when present.
 - **Home:** the hero intro sentence is written from these facts. The aircraft rows show name, type, airframe and flight controller (CubePilot is visible in the Cenan photo); unknown specs stay "—". The club has no competition results yet, so the "strongest result" slot, the results table and its index link were removed, along with the results row on History and the History description's mention of results.
 - **Check:** `npm run check` passes; screenshots of Projects and Home checked.
+- **Prerender fix:** lists are prefetched into the query cache (`prefetchLists` in `lib/data/hooks.ts`) both at build (`entry-server.tsx`) and before hydration (`prepareHydration`), so the prerendered Projects page contains the projects instead of "Yükleniyor". No hydration errors on 8 pages.
 
 ### 2026-12-19 — Team: department lead aligned with the member grid
 

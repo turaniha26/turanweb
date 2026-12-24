@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createBrowserRouter, matchRoutes, RouterProvider } from 'react-router';
 import i18n from '../lib/i18n';
 import { routes } from './router';
+import { prefetchLists } from '../lib/data/hooks';
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 60_000 } } });
 // Created on first render, after prepareHydration(): the router copies the route objects when it is made,
@@ -15,6 +16,7 @@ let router: ReturnType<typeof createBrowserRouter> | undefined;
  */
 export async function prepareHydration() {
   await i18n.changeLanguage(window.location.pathname === '/en' || window.location.pathname.startsWith('/en/') ? 'en' : 'tr');
+  await prefetchLists(queryClient);
   const matches = matchRoutes(routes, window.location) ?? [];
   await Promise.all(
     matches.map(async (m) => {
