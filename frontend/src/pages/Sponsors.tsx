@@ -24,12 +24,12 @@ export default function Sponsors() {
           </ul>
         )}
       </QueryState>
-      {/* Facts: club bylaws § 1.4, § 4.7.5.1, § 10.1 */}
+      {/* Facts: club bylaws § 4.7.5.1, § 10.1–10.4 */}
       <section className={styles.why} aria-labelledby="why-title">
         <h2 id="why-title" className={styles.whyTitle}>{b('Neden destek olmalısınız', 'Why support us')}</h2>
         <ul className={styles.whyList}>
           <li>{b('Lise öğrencilerinin insansız hava aracı, gömülü sistem ve yazılım projelerini tasarlayıp ürettiği bir takıma katkı verirsiniz.', 'You back a team of high-school students who design and build unmanned aircraft, embedded systems and software.')}</li>
-          <li>{b('Destekler TEKNOFEST ve benzeri teknoloji yarışmalarına hazırlanan projelere gider.', 'Support goes to projects preparing for TEKNOFEST and similar technology competitions.')}</li>
+          <li>{b('Destekler doğrudan projelerimize gider: hava araçlarımızın, atölye çalışmalarımızın ve yeni projelerimizin malzeme ve üretim ihtiyaçlarına.', 'Support goes straight into our projects: materials and production for our aircraft, workshop work and new projects.')}</li>
           <li>{b('Size taahhüt edilen görünürlük (logo, sosyal medya, etkinlik) takip edilir ve dönem sonunda raporlanır.', 'The visibility promised to you (logo, social media, events) is tracked and reported at the end of each term.')}</li>
           <li>{b('Nakdi desteğin yanında malzeme, ekipman ve hizmet desteği de kabul edilir ve hangi projede kullanıldığı kayda geçer.', 'Besides funding, we accept materials, equipment and services, and record which project each one was used in.')}</li>
         </ul>

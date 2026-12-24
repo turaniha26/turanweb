@@ -51,7 +51,7 @@ Sitedeki her boş yazı alanının yerine gelecek metinler. Görseller için: `G
 | Metin | Not |
 |---|---|
 | Destekçilere teşekkür cümlesi | 1 cümle |
-| Neden bize destek olmalı | ✅ Tüzükten yazıldı (§ 1.4, 4.7.5.1, 10.1) |
+| Neden bize destek olmalı | ✅ Tüzükten yazıldı (§ 4.7.5.1, 10.1–10.4) |
 | Sponsor olma çağrısı | 1 cümle + iletişim yolu (e-posta ya da form) |
 | Her sponsor | Ad, seviye (platin / altın / gümüş / destekçi), web adresi. Yazılı izin olmalı |
 

@@ -321,7 +321,7 @@ Each change to the system's infrastructure is recorded here (newest first).
 - **Source:** the club's bylaws (*Kurumsal Tüzük*, v1.0), given by the team. The PDF stays local and is never committed: `*.pdf` is now in `.gitignore`, except under `frontend/public/`.
 - **Home:** the "Who we are" text follows § 1.1.
 - **Team:** "How we work" (§ 4.1 structure, § 4.8 archive, § 7 sprints/Planka) and department descriptions (§ 4.7). The bylaws' terms are used: "Elektrik-Elektronik", "departman kaptanı".
-- **Sponsors:** "Why support us" (§ 1.4 TEKNOFEST, § 4.7.5.1 visibility reporting, § 10.1 in-kind support and school approval) replaces the plan boxes. Contact and deck are still TODO (H31).
+- **Sponsors:** "Why support us" (support goes to projects, § 10.3–10.4; § 4.7.5.1 visibility reporting; § 10.1 in-kind support and school approval) replaces the plan boxes. Contact and deck are still TODO (H31).
 
 ### 2026-12-24 — First real project content; results removed
 
