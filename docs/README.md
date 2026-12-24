@@ -13,6 +13,7 @@ Pick your role, click the first document in its row, then follow the links. Not 
 | Is everything working? (Türkçe) | [`guide/TEST-RAPORU.md`](guide/TEST-RAPORU.md) | [`project/HUMAN-TASKS.md`](project/HUMAN-TASKS.md) |
 | Checking what is left to do | [`project/HUMAN-TASKS.md`](project/HUMAN-TASKS.md) | [`project/ROADMAP.md`](project/ROADMAP.md) |
 | Which photos and videos are needed (Türkçe) | [`project/GEREKEN-GORSELLER.md`](project/GEREKEN-GORSELLER.md) | [`system/CONVENTIONS.md`](system/CONVENTIONS.md) § 5 |
+| Which texts are needed (Türkçe) | [`project/GEREKEN-METINLER.md`](project/GEREKEN-METINLER.md) | [`project/HUMAN-TASKS.md`](project/HUMAN-TASKS.md) H12 |
 | Working with Claude | [`../CLAUDE.md`](../CLAUDE.md) | [`ai/SKILLS.md`](ai/SKILLS.md) |
 
 ## All documents
