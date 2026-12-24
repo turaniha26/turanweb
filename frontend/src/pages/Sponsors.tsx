@@ -2,9 +2,9 @@
 import { useTranslation } from 'react-i18next';
 import { QueryState } from '../components/QueryState';
 import { useSponsors } from '../lib/data/hooks';
-import { PagePlan } from '../components/PagePlan';
 import { useDocumentMeta } from '../lib/seo/useDocumentMeta';
 import { useBi } from '../lib/i18n/useBi';
+import styles from './Sponsors.module.css';
 
 // Sponsors are real; the team adds them to content/sponsors when ready.
 export default function Sponsors() {
@@ -24,15 +24,18 @@ export default function Sponsors() {
           </ul>
         )}
       </QueryState>
-      {/* TODO(content): remove the plan when this page's content exists */}
-      <PagePlan
-        items={[
-        { kind: 'text', label: b('Destekçilere teşekkür cümlesi', 'Thank-you line for supporters'), wide: true },
-        { kind: 'image', label: b('Logolar: seviyeye göre (platin / altın / gümüş / destekçi)', 'Logos: by tier (platinum / gold / silver / supporter)'), wide: true },
-        { kind: 'text', label: b('Neden bize destek olmalı', 'Why support us'), note: b('gerçek kazanımlar, uydurma rakam yok', 'real outcomes, no invented numbers') },
-        { kind: 'text', label: b('Çağrı: sponsor ol · iletişim / sunum dosyası', 'Call: become a sponsor · contact / deck') },
-      ]}
-      />
+      {/* Facts: club bylaws § 1.4, § 4.7.5.1, § 10.1 */}
+      <section className={styles.why} aria-labelledby="why-title">
+        <h2 id="why-title" className={styles.whyTitle}>{b('Neden destek olmalısınız', 'Why support us')}</h2>
+        <ul className={styles.whyList}>
+          <li>{b('Lise öğrencilerinin insansız hava aracı, gömülü sistem ve yazılım projelerini tasarlayıp ürettiği bir takıma katkı verirsiniz.', 'You back a team of high-school students who design and build unmanned aircraft, embedded systems and software.')}</li>
+          <li>{b('Destekler TEKNOFEST ve benzeri teknoloji yarışmalarına hazırlanan projelere gider.', 'Support goes to projects preparing for TEKNOFEST and similar technology competitions.')}</li>
+          <li>{b('Size taahhüt edilen görünürlük (logo, sosyal medya, etkinlik) takip edilir ve dönem sonunda raporlanır.', 'The visibility promised to you (logo, social media, events) is tracked and reported at the end of each term.')}</li>
+          <li>{b('Nakdi desteğin yanında malzeme, ekipman ve hizmet desteği de kabul edilir ve hangi projede kullanıldığı kayda geçer.', 'Besides funding, we accept materials, equipment and services, and record which project each one was used in.')}</li>
+        </ul>
+        <p className={styles.note}>{b('Her sponsorluk, danışman öğretmen aracılığıyla okul müdürlüğünün onayıyla yapılır.', 'Every sponsorship is made with the approval of the school management, through the advisor teacher.')}</p>
+        {/* TODO(content): contact address and sponsorship deck (H31) */}
+      </section>
     </>
   );
 }

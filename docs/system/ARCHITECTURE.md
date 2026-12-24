@@ -316,6 +316,13 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-24 — Texts from the club bylaws
+
+- **Source:** the club's bylaws (*Kurumsal Tüzük*, v1.0), given by the team. The PDF stays local and is never committed: `*.pdf` is now in `.gitignore`, except under `frontend/public/`.
+- **Home:** the "Who we are" text follows § 1.1.
+- **Team:** "How we work" (§ 4.1 structure, § 4.8 archive, § 7 sprints/Planka) and department descriptions (§ 4.7). The bylaws' terms are used: "Elektrik-Elektronik", "departman kaptanı".
+- **Sponsors:** "Why support us" (§ 1.4 TEKNOFEST, § 4.7.5.1 visibility reporting, § 10.1 in-kind support and school approval) replaces the plan boxes. Contact and deck are still TODO (H31).
+
 ### 2026-12-24 — First real project content; results removed
 
 - **Source:** the team (2026-12-24). Aircraft: Bartu (ready-made wooden airframe, fixed wing), Canan (3D-printed plastic, fixed wing), Cenan (quadcopter, orange H-frame). Projects: CNC, and two planned: a camera quadcopter for ArUco marker tests, then a VTOL that lands itself on an ArUco marker.

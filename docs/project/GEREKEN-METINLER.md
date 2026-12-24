@@ -15,7 +15,7 @@ Sitedeki her boş yazı alanının yerine gelecek metinler. Görseller için: `G
 | Metin | Uzunluk | Not |
 |---|---|---|
 | Tanıtım cümlesi | 2 cümle | ✅ 2026-12-24 yazıldı (uçaklar ve VTOL hedefi) |
-| "Biz kimiz" metni | 2–4 cümle | Şu an yazılı; kulüple doğrula (H45) |
+| "Biz kimiz" metni | 3 cümle | ✅ Tüzükten yazıldı (§ 1.1) |
 | Her uçak için ad, tür, gövde | 1 satır | ✅ Bartu, Canan, Cenan. Eksik: kanat açıklığı, ağırlık, uçuş süresi (biliniyorsa) |
 
 ## Projeler (her proje için)
@@ -34,8 +34,8 @@ Sitedeki her boş yazı alanının yerine gelecek metinler. Görseller için: `G
 ## Ekip
 | Metin | Not |
 |---|---|
-| Takımın nasıl çalıştığı | 2–3 cümle. Kulüp tüzüğü gelince ondan yazılacak |
-| Her departman: ne yapar | Şu an kısa tanımlar yazılı (ör. "Gövde, kanat, üretim"); doğrula |
+| Takımın nasıl çalıştığı | ✅ Tüzükten yazıldı (§ 4.1, 4.8, 7) |
+| Her departman: ne yapar | ✅ Tüzükten yazıldı (§ 4.7) |
 | Her üye: ad, departman, görev | Görev TR + EN. İzin alınmış olmalı |
 | Kısa tanıtım (isteğe bağlı) | 1 cümle, TR + EN |
 | Danışman öğretmen ve takım kaptanı | Ad + görev |
@@ -51,7 +51,7 @@ Sitedeki her boş yazı alanının yerine gelecek metinler. Görseller için: `G
 | Metin | Not |
 |---|---|
 | Destekçilere teşekkür cümlesi | 1 cümle |
-| Neden bize destek olmalı | 3–4 madde; gerçek kazanımlar, uydurma rakam yok |
+| Neden bize destek olmalı | ✅ Tüzükten yazıldı (§ 1.4, 4.7.5.1, 10.1) |
 | Sponsor olma çağrısı | 1 cümle + iletişim yolu (e-posta ya da form) |
 | Her sponsor | Ad, seviye (platin / altın / gümüş / destekçi), web adresi. Yazılı izin olmalı |
 

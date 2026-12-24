@@ -52,3 +52,6 @@
 /* Phones: the sticky index is one sideways-scrolling row (it covered ~135px as 3 wrapped rows) */
 @media (max-width: 47.99rem) { .index { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .index a { flex: 0 0 auto; white-space: nowrap; } }
 .leadRow :global(span) { text-wrap: balance; }
+.howText { display: grid; gap: var(--space-3); align-content: start; max-width: 40rem; }
+.howText p { margin: 0; }
+.howTitle { font-family: var(--font-display); font-size: var(--text-xl); margin: 0; }

@@ -20,7 +20,7 @@ const AIRCRAFT = [
 
 export default function Home() {
   const b = useBi();
-  const DISCIPLINES = [b('Mekanik', 'Mechanical'), b('Elektronik', 'Electronics'), b('Yazılım', 'Software'), b('Tasarım', 'Design'), b('PR', 'PR')];
+  const DISCIPLINES = [b('Mekanik', 'Mechanical'), b('Elektrik-Elektronik', 'Electrical-Electronics'), b('Yazılım', 'Software'), b('Tasarım', 'Design'), b('PR', 'PR')];
   const AUDIENCES = [
     { who: b('Firmaysan', 'For companies'), act: b('Sponsor ol', 'Become a sponsor'), to: '/sponsors', external: false },
     { who: b('Merak ediyorsan', 'For the curious'), act: b("Instagram'da takip et", 'Follow on Instagram'), to: LINKS.instagram, external: true },
@@ -75,11 +75,11 @@ export default function Home() {
       <section id="about" className={styles.about} aria-labelledby="about-title">
         <h2 id="about-title" className={styles.sectionTitle}>{b('Biz kimiz', 'Who we are')}</h2>
         <div className={styles.statement}>
-          {/* Facts: research note § 2 (club name, ~40 members, five departments: given by the club) */}
+          {/* Facts: club bylaws § 1.1 and § 4.1; ~40 members: research note § 2 */}
           <p className={styles.statementText}>
             {b(
-              'Turan Havacılık ve Bilişim Kulübü, Başakşehir’deki Hacı Şöhret Demiröz Fen Lisesi’nin kulübü. Yaklaşık 40 öğrenci; mekanik, elektronik, yazılım, tasarım ve PR olmak üzere beş departmanda çalışıyor.',
-              'Turan Aviation and Informatics Club is the club of Hacı Şöhret Demiröz Fen Lisesi in Başakşehir, Istanbul. About 40 students work in five departments: mechanics, electronics, software, design and PR.',
+              'Turan Havacılık ve Bilişim Kulübü, Başakşehir’deki Hacı Şöhret Demiröz Fen Lisesi’nde havacılık, insansız hava araçları, gömülü sistemler ve yazılım alanlarında proje üreten bir öğrenci teknoloji takımı. Yaklaşık 40 öğrenci; yazılım, mekanik, elektrik-elektronik, tasarım ve PR olmak üzere beş departmanda çalışıyor. Hedefimiz yalnızca yarışmalarda derece almak değil, mezun olduktan sonra da süren bir mühendislik kültürü kurmak.',
+              'Turan Aviation and Informatics Club is a student technology team at Hacı Şöhret Demiröz Fen Lisesi in Başakşehir, Istanbul, building projects in aviation, unmanned aircraft, embedded systems and software. About 40 students work in five departments: software, mechanical, electrical-electronics, design and PR. Our goal is not only to place in competitions but to build an engineering culture that lasts beyond graduation.',
             )}
           </p>
         </div>
@@ -115,7 +115,7 @@ export default function Home() {
           {DISCIPLINES.map((d) => (
             <div key={d} className={styles.discipline}>
               <h3>{d}</h3>
-              <Slot kind="image" label={b('Sorumlu: fotoğraf + ad', 'Lead: photo + name')} />
+              <Slot kind="image" label={b('Kaptan: fotoğraf + ad', 'Captain: photo + name')} />
             </div>
           ))}
         </div>

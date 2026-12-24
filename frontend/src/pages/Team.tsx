@@ -19,11 +19,12 @@ export default function Team() {
   useDocumentMeta(t('pages.team.title'), t('pages.team.description'));
 
   const departments = [
-    { id: 'mechanical', name: b('Mekanik', 'Mechanical'), what: b('Gövde, kanat, üretim', 'Airframe, wings, manufacturing') },
-    { id: 'electronics', name: b('Elektronik', 'Electronics'), what: b('Aviyonik, güç, kablolama', 'Avionics, power, wiring') },
-    { id: 'software', name: b('Yazılım', 'Software'), what: b('Otonomi, görüntü işleme, yer istasyonu', 'Autonomy, vision, ground station') },
-    { id: 'design', name: b('Tasarım', 'Design'), what: b('Görsel kimlik, modelleme, sunum', 'Visual identity, modelling, presentation') },
-    { id: 'pr', name: 'PR', what: b('Sosyal medya, sponsorluk, iletişim', 'Social media, sponsorship, outreach') },
+    // Descriptions: club bylaws § 4.7 (2026-12-24)
+    { id: 'mechanical', name: b('Mekanik', 'Mechanical'), what: b('Gövde, iniş takımı ve montaj. Tasarımın hazırladığı 3D modelleri üretir, parçaları birleştirir.', 'Airframe, landing gear and assembly. Builds the 3D models from Design and puts the parts together.') },
+    { id: 'electronics', name: b('Elektrik-Elektronik', 'Electrical-Electronics'), what: b('Güç sistemleri, uçuş kontrol kartı, sensörler, haberleşme ve kablolama.', 'Power systems, flight controller, sensors, communication and wiring.') },
+    { id: 'software', name: b('Yazılım', 'Software'), what: b('Uçuş yazılımı, yer istasyonu, otonomi ve görüntü işleme.', 'Flight software, ground station, autonomy and image processing.') },
+    { id: 'design', name: b('Tasarım', 'Design'), what: b('Araç ve parçaların 3D modellemesi; üretim malzemesini ve tekniğini belirler.', '3D modelling of aircraft and parts; chooses the material and production method.') },
+    { id: 'pr', name: 'PR', what: b('Sponsorluk ve dış bağlantılar, kulüp içi iletişim ve sosyal medya.', 'Sponsorship and outside contacts, internal communication and social media.') },
   ];
 
   return (
@@ -56,7 +57,18 @@ export default function Team() {
         <div className={styles.leadRow}>
           <Slot kind="image" label={b('Danışman öğretmen', 'Advisor teacher')} note={b('fotoğraf + ad', 'photo + name')} ratio="4 / 5" />
           <Slot kind="image" label={b('Takım kaptanı', 'Team captain')} note={b('fotoğraf + ad', 'photo + name')} ratio="4 / 5" />
-          <Slot kind="text" label={b('Takımın nasıl çalıştığı (2–3 cümle)', 'How the team works (2–3 sentences)')} />
+          {/* Facts: club bylaws § 4.1, § 4.8, § 7 */}
+          <div className={styles.howText}>
+            <h2 className={styles.howTitle}>{b('Nasıl çalışıyoruz', 'How we work')}</h2>
+            <p>{b(
+              'Kulüp beş departmandan oluşur: Yazılım, Mekanik, Elektrik-Elektronik, Tasarım ve PR. Her departmanı bir departman kaptanı yönetir; Takım Kaptanı departmanlar arasındaki uyumu ve ortak takvimi yürütür, iki Takım Koordinatörü de genel çalışmayı izler. Kulüp, danışman öğretmen ve okul müdürlüğünün gözetiminde çalışır.',
+              'The club has five departments: Software, Mechanical, Electrical-Electronics, Design and PR. Each is led by a department captain; the Team Captain keeps the departments in step and runs the shared schedule, and two Team Coordinators follow the overall work. The club works under the supervision of the advisor teacher and the school management.',
+            )}</p>
+            <p>{b(
+              'Görevler sprintlerle planlanır ve Planka üzerinden takip edilir. Her üye kendi çalışmasını belgeler; böylece üretilen bilgi kişilerde değil, kulübün arşivinde kalır.',
+              'Work is planned in sprints and tracked on Planka. Every member documents their own work, so what we learn stays in the club’s archive, not with individuals.',
+            )}</p>
+          </div>
         </div>
       </section>
 
@@ -76,7 +88,7 @@ export default function Team() {
             <p className={styles.deptWhat}>{d.what}</p>
             <p className={styles.count}>{b('Üye sayısı', 'Members')}: —</p>
             <div className={styles.lead}>
-              <Slot kind="image" label={b('Departman sorumlusu', 'Department lead')} note={b('fotoğraf + ad', 'photo + name')} />
+              <Slot kind="image" label={b('Departman kaptanı', 'Department captain')} note={b('fotoğraf + ad', 'photo + name')} />
             </div>
           </div>
           <ul className={styles.members}>
