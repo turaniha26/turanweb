@@ -316,6 +316,14 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-24 — First real project content; results removed
+
+- **Source:** the team (2026-12-24). Aircraft: Bartu (ready-made wooden airframe, fixed wing), Canan (3D-printed plastic, fixed wing), Cenan (quadcopter, orange H-frame). Projects: CNC, and two planned: a camera quadcopter for ArUco marker tests, then a VTOL that lands itself on an ArUco marker.
+- **Content:** `content/projects/index.json` has the six projects. `year` and `status` are now optional in `packages/shared/src/projects.ts`, because the team gave neither for the built aircraft; nothing is guessed.
+- **Projects page:** a real ruled list (photo, name, "Planned" for concept projects, summary) replaces the plan boxes. **Project detail** shows the cover photo and long text when present.
+- **Home:** the hero intro sentence is written from these facts. The aircraft rows show name, type, airframe and flight controller (CubePilot is visible in the Cenan photo); unknown specs stay "—". The club has no competition results yet, so the "strongest result" slot, the results table and its index link were removed, along with the results row on History and the History description's mention of results.
+- **Check:** `npm run check` passes; screenshots of Projects and Home checked.
+
 ### 2026-12-19 — Team: department lead aligned with the member grid
 
 - On screens ≥ 60rem the lead photo fills the side column down to the last member row (`grid-template-rows: auto auto auto 1fr`), so both end on one line, and it is shorter than the old 4:5 (≈270px at 1440px). The side column is no longer sticky.

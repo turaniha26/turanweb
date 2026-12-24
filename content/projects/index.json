@@ -1,1 +1,84 @@
-[]
+[
+  {
+    "slug": "bartu",
+    "titleTr": "Bartu",
+    "titleEn": "Bartu",
+    "summaryTr": "Ahşap hazır gövde üzerine kurduğumuz sabit kanatlı uçak.",
+    "summaryEn": "A fixed-wing aircraft we built on a ready-made wooden airframe.",
+    "tags": [
+      "sabit kanat",
+      "ahşap gövde"
+    ],
+    "coverImage": "/images/projects/high-wing.avif",
+    "sort": 1
+  },
+  {
+    "slug": "canan",
+    "titleTr": "Canan",
+    "titleEn": "Canan",
+    "summaryTr": "Gövdesi 3D yazıcıyla plastikten basılmış sabit kanatlı uçak.",
+    "summaryEn": "A fixed-wing aircraft with a 3D-printed plastic airframe.",
+    "tags": [
+      "sabit kanat",
+      "3D baskı"
+    ],
+    "coverImage": "/images/projects/fixed-wing.avif",
+    "sort": 2
+  },
+  {
+    "slug": "cenan",
+    "titleTr": "Cenan",
+    "titleEn": "Cenan",
+    "summaryTr": "Turuncu H gövdeli dört rotorlu dronumuz.",
+    "summaryEn": "Our quadcopter with an orange H-frame.",
+    "tags": [
+      "quadcopter",
+      "H gövde"
+    ],
+    "coverImage": "/images/projects/quadcopter.avif",
+    "sort": 3
+  },
+  {
+    "slug": "cnc",
+    "titleTr": "CNC",
+    "titleEn": "CNC",
+    "summaryTr": "Kulübümüzün CNC projesi.",
+    "summaryEn": "The club's CNC project.",
+    "tags": [
+      "atölye"
+    ],
+    "sort": 4
+  },
+  {
+    "slug": "quadcopter-aruco",
+    "titleTr": "Kameralı quadcopter: ArUco testleri",
+    "titleEn": "Camera quadcopter: ArUco tests",
+    "summaryTr": "Kamerayla ArUco işaretçilerini tanımayı test edeceğimiz quadcopter.",
+    "summaryEn": "A quadcopter for testing camera recognition of ArUco markers.",
+    "bodyTr": "Sıradaki projemiz. Quadcopter'a takılan kamerayla yerdeki ArUco işaretçilerini tanımayı deneyeceğiz. Bu testler, VTOL projesinin otomatik iniş sisteminin temelini oluşturacak.",
+    "bodyEn": "Our next project. With a camera on a quadcopter we will test recognising ArUco markers on the ground. These tests are the base of the automatic landing system of the VTOL project.",
+    "status": "concept",
+    "tags": [
+      "quadcopter",
+      "kamera",
+      "ArUco"
+    ],
+    "sort": 5
+  },
+  {
+    "slug": "vtol",
+    "titleTr": "VTOL: ArUco ile otomatik iniş",
+    "titleEn": "VTOL: automatic landing with ArUco",
+    "summaryTr": "Dikey kalkıp inebilen, ArUco işaretçisine kendi kendine inecek hava aracı.",
+    "summaryEn": "A vertical take-off and landing aircraft that will land on an ArUco marker by itself.",
+    "bodyTr": "Quadcopter testleri tamamlandıktan sonra, aynı kamera ve ArUco sistemini bir VTOL'a taşıyacağız. Hedef, işaretçiyi görüp otomatik iniş yapması.",
+    "bodyEn": "Once the quadcopter tests are done, we will move the same camera and ArUco system onto a VTOL. The goal is for it to see the marker and land automatically.",
+    "status": "concept",
+    "tags": [
+      "VTOL",
+      "otomatik iniş",
+      "ArUco"
+    ],
+    "sort": 6
+  }
+]

@@ -10,11 +10,11 @@ import styles from './Home.module.css';
 import { useBi } from '../lib/i18n/useBi';
 
 // TODO(content): replace every <Slot> with real content from the team. No invented numbers, names or results.
-// Aircraft photos sent by the team (2026-12-14). Names, years and specs are still to come, so the alt text only describes what the photo shows.
+// Aircraft photos sent by the team (2026-12-14); names and airframes given by the team (2026-12-24). Specs not yet known stay "—".
 const AIRCRAFT = [
-  { n: '1', src: '/images/projects/fixed-wing.avif', width: 1180, height: 885, altTr: 'Beyaz gövdeli, kanat uçları turuncu sabit kanatlı İHA, ofis sandalyesinin üzerinde', altEn: 'White fixed-wing UAV with orange wingtips, resting on an office chair' },
-  { n: '2', src: '/images/projects/quadcopter.avif', width: 1188, height: 891, altTr: 'Turuncu gövdeli, yeşil pervaneli, CubePilot uçuş kontrolcülü dört rotorlu İHA, masanın üzerinde', altEn: 'Orange-framed quadcopter with green propellers and a CubePilot flight controller, on a table' },
-  { n: '3', src: '/images/projects/high-wing.avif', width: 336, height: 252, altTr: 'Beyaz-lacivert, yüksek kanatlı küçük model uçak, karo zeminde', altEn: 'Small white and navy high-wing model aeroplane on a tiled floor' },
+  { n: '1', slug: 'canan', name: 'Canan', typeTr: 'Sabit kanat', typeEn: 'Fixed wing', frameTr: '3D baskı plastik', frameEn: '3D-printed plastic', fc: '—', src: '/images/projects/fixed-wing.avif', width: 1180, height: 885, altTr: 'Beyaz gövdeli, kanat uçları turuncu sabit kanatlı İHA, ofis sandalyesinin üzerinde', altEn: 'White fixed-wing UAV with orange wingtips, resting on an office chair' },
+  { n: '2', slug: 'cenan', name: 'Cenan', typeTr: 'Quadcopter', typeEn: 'Quadcopter', frameTr: 'Turuncu H gövde', frameEn: 'Orange H-frame', fc: 'CubePilot', src: '/images/projects/quadcopter.avif', width: 1188, height: 891, altTr: 'Turuncu gövdeli, yeşil pervaneli, CubePilot uçuş kontrolcülü dört rotorlu İHA, masanın üzerinde', altEn: 'Orange-framed quadcopter with green propellers and a CubePilot flight controller, on a table' },
+  { n: '3', slug: 'bartu', name: 'Bartu', typeTr: 'Sabit kanat', typeEn: 'Fixed wing', frameTr: 'Ahşap hazır gövde', frameEn: 'Ready-made wooden airframe', fc: '—', src: '/images/projects/high-wing.avif', width: 336, height: 252, altTr: 'Beyaz-lacivert, yüksek kanatlı küçük model uçak, karo zeminde', altEn: 'Small white and navy high-wing model aeroplane on a tiled floor' },
 ];
 // No "join the team" action: members are selected by the club, there is no open application.
 
@@ -36,7 +36,6 @@ export default function Home() {
         items={[
           { id: 'about', text: b('Biz kimiz', 'Who we are') },
           { id: 'aircraft', text: b('Hava araçları', 'Aircraft') },
-          { id: 'results', text: b('Sonuçlar', 'Results') },
           { id: 'team', text: b('Ekip', 'Team') },
           { id: 'sponsors', text: b('Destekçilerimiz', 'Our supporters') },
         ]}
@@ -63,11 +62,10 @@ export default function Home() {
             {/* Facts: research note § 1–2 (school name: official site; departments and size: club) */}
             <p className={styles.heroLede}>
               {b(
-                'Hacı Şöhret Demiröz Fen Lisesi öğrencilerinin insansız hava aracı tasarlayıp ürettiği kulüp.',
-                'The club where students of Hacı Şöhret Demiröz Fen Lisesi design and build unmanned aircraft.',
+                'Hacı Şöhret Demiröz Fen Lisesi öğrencilerinin insansız hava aracı tasarlayıp ürettiği kulüp. İki uçağımız ve bir dronumuz var; sıradaki hedefimiz kamerayla kendi kendine inen bir VTOL.',
+                'The club where students of Hacı Şöhret Demiröz Fen Lisesi design and build unmanned aircraft. We have two aeroplanes and a drone; next up is a VTOL that lands itself using a camera.',
               )}
             </p>
-            <Slot kind="text" label={b('En güçlü doğrulanmış derece (varsa)', 'Strongest verified result (if any)')} />
           </div>
         </div>
       </section>
@@ -94,33 +92,20 @@ export default function Home() {
       <section id="aircraft" className={styles.catalog} aria-labelledby="aircraft-title">
         <h2 id="aircraft-title" className={styles.sectionTitle}>{b('Hava araçları', 'Aircraft')}</h2>
         <ol className={styles.catalogList}>
-          {AIRCRAFT.map(({ n, src, width, height, altTr, altEn }) => (
+          {AIRCRAFT.map(({ n, slug, name, typeTr, typeEn, frameTr, frameEn, fc, src, width, height, altTr, altEn }) => (
             <li key={n} className={styles.catalogRow}>
               <img className={styles.catalogPhoto} src={src} width={width} height={height} alt={b(altTr, altEn)} loading="lazy" decoding="async" />
               <div className={styles.catalogText}>
-                <Slot kind="text" label={b(`İHA ${n}: ad + yarışma / yıl`, `UAV ${n}: name + competition / year`)} />
+                <h3 className={styles.catalogName}><Link to={localizedPath(lang, `/projects/${slug}`)}>{name}</Link></h3>
                 <dl className={styles.specs}>
-                  {[b('Kanat açıklığı', 'Wingspan'), b('Uçuş süresi', 'Endurance'), b('Ağırlık', 'Weight'), b('Uçuş kontrolcüsü', 'Flight controller')].map((s) => (
-                    <div key={s}><dt>{s}</dt><dd>—</dd></div>
+                  {[[b('Tür', 'Type'), b(typeTr, typeEn)], [b('Gövde', 'Airframe'), b(frameTr, frameEn)], [b('Uçuş kontrolcüsü', 'Flight controller'), fc]].map(([k, v]) => (
+                    <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
                   ))}
                 </dl>
               </div>
             </li>
           ))}
         </ol>
-      </section>
-
-      {/* Results: a dated ledger, not cards */}
-      <section id="results" className={styles.ledger} aria-labelledby="results-title">
-        <h2 id="results-title" className={styles.sectionTitle}>{b('Sonuçlar', 'Results')}</h2>
-        <table className={styles.table}>
-          <thead><tr><th>{b('Yıl', 'Year')}</th><th>{b('Yarışma', 'Competition')}</th><th>{b('Derece', 'Placement')}</th><th>{b('Kaynak', 'Source')}</th></tr></thead>
-          <tbody>
-            {[1, 2, 3].map((i) => (
-              <tr key={i}><td>—</td><td>{b('Yarışma adı', 'Competition name')} {i}</td><td>—</td><td>{b('resmi liste bağlantısı', 'official results link')}</td></tr>
-            ))}
-          </tbody>
-        </table>
       </section>
 
       {/* Team: three discipline columns separated by rules */}

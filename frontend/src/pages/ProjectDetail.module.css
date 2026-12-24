@@ -1,0 +1,2 @@
+/* Styles for ProjectDetail.tsx: the project's cover photo. */
+.cover { display: block; width: 100%; max-width: 48rem; height: auto; border-radius: var(--radius); margin-block: var(--space-6); }

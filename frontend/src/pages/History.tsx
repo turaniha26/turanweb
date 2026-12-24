@@ -34,7 +34,6 @@ export default function History() {
         { kind: 'text', label: b('Kuruluş hikâyesi (kısa paragraf)', 'Founding story (short paragraph)'), wide: true },
         { kind: 'text', label: b('Zaman çizelgesi: tarih + olay + kaynak bağlantısı', 'Timeline: date + event + source link'), note: 'content/history/index.json', wide: true },
         { kind: 'image', label: b('Olaylara ait fotoğraflar', 'Photos of the events'), ratio: '4 / 3' },
-        { kind: 'text', label: b('Tablo: yarışma sonuçları (yıl · yarışma · derece · resmi liste)', 'Table: competition results (year · competition · placement · official list)') },
       ]}
       />
     </>

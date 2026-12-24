@@ -2,6 +2,8 @@
 
 Sitedeki her boş yazı alanının yerine gelecek metinler. Görseller için: `GEREKEN-GORSELLER.md`.
 
+**Durum 2026-12-24:** Henüz yarışma sonucu yok; sonuç tablosu ve derece alanları siteden kaldırıldı. Sonuç gelince geri eklenir.
+
 **Kurallar**
 - Her metin **Türkçe ve İngilizce** yazılır.
 - Uydurma isim, sayı, derece veya alıntı yok. Her bilginin bir kaynağı olmalı (Instagram gönderisi, resmi sonuç listesi, okul sitesi). Kaynağı metnin yanına not et.
@@ -12,19 +14,17 @@ Sitedeki her boş yazı alanının yerine gelecek metinler. Görseller için: `G
 ## Ana sayfa
 | Metin | Uzunluk | Not |
 |---|---|---|
-| Tanıtım cümlesi | 1 cümle | Şu an yazılı: "Hacı Şöhret Demiröz Fen Lisesi öğrencilerinin insansız hava aracı tasarlayıp ürettiği kulüp." Kulüple doğrula ya da değiştir (H45) |
-| En iyi doğrulanmış derece | 1 satır | Yarışma, yıl, derece. Yoksa boş kalır |
+| Tanıtım cümlesi | 2 cümle | ✅ 2026-12-24 yazıldı (uçaklar ve VTOL hedefi) |
 | "Biz kimiz" metni | 2–4 cümle | Şu an yazılı; kulüple doğrula (H45) |
-| Her uçak için: ad + yarışma ve yıl | 1 satır | Üç uçağın fotoğrafı zaten sitede |
-| Yarışma sonuçları tablosu | satır başına | Yıl · yarışma · derece · resmi sonuç bağlantısı |
+| Her uçak için ad, tür, gövde | 1 satır | ✅ Bartu, Canan, Cenan. Eksik: kanat açıklığı, ağırlık, uçuş süresi (biliniyorsa) |
 
 ## Projeler (her proje için)
 | Alan | Not |
 |---|---|
-| Projeler sayfası giriş cümlesi | 1 cümle, bir kez |
+| Projeler sayfası giriş cümlesi | ✅ yazıldı |
 | Proje adı | TR + EN |
 | Kısa özet | 1 cümle |
-| Uzun açıklama | 1–3 paragraf: ne için yapıldı, nasıl yapıldı, ne öğrenildi |
+| Uzun açıklama | 1–3 paragraf. Quadcopter ve VTOL için yazıldı; Bartu, Canan, Cenan ve CNC için eksik |
 | Durum | fikir / prototip / uçtu |
 | Yıl ve yarışma | Varsa |
 | Özellik etiketleri | Ör. "sabit kanat", "otonom uçuş" |
@@ -34,7 +34,7 @@ Sitedeki her boş yazı alanının yerine gelecek metinler. Görseller için: `G
 ## Ekip
 | Metin | Not |
 |---|---|
-| Takımın nasıl çalıştığı | 2–3 cümle |
+| Takımın nasıl çalıştığı | 2–3 cümle. Kulüp tüzüğü gelince ondan yazılacak |
 | Her departman: ne yapar | Şu an kısa tanımlar yazılı (ör. "Gövde, kanat, üretim"); doğrula |
 | Her üye: ad, departman, görev | Görev TR + EN. İzin alınmış olmalı |
 | Kısa tanıtım (isteğe bağlı) | 1 cümle, TR + EN |
@@ -44,9 +44,8 @@ Sitedeki her boş yazı alanının yerine gelecek metinler. Görseller için: `G
 ## Geçmiş
 | Metin | Not |
 |---|---|
-| Kuruluş hikâyesi | Kısa paragraf: ne zaman, kim, neden |
+| Kuruluş hikâyesi | Kısa paragraf: ne zaman, kim, neden. Ekip gönderecek |
 | Her olay | Tarih · başlık · 1–2 cümle açıklama · kaynak bağlantısı |
-| Yarışma sonuçları | Yıl · yarışma · derece · resmi liste bağlantısı |
 
 ## Sponsorlar
 | Metin | Not |

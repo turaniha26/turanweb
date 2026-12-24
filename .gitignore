@@ -18,3 +18,7 @@ INSPIRATION.md
 
 # Per-person role briefs (name students; kept local)
 docs/guide/roller/
+
+# Internal club documents (never public)
+*.pdf
+!frontend/public/**/*.pdf
