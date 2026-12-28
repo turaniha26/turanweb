@@ -316,6 +316,10 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-28 — Header: menu centred
+
+- On screens ≥ 60rem the header grid is `1fr auto 1fr`: logo left, menu centred on the page, language and theme switches right. Phones unchanged (logo + controls on top, menu scrolls sideways below).
+
 ### 2026-12-24 — Texts from the club bylaws
 
 - **Source:** the club's bylaws (*Kurumsal Tüzük*, v1.0), given by the team. The PDF stays local and is never committed: `*.pdf` is now in `.gitignore`, except under `frontend/public/`.

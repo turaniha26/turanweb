@@ -20,7 +20,9 @@
   padding-block: var(--space-3);
 }
 @media (min-width: 60rem) {
-  .bar { grid-template-columns: auto 1fr auto; grid-template-areas: 'logo nav controls'; padding-block: var(--space-4); }
+  /* Equal outer columns keep the menu centred on the page, whatever the logo and controls widths are */
+  .bar { grid-template-columns: 1fr auto 1fr; grid-template-areas: 'logo nav controls'; padding-block: var(--space-4); }
+  .wordmark { justify-self: start; }
 }
 .wordmark { grid-area: logo; display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
 .logo { height: 2rem; }
@@ -32,7 +34,7 @@
   overflow-x: auto; scrollbar-width: none; white-space: nowrap;
 }
 .nav ul::-webkit-scrollbar { display: none; }
-@media (min-width: 60rem) { .nav ul { justify-content: flex-end; padding-inline-end: var(--space-4); } }
+@media (min-width: 60rem) { .nav ul { justify-content: center; } }
 /* Links in full text colour at body size; the current page gets a thick signal-red underline */
 .nav a {
   display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none;
