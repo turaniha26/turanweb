@@ -316,9 +316,11 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
-### 2026-12-28 — Team: highlight the department you jump to
+### 2026-12-28 — Team: scroll spy on the department strip
 
-- Clicking a department in the Team index (`#dep-…`) marks that section with CSS `:target`: a 4px signal-red rule on top, a red underline under its name, and a light red band that fades over ~2.4s. No JS; under reduced motion only the rule and underline show. Home "Who we are": the photo now has the same width and height as the statement on wide screens.
+- The sticky department strip marks the link of the section currently on screen (the last section whose top has passed 30% of the viewport): bold text, surface background and a 4px signal-red rule under it, via `aria-current="location"`. It follows the scroll up and down. On phones the strip scrolls sideways to keep the current link visible.
+- Replaces the first try the same day (a `:target` flash on the section itself), which the team did not want.
+- Home "Who we are": the photo now has the same width and height as the statement on wide screens.
 
 ### 2026-12-28 — Header: menu centred
 

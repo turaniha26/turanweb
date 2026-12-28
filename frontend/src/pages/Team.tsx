@@ -1,4 +1,5 @@
 // Team page (/team): the club's ~40 members grouped by department, then alumni. Slot boxes mark content still to come.
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { QueryState } from '../components/QueryState';
 import { Slot } from '../components/Slot';
@@ -17,6 +18,34 @@ export default function Team() {
   const l = useLocalized();
   const query = useTeam();
   useDocumentMeta(t('pages.team.title'), t('pages.team.description'));
+  // Scroll spy: the index link of the section under the sticky strip is marked as current while scrolling.
+  const [current, setCurrent] = useState('');
+  useEffect(() => {
+    const ids = [...document.querySelectorAll<HTMLElement>('section[id^="dep-"], section#alumni')].map((s) => s.id);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.3;
+      let id = '';
+      for (const sid of ids) {
+        const el = document.getElementById(sid);
+        if (el && el.getBoundingClientRect().top <= line) id = sid;
+      }
+      setCurrent(id);
+    };
+    const on = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(frame); };
+  }, []);
+  // Phones: the strip scrolls sideways, so keep the current link visible in it.
+  useEffect(() => {
+    if (!current) return;
+    const link = document.querySelector<HTMLElement>(`nav a[href="#${current}"]`);
+    const strip = link?.parentElement;
+    if (link && strip && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: link.offsetLeft - 16, behavior: 'smooth' });
+  }, [current]);
 
   const departments = [
     // Descriptions: club bylaws § 4.7 (2026-12-24)
@@ -74,11 +103,11 @@ export default function Team() {
 
       <nav className={styles.index} aria-label={b('Departmanlar', 'Departments')}>
         {departments.map((d) => (
-          <a key={d.id} href={`#dep-${d.id}`}>
+          <a key={d.id} href={`#dep-${d.id}`} aria-current={current === `dep-${d.id}` ? 'location' : undefined}>
             {d.name}
           </a>
         ))}
-        <a href="#alumni">{b('Mezunlar', 'Alumni')}</a>
+        <a href="#alumni" aria-current={current === 'alumni' ? 'location' : undefined}>{b('Mezunlar', 'Alumni')}</a>
       </nav>
 
       {departments.map((d) => (
