@@ -316,6 +316,10 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-28 — Team: highlight the department you jump to
+
+- Clicking a department in the Team index (`#dep-…`) marks that section with CSS `:target`: a 4px signal-red rule on top, a red underline under its name, and a light red band that fades over ~2.4s. No JS; under reduced motion only the rule and underline show. Home "Who we are": the photo now has the same width and height as the statement on wide screens.
+
 ### 2026-12-28 — Header: menu centred
 
 - On screens ≥ 60rem the header grid is `1fr auto 1fr`: logo left, menu centred on the page, language and theme switches right.
