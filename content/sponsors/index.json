@@ -1,1 +1,22 @@
-[]
+[{ 
+    "id": "metal-is", 
+    "name": "Metal İş", 
+    "logoUrl": "/images/sponsors/metal-is.png", 
+    "tier": "gold", 
+    "sort": 1 } ,
+
+{
+    "id": "unique-automatic-doors", 
+    "name": "Unique Automatic Doors", 
+    "logoUrl": "/images/sponsors/unique-automatic-doors.png", 
+    "tier": "gold", 
+    "sort": 2    
+} , 
+{
+    "id": "melidium-hotel", 
+    "name": "Melidium Hotel", 
+    "logoUrl": "/images/sponsors/melidium-hotel.png", 
+    "tier": "gold", 
+    "sort": 3 
+}
+]

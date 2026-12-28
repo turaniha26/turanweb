@@ -64,8 +64,13 @@
 
 /* Sponsor strip */
 .sponsors { padding-block: var(--space-16); display: grid; gap: var(--space-4); border-block-start: 1px solid var(--color-line-strong); }
-.strip { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+.strip { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
 .strip > * { min-height: 5rem; }
+.logo { display: block; max-width: 100%; max-height: 5rem; width: auto; height: auto; object-fit: contain; justify-self: center; align-self: center; }
+.sponsor { display: grid; align-content: center; justify-items: center; gap: var(--space-4); margin: 0; }
+.sponsorName { font-size: var(--text-sm); color: var(--color-text-muted); text-align: center; }
+/* Small screens: smaller columns, so logos sit two (or more) per row instead of one wide column */
+@media (max-width: 47.99rem) { .strip { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--space-3); } }
 
 /* Audience actions: large ruled rows */
 .audiences ul { list-style: none; margin: 0; padding: 0; }

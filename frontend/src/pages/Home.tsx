@@ -8,6 +8,8 @@ import { SectionIndex } from '../components/SectionIndex';
 import { MarginLinks } from '../components/MarginLinks';
 import styles from './Home.module.css';
 import { useBi } from '../lib/i18n/useBi';
+import { QueryState } from '../components/QueryState';
+import { useSponsors } from '../lib/data/hooks';
 
 // TODO(content): replace every <Slot> with real content from the team. No invented numbers, names or results.
 // Aircraft photos sent by the team (2026-12-14); names and airframes given by the team (2026-12-24). Specs not yet known stay "—".
@@ -27,6 +29,7 @@ export default function Home() {
   ];
   useDocumentMeta();
   const lang = useLang();
+  const sponsorsQuery = useSponsors();
   return (
     <>
       {/* Full-bleed hero: video fills the frame, title sits on top, title and a one-line intro beside it */}
@@ -124,9 +127,18 @@ export default function Home() {
       {/* Sponsors: one horizontal strip */}
       <section id="sponsors" className={styles.sponsors} aria-labelledby="sponsors-title">
         <h2 id="sponsors-title" className={styles.sectionTitle}>{b('Destekçilerimiz', 'Our supporters')}</h2>
-        <div className={styles.strip}>
-          {[1, 2, 3, 4, 5].map((i) => <Slot key={i} kind="image" label={b('Sponsor logosu', 'Sponsor logo')} />)}
-        </div>
+        <QueryState query={sponsorsQuery}>
+          {(items) => (
+            <div className={styles.strip}>
+              {items.map((sponsor) => (
+                <figure key={sponsor.id} className={styles.sponsor}>
+                  <img className={styles.logo} src={sponsor.logoUrl} alt={sponsor.name} loading="lazy" decoding="async" />
+                  <figcaption className={styles.sponsorName}>{sponsor.name}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+        </QueryState>
       </section>
 
       {/* Calls to action: one row per audience, big type, arrow on the right */}
