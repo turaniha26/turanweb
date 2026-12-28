@@ -84,7 +84,7 @@ export default function Home() {
           </p>
         </div>
         <div className={styles.aboutPhoto}>
-          <Slot kind="image" label={b('Atölyede ekip', 'Team in the workshop')} ratio="3 / 2" />
+          <Slot kind="image" label={b('Atölyede ekip', 'Team in the workshop')} />
         </div>
       </section>
 
