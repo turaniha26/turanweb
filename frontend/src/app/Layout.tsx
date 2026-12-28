@@ -24,7 +24,8 @@ export function Layout({ lang }: { lang: Language }) {
     <>
       <a className={styles.skip} href="#main">{t('skipToContent')}</a>
       <header className={styles.header}>
-        <Container>
+        {/* Full width (not the page container): logo and switches sit near the screen edges on wide screens */}
+        <div className={styles.headerInner}>
           <div className={styles.bar}>
             <Link className={styles.wordmark} to={localizedPath(lang, '/')} aria-label={t('homeLabel')}>
               <Logo className={styles.logo} />
@@ -44,7 +45,7 @@ export function Layout({ lang }: { lang: Language }) {
               <ThemeToggle />
             </div>
           </div>
-        </Container>
+        </div>
       </header>
       <main id="main" className={styles.main} tabIndex={-1}>
         <Container>

@@ -11,6 +11,8 @@
 .skip:focus-visible { transform: none; }
 
 .header { border-block-end: 1px solid var(--color-line); }
+.headerInner { padding-inline: var(--gutter); }
+@media (min-width: 60rem) { .headerInner { padding-inline: var(--space-8); } }
 .bar {
   display: grid;
   grid-template-columns: auto 1fr;

@@ -318,7 +318,8 @@ Each change to the system's infrastructure is recorded here (newest first).
 
 ### 2026-12-28 — Header: menu centred
 
-- On screens ≥ 60rem the header grid is `1fr auto 1fr`: logo left, menu centred on the page, language and theme switches right. Phones unchanged (logo + controls on top, menu scrolls sideways below).
+- On screens ≥ 60rem the header grid is `1fr auto 1fr`: logo left, menu centred on the page, language and theme switches right.
+- The header no longer uses the page container: it spans the full width with 2rem side padding on wide screens (gutter on phones), so the logo and switches sit near the screen edges. Phones unchanged (logo + controls on top, menu scrolls sideways below).
 
 ### 2026-12-24 — Texts from the club bylaws
 
