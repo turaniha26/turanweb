@@ -1013,3 +1013,7 @@ Not done in week 1, still open:
 - First real content entries (R4).
 - GitHub Pages must be enabled in the repo settings (Source: GitHub Actions) and the Cloudflare record added.
 - The JS bundle is ~150 kB gzip (Zod included); review it in week 4.
+
+### 2026-12-29 — Sponsors: centred text and scrolling logo strip
+- `Sponsors.tsx` shows sponsor logos in a strip that scrolls left forever (CSS keyframes); 5 logos visible on ≥48rem, 3 on phones. Logos repeat so the loop is seamless; copies are `aria-hidden`. Pauses on hover/focus; with reduced motion it becomes a static centred row.
+- Page title and the "why support us" block are centred.
