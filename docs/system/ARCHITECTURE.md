@@ -1017,3 +1017,6 @@ Not done in week 1, still open:
 ### 2026-12-29 — Sponsors: centred text and scrolling logo strip
 - `Sponsors.tsx` shows sponsor logos in a strip that scrolls left forever (CSS keyframes); 5 logos visible on ≥48rem, 3 on phones. Logos repeat so the loop is seamless; copies are `aria-hidden`. Pauses on hover/focus; with reduced motion it becomes a static centred row.
 - Page title and the "why support us" block are centred.
+
+### 2026-12-29 — Sponsors: logo strip scrolled by hand, names shown
+- The automatic scrolling and the repeated logos were removed. The strip is a native horizontal scroller (swipe, trackpad, scrollbar, arrow keys) with each sponsor's name under the logo. At most 5 visible on ≥48rem, about 2 on phones; a row that fits is centred.

@@ -1,5 +1,4 @@
 // Sponsors page (/sponsors): sponsors from content/sponsors.
-import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { QueryState } from '../components/QueryState';
 import { useSponsors } from '../lib/data/hooks';
@@ -17,26 +16,26 @@ export default function Sponsors() {
     <>
       <h1 className={styles.title}>{t('pages.sponsors.title')}</h1>
       <QueryState query={query}>
-        {(items) => {
-          // Repeat the logos so one copy is at least 5 wide, then double it for a seamless loop.
-          const copies = Math.max(1, Math.ceil(5 / Math.max(items.length, 1)));
-          const run = Array.from({ length: copies * 2 }, (_, c) => items.map((s) => ({ s, c }))).flat();
-          return (
-            <div className={styles.strip}>
-              <ul className={styles.track} style={{ '--count': items.length * copies } as CSSProperties}>
-                {run.map(({ s, c }) => {
-                  const hidden = c > 0;
-                  const logo = <img src={s.logoUrl} alt={hidden ? '' : s.name} loading="lazy" decoding="async" />;
-                  return (
-                    <li key={`${s.id}-${c}`} className={styles.logo} aria-hidden={hidden || undefined}>
-                      {s.url ? <a href={s.url} rel="noopener noreferrer" tabIndex={hidden ? -1 : undefined}>{logo}</a> : logo}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          );
-        }}
+        {(items) => (
+          // Focusable so the strip can also be scrolled with the arrow keys.
+          <div className={styles.strip} role="region" tabIndex={0} aria-label={b('Sponsor logoları', 'Sponsor logos')}>
+            <ul className={styles.track}>
+              {items.map((s) => {
+                const body = (
+                  <>
+                    <img src={s.logoUrl} alt="" loading="lazy" decoding="async" />
+                    <span className={styles.name}>{s.name}</span>
+                  </>
+                );
+                return (
+                  <li key={s.id} className={styles.logo}>
+                    {s.url ? <a className={styles.item} href={s.url} rel="noopener noreferrer">{body}</a> : <div className={styles.item}>{body}</div>}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
       </QueryState>
       {/* Facts: club bylaws § 4.7.5.1, § 10.1–10.4 */}
       <section className={styles.why} aria-labelledby="why-title">
