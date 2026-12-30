@@ -4,7 +4,7 @@ Bu dosya, `SiteRevamp` dalında `main` dalına göre nelerin değiştiğini anla
 
 - **Nereden çıktı:** 29–30 Aralık 2026'da bütün dosyalar, sayfalar ve belgeler tarandı. 268 bulgu çıktı: 242'si düzeltildi, 6'sı açık, 16'sı kulübün kararını ya da içeriğini bekliyor, 4'ü bilerek bırakıldı.
 - **Tek tek bulgular ve kaynaklar:** [`docs/ai/audit-2026-12-29/`](docs/ai/audit-2026-12-29/README.md). Parantez içindeki kodlar (CODE-01 gibi) oradaki numaralardır.
-- **Yayın durumu:** Site yalnız `main` dalından yayımlanır. Bu dal `main` ile birleştirilene kadar canlı site değişmez.
+- **Yayın durumu:** Görünüşe bakabilmek için bu dal da https://preview.turanteam.tr adresinde yayımlanır (30 Aralık 2026). `main` dalına yapılan her push eski sürümü geri getirir. Birleştirdikten sonra `ci.yml` içindeki `SiteRevamp` satırları silinmeli.
 
 ---
 

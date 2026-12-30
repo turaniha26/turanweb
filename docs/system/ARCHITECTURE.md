@@ -335,6 +335,10 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 
 Each change to the system's infrastructure is recorded here (newest first).
 
+### 2026-12-30 — SiteRevamp is published for review
+
+- `ci.yml` also publishes the branch `SiteRevamp` to the preview address, after the same checks. A push to `main` replaces it with the version of `main`. Remove `SiteRevamp` from `ci.yml` after the merge.
+
 ### 2026-12-30 — Audit: 242 of 268 findings fixed, one workflow, browser tests
 
 Every file, every page and all documents were checked on 2026-12-29. Of the 268 findings 242 are fixed, 6 are open, 16 need the team and 4 were kept on purpose; the list with its sources is in [`docs/ai/audit-2026-12-29/`](../ai/audit-2026-12-29/README.md); what the next model needs is in [`docs/ai/MODEL-HANDOFF.md`](../ai/MODEL-HANDOFF.md) and [`AGENTS.md`](../../AGENTS.md).

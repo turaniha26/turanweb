@@ -1,4 +1,4 @@
-# Runs on every push and pull request: all checks, then (only on main) publishes the checked build to preview.turanteam.tr.
+# Runs on every push and pull request: all checks, then (only on main and, while its look is being reviewed, SiteRevamp) publishes the checked build to preview.turanteam.tr.
 # If one check fails, nothing is published and the old site stays online. The same checks on your computer: npm run check, npm run check:browser.
 name: Check and publish
 
@@ -11,10 +11,10 @@ on:
 permissions:
   contents: read
 
-# On other branches a new push replaces the running check. On main a running publication is always finished first.
+# On other branches a new push replaces the running check. On main and SiteRevamp a running publication is always finished first.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/SiteRevamp' }}
 
 jobs:
   check:
@@ -39,7 +39,7 @@ jobs:
         run: npm run check:browser
       # Packed before Lighthouse runs: its tool is not in package-lock.json, so it must not be able to change the published files
       - name: Pack the site
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && contains(fromJSON('["refs/heads/main", "refs/heads/SiteRevamp"]'), github.ref)
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: frontend/dist
@@ -57,7 +57,7 @@ jobs:
 
   publish:
     needs: check
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && contains(fromJSON('["refs/heads/main", "refs/heads/SiteRevamp"]'), github.ref)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
