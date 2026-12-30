@@ -236,6 +236,7 @@ npm run check:browser   # after a build: every page in your Chrome or Firefox, a
 | [`docs/design/DESIGN.md`](docs/design/DESIGN.md) | Design system |
 | [`CLAUDE.md`](CLAUDE.md) | Rules for Claude |
 | [`AGENTS.md`](AGENTS.md) | Rules for every other AI tool. State and open tasks: [`docs/ai/MODEL-HANDOFF.md`](docs/ai/MODEL-HANDOFF.md) |
+| [`SiteRevampadditions.md`](SiteRevampadditions.md) | Everything the branch `SiteRevamp` changes, in Turkish |
 
 Work on `main`. GitHub checks every push (`.github/workflows/ci.yml`) and publishes it only when all checks are green. Run `npm run check` before every commit, and `npm run check:browser` after a change to layout, navigation or behaviour.
 

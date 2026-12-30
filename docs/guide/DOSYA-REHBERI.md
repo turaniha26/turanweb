@@ -18,6 +18,7 @@ Teknik ve daha ayrıntılı sürümü: [`docs/system/REPO-MAP.md`](../system/REP
 | `README.md` | Repo'nun giriş sayfası, GitHub'da ilk görünen yazı. 🧭 tablosundaki tek tıkla açılan bağlantılarla fotoğraf yüklenir, içerik düzenlenir. Renkli klasör haritası da burada | Herkes okur | 🟡 |
 | `CLAUDE.md` | Yapay zekâ asistanı Claude'un bu projede uyduğu kurallar | R1 | 🔴 |
 | `AGENTS.md` | Aynı kuralların diğer yapay zekâ araçları (Codex, Cursor, Copilot gibi) için olanı | R1 | 🔴 |
+| `SiteRevampadditions.md` | `SiteRevamp` dalındaki bütün değişikliklerin listesi | R1, R2 | 🟡 |
 | `package.json` | Projenin kimlik kartı: hangi komutlar var, hangi Node sürümü gerekiyor | R1, R2 | 🔴 |
 | `package-lock.json` | İndirilen kütüphanelerin tam sürüm listesi. Otomatik oluşur | Hiç kimse elle | 🔴 |
 | `.nvmrc` | "Bu proje Node 24 ister" yazan tek satırlık dosya | R1 | 🔴 |

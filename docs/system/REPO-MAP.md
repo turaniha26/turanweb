@@ -23,6 +23,7 @@ Legend for **Affects**: 🌐 the live site · 🧪 CI result · 📦 the build o
 | `README.md` | Front door, in Turkish: 🧭 one-click upload/edit links to the work branch, coloured folder map, content examples, rules; developer section collapsed. Root, so GitHub shows it | 📄 Links break if folders move |
 | `CLAUDE.md` | Rules for Claude in this repo (branch, stack, design, tools). Must stay at the root: Claude Code reads it there | 📄 How AI-assisted work behaves |
 | `AGENTS.md` | The same rules for every other AI tool. Must stay at the root | 📄 Keep in step with `CLAUDE.md` |
+| `SiteRevampadditions.md` | Everything the branch `SiteRevamp` changes compared with `main`, in plain Turkish | 📄 Update while the branch is open |
 | `INSPIRATION.md` | Local only, gitignored: the source list | 🔒 Never commit |
 
 ## `.github/`
