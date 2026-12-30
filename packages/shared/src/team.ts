@@ -11,11 +11,12 @@ export const teamMember = z.object({
   name: z.string().min(1),
   roleTr: z.string().min(1),
   roleEn: z.string().min(1),
+  /** bio and links are not shown on the site yet. */
   bioTr: z.string().optional(),
   bioEn: z.string().optional(),
   photoUrl: asset.optional(),
   // No e-mail here: the repo is public.
-  links: z.object({ linkedin: url.optional(), github: url.optional() }).default({}),
+  links: z.strictObject({ linkedin: url.optional(), github: url.optional() }).default({}),
   department: department.optional(),
   // Department or team lead: shown first in its department.
   lead: z.boolean().default(false),
@@ -25,3 +26,4 @@ export const teamMember = z.object({
   active: z.boolean().default(true),
 });
 export type TeamMember = z.infer<typeof teamMember>;
+export type TeamMemberInput = z.input<typeof teamMember>;

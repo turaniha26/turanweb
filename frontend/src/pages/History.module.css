@@ -1,0 +1,8 @@
+/* Styles for History.tsx: a ruled timeline, date on the left and event on the right. */
+.timeline { list-style: none; margin: var(--space-8) 0 0; padding: 0; border-block-start: 2px solid var(--color-line-strong); }
+.timeline li { display: grid; gap: var(--space-2) var(--space-8); padding-block: var(--space-6); border-block-end: 1px solid var(--color-line); }
+@media (min-width: 48rem) { .timeline li { grid-template-columns: 14rem minmax(0, 1fr); } }
+.timeline time { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-text-muted); }
+.timeline h2 { font-size: var(--text-xl); }
+.timeline p { margin-block-start: var(--space-2); max-width: var(--measure); }
+.timeline img { margin-block-start: var(--space-4); width: 100%; max-width: 36rem; border-radius: var(--radius); }

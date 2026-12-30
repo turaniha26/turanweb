@@ -3,12 +3,15 @@ import { staticAdapter } from './static';
 import type { DataSource } from './types';
 
 // The API adapter (and Zod) is only loaded in API mode, so static builds stay small.
-const apiAdapter = (): Promise<DataSource> => import('./api').then((m) => m.apiAdapter);
-const lazy = <K extends keyof DataSource>(key: K) =>
-  ((...args: unknown[]) => apiAdapter().then((a) => (a[key] as (...x: unknown[]) => unknown)(...args))) as DataSource[K];
+const api = async (): Promise<DataSource> => (await import('./api')).apiAdapter;
 
 export const data: DataSource =
   import.meta.env.VITE_DATA_MODE === 'api'
-    ? { projects: lazy('projects'), project: lazy('project'), team: lazy('team'), history: lazy('history'), sponsors: lazy('sponsors'), meta: lazy('meta') }
+    ? {
+        projects: async () => (await api()).projects(),
+        project: async (slug) => (await api()).project(slug),
+        team: async () => (await api()).team(),
+        history: async () => (await api()).history(),
+        sponsors: async () => (await api()).sponsors(),
+      }
     : staticAdapter;
-export type { DataSource };

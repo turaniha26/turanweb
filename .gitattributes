@@ -1,0 +1,2 @@
+# Text files keep Unix line ends on every computer, also on Windows. Git finds pictures, videos and fonts by itself.
+* text=auto eol=lf

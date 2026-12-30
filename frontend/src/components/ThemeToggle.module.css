@@ -1,20 +1,17 @@
 /* Styles for ThemeToggle.tsx: a plain, square-edged button in the header. */
 .toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 2.5rem;
-  min-width: 5.5rem;
-  justify-content: center;
-  padding-inline: var(--space-3);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--color-text);
-  cursor: pointer;
-  transition: border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 2.75rem; min-width: 5.5rem; padding-inline: var(--space-3);
+  border: 1px solid var(--color-line-strong); border-radius: var(--radius);
+  background: transparent; color: var(--color-text); cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out);
 }
-.toggle:hover { border-color: var(--color-line-strong); }
-.toggle:active { transform: translateY(1px); }
+.toggle:hover { border-color: var(--color-signal); }
+/* Offers the other theme: --on-light / --on-dark come from tokens.css */
+.toDark, .toLight { align-items: center; gap: var(--space-2); }
+.toDark { display: var(--on-light); }
+.toLight { display: var(--on-dark); }
 .label { font-size: var(--text-sm); }
-@media (max-width: 40rem) { .toggle { min-width: 2.5rem; } .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+/* The full sentence is for screen readers; the short word is what is seen */
+.name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 40rem) { .toggle { min-width: 2.75rem; } .label { display: none; } }

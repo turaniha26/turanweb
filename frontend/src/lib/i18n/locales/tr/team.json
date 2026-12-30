@@ -1,0 +1,34 @@
+{
+  "title": "Ekip",
+  "description": "Hacı Şöhret Demiröz Fen Lisesi Turan Havacılık ve Bilişim Kulübü ekibi: yaklaşık 40 üye, beş departman ve nasıl çalıştığımız.",
+  "facts": "Yaklaşık 40 üye · 5 departman",
+  "soon": "İsimleri ve fotoğrafları yakında ekleyeceğiz.",
+  "photo": "Ekip fotoğrafımız",
+  "leadersTitle": "Yönetim",
+  "roles": {
+    "advisor": "Danışman öğretmen",
+    "captain": "Takım kaptanı",
+    "coordinator": "Takım koordinatörü",
+    "lead": "Departman kaptanı"
+  },
+  "howTitle": "Nasıl çalışıyoruz?",
+  "how": [
+    "Kulübümüzde beş departman var: mekanik, elektrik-elektronik, yazılım, tasarım ve PR. Her departmanı bir departman kaptanı yönetir. İki takım koordinatörü işlerin genel gidişini izler; takım kaptanı departmanlar arasındaki uyumu sağlar ve ortak takvimi yürütür. Danışman öğretmenimizin ve okul müdürlüğünün gözetiminde çalışırız.",
+    "Görevleri kısa çalışma dönemleri (sprint) hâlinde planlıyor, görev panomuz Planka’da takip ediyoruz. Her üye kendi çalışmasını belgeler; böylece üretilen bilgi kulübün arşivinde kalır."
+  ],
+  "departmentsLabel": "Departmanlar",
+  "what": {
+    "mechanical": "Gövde, iniş takımı ve montaj. Tasarım departmanının hazırladığı 3D modellerden parçaları üretir ve birleştirir.",
+    "electronics": "Güç sistemleri, uçuş kontrol kartı, sensörler, haberleşme ve kablolama.",
+    "software": "Uçuş yazılımı, yer istasyonu, otonomi ve görüntü işleme.",
+    "design": "Araçların ve parçaların 3D modellerini hazırlar, üretim malzemesini ve tekniğini belirler.",
+    "pr": "Halkla ilişkiler: sponsorluk ve dış bağlantılar, kulüp içi iletişim ve sosyal medya."
+  },
+  "alumniShort": "Mezunlar",
+  "alumniTitle": "Mezunlarımız",
+  "alumniText": "Takımda emeği geçen ve okuldan mezun olan üyeler.",
+  "alumniSoon": "Mezun listemiz hazırlanıyor.",
+  "classOf": "Mezuniyet yılı",
+  "name": "Ad soyad",
+  "department": "Departman"
+}

@@ -1,0 +1,23 @@
+# Once a week Dependabot opens pull requests with newer versions of our packages and GitHub Actions. The checks in ci.yml run on each of them.
+# Small updates come together in one request, large ones (a new first number) alone. New versions wait 7 days (large ones 30), so that a bad release is noticed first.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday, time: '06:00', timezone: Europe/Istanbul }
+    cooldown: { default-days: 7, semver-major-days: 30 }
+    groups:
+      npm-minor-patch:
+        patterns: ['*']
+        update-types: [minor, patch]
+    ignore:
+      # Must fit the Node version in .nvmrc
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday, time: '06:00', timezone: Europe/Istanbul }
+    cooldown: { default-days: 7 }
+    groups:
+      actions:
+        patterns: ['*']

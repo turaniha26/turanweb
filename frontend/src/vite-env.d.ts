@@ -6,4 +6,3 @@ interface ImportMetaEnv {
   readonly VITE_API_URL: string;
   readonly VITE_ENABLE_PANEL: 'true' | 'false';
 }
-declare const __BUILD_TIME__: number;

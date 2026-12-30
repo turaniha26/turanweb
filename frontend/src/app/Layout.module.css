@@ -4,6 +4,7 @@
   inset-inline-start: var(--space-4);
   inset-block-start: var(--space-4);
   padding: var(--space-2) var(--space-4);
+  z-index: 3;
   background: var(--color-signal);
   color: var(--color-signal-contrast);
   transform: translateY(-200%);
@@ -13,7 +14,7 @@
 .header { border-block-end: 1px solid var(--color-line); }
 .headerInner { padding-inline: var(--gutter); }
 /* Wide screens: a quarter of the way from 2rem towards the page-container edge (~62px at 1440px) */
-@media (min-width: 60rem) { .headerInner { padding-inline: calc((max(0px, (100vw - var(--container)) / 2) + var(--gutter) + 3 * var(--space-8)) / 4); } }
+@media (min-width: 60rem) { .headerInner { padding-inline: calc((max(0px, (100% - var(--container)) / 2) + var(--gutter) + 3 * var(--space-8)) / 4); } }
 .bar {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -31,9 +32,10 @@
 .logo { height: 2rem; }
 .controls { grid-area: controls; justify-self: end; display: flex; align-items: center; gap: var(--space-2); }
 .nav { grid-area: nav; min-width: 0; }
-/* Phone: one line that scrolls sideways instead of wrapping (wrapping changed with word length per language) */
+/* Phone: one line that scrolls sideways instead of wrapping (wrapping changed with word length per language).
+   A scrolling box cuts off what stands outside it: 4px of room keep the focus ring whole, without moving anything. */
 .nav ul {
-  display: flex; align-items: center; gap: var(--space-4); margin: 0; padding: 0; list-style: none;
+  display: flex; align-items: center; gap: var(--space-4); margin: -4px; padding: 4px; list-style: none;
   overflow-x: auto; scrollbar-width: none; white-space: nowrap;
 }
 .nav ul::-webkit-scrollbar { display: none; }
@@ -47,7 +49,7 @@
 .nav a:hover { text-decoration-line: underline; }
 .nav a[aria-current='page'] { text-decoration-line: underline; text-decoration-color: var(--color-signal); text-decoration-thickness: 3px; }
 
-.main { padding-block: var(--space-12); min-height: 60svh; }
+.main { padding-block: var(--space-12); }
 
 .footer {
   border-block-start: 1px solid var(--color-line);
@@ -57,12 +59,15 @@
 }
 .footerGrid { display: grid; gap: var(--space-8); }
 @media (min-width: 48rem) { .footerGrid { grid-template-columns: 2fr 1fr 1fr; } }
-.footerSchool { margin: 0; color: var(--color-text); }
+.footerName { color: var(--color-text); }
+.footerName strong { font-weight: 600; }
 .footerHead { margin: 0 0 var(--space-3); font-size: var(--text-base); font-weight: 800; }
 .footerList { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
-.footerList a { color: var(--color-text); text-decoration: none; display: inline-flex; min-height: 1.75rem; align-items: center; gap: var(--space-1); }
+.footerList a { color: var(--color-text); text-decoration: none; display: inline-flex; min-height: 1.75rem; align-items: center; }
 .footerList a:hover { color: var(--color-signal-text); text-decoration: underline; }
 .footerNote { display: block; color: var(--color-text-muted); }
+/* On paper only the content counts */
+@media print { .nav, .controls { display: none; } }
 /* Narrow phones: all five links must fit on one line without sideways scrolling */
 @media (max-width: 30rem) { .nav ul { gap: var(--space-3); } .nav a { font-size: var(--text-sm); } }
 /* 320 px phones only (below 22rem, so 360 px is untouched): tighter gaps and normal weight so the Turkish menu fits */

@@ -1,0 +1,34 @@
+{
+  "title": "Team",
+  "description": "The Turan Aviation and Informatics Club team at Hacı Şöhret Demiröz Science High School: about 40 members, five departments and how we work.",
+  "facts": "About 40 members · 5 departments",
+  "soon": "Names and photos will be added soon.",
+  "photo": "Our team photo",
+  "leadersTitle": "Leadership",
+  "roles": {
+    "advisor": "Teacher advisor",
+    "captain": "Team captain",
+    "coordinator": "Team coordinator",
+    "lead": "Department captain"
+  },
+  "howTitle": "How we work",
+  "how": [
+    "The club has five departments: mechanical, electrical and electronics, software, design, and PR. Each is led by a department captain. Two team coordinators monitor overall progress, and the team captain keeps the departments in step and runs the shared schedule. We work under the supervision of our teacher advisor and the school administration.",
+    "We plan our work in short cycles (sprints) and track it on Planka, our task board. Every member documents their own work, so what we learn stays in the club’s archive."
+  ],
+  "departmentsLabel": "Departments",
+  "what": {
+    "mechanical": "Airframe, landing gear and assembly. Makes the parts from the Design department’s 3D models and assembles them.",
+    "electronics": "Power systems, flight controller, sensors, communications and wiring.",
+    "software": "Flight software, ground station, autonomy and image processing.",
+    "design": "Makes the 3D models of the aircraft and parts, and chooses the materials and production method.",
+    "pr": "Public relations: sponsorship and external relations, internal communication and social media."
+  },
+  "alumniShort": "Alumni",
+  "alumniTitle": "Our alumni",
+  "alumniText": "Members who worked on the team and have graduated.",
+  "alumniSoon": "Our alumni list is being prepared.",
+  "classOf": "Graduation year",
+  "name": "Name",
+  "department": "Department"
+}

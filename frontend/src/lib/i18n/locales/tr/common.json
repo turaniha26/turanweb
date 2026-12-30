@@ -1,57 +1,17 @@
 {
+  "club": "Turan Havacılık ve Bilişim Kulübü",
+  "school": "Hacı Şöhret Demiröz Fen Lisesi",
   "skipToContent": "İçeriğe geç",
+  "homeLabel": "TURAN ana sayfa",
   "nav": {
+    "label": "Ana menü",
     "home": "Ana sayfa",
     "projects": "Projeler",
     "team": "Ekip",
     "history": "Geçmiş",
     "sponsors": "Sponsorlar"
   },
-  "langSwitch": "English",
   "langSwitchLabel": "Switch to English",
-  "loading": "Yükleniyor",
-  "error": "İçerik yüklenemedi.",
-  "empty": "Bu bölümün içeriği hazırlanıyor.",
-  "notFound": {
-    "title": "Sayfa bulunamadı",
-    "back": "Ana sayfaya dön"
-  },
-  "pages": {
-    "home": {
-      "title": "Turan Havacılık ve Bilişim Kulübü"
-    },
-    "projects": {
-      "title": "Projeler",
-      "description": "Turan Havacılık ve Bilişim Kulübü'nün tasarladığı ve ürettiği insansız hava araçları: durum, yarışma ve teknik özellikler."
-    },
-    "project": {
-      "back": "Tüm projeler"
-    },
-    "team": {
-      "title": "Ekip",
-      "description": "Turan Havacılık ve Bilişim Kulübü ekibi: yazılım, mekanik, elektrik-elektronik, tasarım ve PR departmanları ile mezunlarımız."
-    },
-    "history": {
-      "title": "Geçmiş",
-      "description": "Turan Havacılık ve Bilişim Kulübü'nün kuruluşundan bugüne önemli olaylar."
-    },
-    "sponsors": {
-      "title": "Sponsorlar",
-      "description": "Turan Havacılık ve Bilişim Kulübü'nü destekleyen kurumlar ve sponsorluk bilgileri."
-    }
-  },
-  "footer": {
-    "school": "Hacı Şöhret Demiröz Fen Lisesi",
-    "instagram": "Instagram",
-    "follow": "Takip et",
-    "tools": "Ekip araçları",
-    "gitNote": "Kod depomuz · üye girişi",
-    "plankaNote": "Görev panomuz · üye girişi"
-  },
-  "meta": {
-    "description": "Hacı Şöhret Demiröz Fen Lisesi Turan Havacılık ve Bilişim Kulübü: projeler, ekip, geçmiş ve sponsorlar."
-  },
-  "homeLabel": "TURAN ana sayfa",
   "theme": {
     "to": {
       "dark": "Koyu temaya geç",
@@ -61,5 +21,40 @@
       "dark": "Koyu",
       "light": "Açık"
     }
+  },
+  "loading": "Yükleniyor",
+  "error": "İçerik yüklenemedi. Sayfayı yenilemeyi deneyin.",
+  "empty": "Bu bölüm hazırlanıyor.",
+  "status": {
+    "concept": "Planlanan",
+    "prototype": "Prototip",
+    "flight-tested": "Uçuş testi yapıldı"
+  },
+  "photoSoon": "Fotoğraf yakında",
+  "videoSoon": "Video yakında",
+  "departments": {
+    "mechanical": "Mekanik",
+    "electronics": "Elektrik-Elektronik",
+    "software": "Yazılım",
+    "design": "Tasarım",
+    "pr": "PR"
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "text": "Bu adreste bir sayfa yok. Adres yanlış yazılmış ya da sayfa taşınmış olabilir; menüden devam edebilirsiniz.",
+    "back": "Ana sayfaya dön"
+  },
+  "crash": {
+    "title": "Sayfa açılamadı",
+    "text": "Site güncellenmiş ya da bağlantı kesilmiş olabilir. Sayfayı yenilemek genellikle sorunu çözer.",
+    "reload": "Sayfayı yenile"
+  },
+  "footer": {
+    "follow": "Takip et",
+    "instagram": "Instagram",
+    "members": "Üyeler için",
+    "git": "Kod deposu (Git)",
+    "planka": "Görev panosu (Planka)",
+    "signIn": "üye girişi gerekir"
   }
 }

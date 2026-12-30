@@ -1,68 +1,75 @@
 [
   {
-    "slug": "bartu",
-    "titleTr": "Bartu",
-    "titleEn": "Bartu",
-    "summaryTr": "Ahşap hazır gövde üzerine kurduğumuz sabit kanatlı uçak.",
-    "summaryEn": "A fixed-wing aircraft we built on a ready-made wooden airframe.",
-    "tags": [
-      "sabit kanat",
-      "ahşap gövde"
-    ],
-    "coverImage": "/images/projects/high-wing.avif",
-    "sort": 1
-  },
-  {
     "slug": "canan",
     "titleTr": "Canan",
     "titleEn": "Canan",
     "summaryTr": "Gövdesi 3D yazıcıyla plastikten basılmış sabit kanatlı uçak.",
-    "summaryEn": "A fixed-wing aircraft with a 3D-printed plastic airframe.",
-    "tags": [
-      "sabit kanat",
-      "3D baskı"
+    "summaryEn": "A fixed-wing aeroplane with a 3D-printed plastic airframe.",
+    "specs": [
+      { "labelTr": "Tür", "labelEn": "Type", "valueTr": "Sabit kanat", "valueEn": "Fixed wing" },
+      { "labelTr": "Gövde", "labelEn": "Airframe", "valueTr": "3D baskı plastik", "valueEn": "3D-printed plastic" }
     ],
-    "coverImage": "/images/projects/fixed-wing.avif",
-    "sort": 2
+    "tags": ["sabit kanat", "3D baskı"],
+    "coverImage": "/images/projects/canan.avif",
+    "coverAltTr": "Beyaz gövdeli; burnunda, kuyruğunda ve kanat ucunda turuncu parçalar olan sabit kanatlı uçak, ofis sandalyesinin üzerinde",
+    "coverAltEn": "White fixed-wing aeroplane with orange details on the nose, tail and wingtip, resting on an office chair",
+    "featured": true,
+    "sort": 1
   },
   {
     "slug": "cenan",
     "titleTr": "Cenan",
     "titleEn": "Cenan",
-    "summaryTr": "Turuncu H gövdeli dört rotorlu dronumuz.",
-    "summaryEn": "Our quadcopter with an orange H-frame.",
-    "tags": [
-      "quadcopter",
-      "H gövde"
+    "summaryTr": "Turuncu H gövdeli, dört rotorlu dronumuz.",
+    "summaryEn": "Our drone, a quadcopter with an orange H-frame.",
+    "specs": [
+      { "labelTr": "Tür", "labelEn": "Type", "valueTr": "Quadcopter (dört rotorlu)", "valueEn": "Quadcopter" },
+      { "labelTr": "Gövde", "labelEn": "Airframe", "valueTr": "Turuncu H gövde", "valueEn": "Orange H-frame" },
+      { "labelTr": "Uçuş kontrol kartı", "labelEn": "Flight controller", "valueTr": "CubePilot", "valueEn": "CubePilot" }
     ],
-    "coverImage": "/images/projects/quadcopter.avif",
+    "tags": ["quadcopter", "H gövde"],
+    "coverImage": "/images/projects/cenan.avif",
+    "coverAltTr": "Turuncu H gövdeli, kırmızı ve yeşil pervaneli, CubePilot uçuş kontrol kartlı dron, masanın üzerinde",
+    "coverAltEn": "Drone with an orange H-frame, red and green propellers and a CubePilot flight controller, on a table",
+    "featured": true,
+    "sort": 2
+  },
+  {
+    "slug": "bartu",
+    "titleTr": "Bartu",
+    "titleEn": "Bartu",
+    "summaryTr": "Hazır ahşap gövde üzerine kurduğumuz sabit kanatlı uçak.",
+    "summaryEn": "A fixed-wing aeroplane we built on a ready-made wooden airframe.",
+    "specs": [
+      { "labelTr": "Tür", "labelEn": "Type", "valueTr": "Sabit kanat", "valueEn": "Fixed wing" },
+      { "labelTr": "Gövde", "labelEn": "Airframe", "valueTr": "Hazır ahşap gövde", "valueEn": "Ready-made wooden airframe" }
+    ],
+    "tags": ["sabit kanat", "ahşap gövde"],
+    "coverImage": "/images/projects/bartu.avif",
+    "coverAltTr": "Beyaz-lacivert, yüksek kanatlı küçük uçak, karo zeminde",
+    "coverAltEn": "Small white and navy high-wing aeroplane on a tiled floor",
+    "featured": true,
     "sort": 3
   },
   {
     "slug": "cnc",
     "titleTr": "CNC",
     "titleEn": "CNC",
-    "summaryTr": "Kulübümüzün CNC projesi.",
-    "summaryEn": "The club's CNC project.",
-    "tags": [
-      "atölye"
-    ],
+    "summaryTr": "CNC (bilgisayar kontrollü tezgâh) projemiz. Ayrıntılar yakında.",
+    "summaryEn": "Our CNC (computer-controlled machining) project. Details coming soon.",
+    "tags": ["atölye"],
     "sort": 4
   },
   {
     "slug": "quadcopter-aruco",
-    "titleTr": "Kameralı quadcopter: ArUco testleri",
-    "titleEn": "Camera quadcopter: ArUco tests",
-    "summaryTr": "Kamerayla ArUco işaretçilerini tanımayı test edeceğimiz quadcopter.",
-    "summaryEn": "A quadcopter for testing camera recognition of ArUco markers.",
-    "bodyTr": "Sıradaki projemiz. Quadcopter'a takılan kamerayla yerdeki ArUco işaretçilerini tanımayı deneyeceğiz. Bu testler, VTOL projesinin otomatik iniş sisteminin temelini oluşturacak.",
-    "bodyEn": "Our next project. With a camera on a quadcopter we will test recognising ArUco markers on the ground. These tests are the base of the automatic landing system of the VTOL project.",
+    "titleTr": "Kameralı dron: ArUco testleri",
+    "titleEn": "Camera drone: ArUco tests",
+    "summaryTr": "Kameranın tanıyabildiği siyah beyaz kare işaretleri (ArUco) algılamayı test edeceğimiz dron.",
+    "summaryEn": "A drone for testing how well a camera detects ArUco markers: black-and-white squares it can read.",
+    "bodyTr": "Sıradaki projemiz. Drona takılan kamerayla yerdeki ArUco işaretçilerini tanımayı deneyeceğiz. Bu testler, VTOL projesinin otomatik iniş sisteminin temelini oluşturacak.",
+    "bodyEn": "Our next project. With a camera on a drone, we will test how well it recognises ArUco markers on the ground. These tests will form the basis of the VTOL project’s automatic landing system.",
     "status": "concept",
-    "tags": [
-      "quadcopter",
-      "kamera",
-      "ArUco"
-    ],
+    "tags": ["quadcopter", "kamera", "ArUco"],
     "sort": 5
   },
   {
@@ -71,14 +78,10 @@
     "titleEn": "VTOL: automatic landing with ArUco",
     "summaryTr": "Dikey kalkıp inebilen, ArUco işaretçisine kendi kendine inecek hava aracı.",
     "summaryEn": "A vertical take-off and landing aircraft that will land on an ArUco marker by itself.",
-    "bodyTr": "Quadcopter testleri tamamlandıktan sonra, aynı kamera ve ArUco sistemini bir VTOL'a taşıyacağız. Hedef, işaretçiyi görüp otomatik iniş yapması.",
-    "bodyEn": "Once the quadcopter tests are done, we will move the same camera and ArUco system onto a VTOL. The goal is for it to see the marker and land automatically.",
+    "bodyTr": "Dron testleri tamamlandıktan sonra aynı kamera ve ArUco sistemini bir VTOL’a taşıyacağız. Hedefimiz, aracın işaretçiyi görüp otomatik iniş yapması.",
+    "bodyEn": "Once the drone tests are done, we will move the same camera and ArUco system onto a VTOL. The goal is for it to see the marker and land automatically.",
     "status": "concept",
-    "tags": [
-      "VTOL",
-      "otomatik iniş",
-      "ArUco"
-    ],
+    "tags": ["VTOL", "otomatik iniş", "ArUco"],
     "sort": 6
   }
 ]

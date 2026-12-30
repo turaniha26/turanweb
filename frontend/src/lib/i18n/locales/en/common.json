@@ -1,57 +1,17 @@
 {
+  "club": "Turan Aviation and Informatics Club",
+  "school": "Hacı Şöhret Demiröz Science High School",
   "skipToContent": "Skip to content",
+  "homeLabel": "TURAN home",
   "nav": {
+    "label": "Main menu",
     "home": "Home",
     "projects": "Projects",
     "team": "Team",
     "history": "History",
     "sponsors": "Sponsors"
   },
-  "langSwitch": "Türkçe",
   "langSwitchLabel": "Türkçeye geç",
-  "loading": "Loading",
-  "error": "Content could not be loaded.",
-  "empty": "Content for this section is on its way.",
-  "notFound": {
-    "title": "Page not found",
-    "back": "Back to home"
-  },
-  "pages": {
-    "home": {
-      "title": "Turan Aviation and Informatics Club"
-    },
-    "projects": {
-      "title": "Projects",
-      "description": "Unmanned aircraft designed and built by the Turan Aviation and Informatics Club: status, competitions and specifications."
-    },
-    "project": {
-      "back": "All projects"
-    },
-    "team": {
-      "title": "Team",
-      "description": "The Turan Aviation and Informatics Club team: software, mechanical, electrical-electronics, design and PR departments, plus our alumni."
-    },
-    "history": {
-      "title": "History",
-      "description": "Key events of the Turan Aviation and Informatics Club since its founding."
-    },
-    "sponsors": {
-      "title": "Sponsors",
-      "description": "Organisations supporting the Turan Aviation and Informatics Club, and how to become a sponsor."
-    }
-  },
-  "footer": {
-    "school": "Hacı Şöhret Demiröz Science High School",
-    "instagram": "Instagram",
-    "follow": "Follow",
-    "tools": "Team tools",
-    "gitNote": "Our code repository · member sign-in",
-    "plankaNote": "Our task board · member sign-in"
-  },
-  "meta": {
-    "description": "Turan Aviation and Informatics Club of Hacı Şöhret Demiröz Science High School: projects, team, history and sponsors."
-  },
-  "homeLabel": "TURAN home",
   "theme": {
     "to": {
       "dark": "Switch to dark theme",
@@ -61,5 +21,40 @@
       "dark": "Dark",
       "light": "Light"
     }
+  },
+  "loading": "Loading",
+  "error": "Content could not be loaded. Try reloading the page.",
+  "empty": "This section is being prepared.",
+  "status": {
+    "concept": "Planned",
+    "prototype": "Prototype",
+    "flight-tested": "Flight-tested"
+  },
+  "photoSoon": "Photo coming soon",
+  "videoSoon": "Video coming soon",
+  "departments": {
+    "mechanical": "Mechanical",
+    "electronics": "Electrical and Electronics",
+    "software": "Software",
+    "design": "Design",
+    "pr": "PR"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "There is no page at this address. It may be misspelled, or the page may have moved. You can continue from the menu.",
+    "back": "Back to the home page"
+  },
+  "crash": {
+    "title": "This page did not open",
+    "text": "The site may have been updated, or the connection was lost. Reloading usually fixes it.",
+    "reload": "Reload the page"
+  },
+  "footer": {
+    "follow": "Follow",
+    "instagram": "Instagram",
+    "members": "For members",
+    "git": "Code repository (Git)",
+    "planka": "Task board (Planka)",
+    "signIn": "member sign-in required"
   }
 }

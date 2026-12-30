@@ -1,9 +1,8 @@
 // Picks the Turkish or English version of a content field (titleTr / titleEn) for the current language.
-import { useTranslation } from 'react-i18next';
+import { useLang } from '../../app/paths';
 
-/** Picks the `_tr` / `_en` field of a content record for the active language. */
+/** Falls back to Turkish when the English field is missing. */
 export function useLocalized() {
-  const { i18n } = useTranslation();
-  const en = i18n.language === 'en';
-  return (tr: string | undefined, enText: string | undefined) => (en ? enText ?? tr : tr) ?? '';
+  const lang = useLang();
+  return (tr: string | undefined, en: string | undefined) => (lang === 'en' ? en ?? tr : tr) ?? '';
 }

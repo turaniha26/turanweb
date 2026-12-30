@@ -1,91 +1,78 @@
-/* Styles for Home.tsx: brutalist-industrial layout. Each section uses a different structure on a shared 12-column grid. */
-.sectionTitle { font-family: var(--font-display); font-size: var(--text-3xl); line-height: var(--leading-tight); margin: 0 0 var(--space-8); }
+/* Styles for Home.tsx: brutalist-industrial layout, each section with its own structure, separated by rules. */
+.sectionTitle { font-size: var(--text-3xl); margin-block-end: var(--space-8); }
+.section { padding-block: var(--space-16); border-block-start: 2px solid var(--color-line-strong); }
 
-/* Hero: breaks out of the container to full width */
+/* Hero: edge to edge, directly under the header. The text never stands on the video: moving pictures are light in one place and dark in another, so no text colour would stay readable. */
 .hero {
-  position: relative; display: grid; grid-template-rows: auto auto;
-  margin-inline: calc(50% - 50vw); margin-block-start: calc(var(--space-12) * -1);
-  background: var(--color-band-bg); color: var(--color-band-text);
-  border-block-end: 1px solid var(--color-band-line);
-  --color-line-strong: var(--color-band-muted);
+  display: grid; margin-block-start: calc(var(--space-12) * -1);
+  background: var(--color-band-bg); color: var(--color-band-text); border-block-end: 1px solid var(--color-band-line);
 }
-.heroVideo { position: relative; display: grid; margin: var(--space-4); aspect-ratio: 16 / 9; }
-@media (min-width: 60rem) {
-  .hero { grid-template-rows: 1fr auto; min-height: min(88svh, 52rem); }
-  .heroVideo { position: absolute; inset: var(--space-4); margin: 0; aspect-ratio: auto; }
-}
-.heroVideo > * { flex: 1; }
-@media (min-width: 60rem) { .heroVideo > * { justify-content: flex-start; padding-block-start: var(--space-8); } }
-.heroCopy {
-  position: relative; align-self: end; display: grid; gap: var(--space-6);
-  padding: var(--space-8) var(--gutter); max-width: var(--container); width: 100%; margin-inline: auto;
-}
-@media (min-width: 60rem) { .heroCopy { grid-template-columns: 7fr 4fr; align-items: end; } }
-.heroTitle { font-family: var(--font-display); font-size: var(--text-display); line-height: 0.95; letter-spacing: -0.02em; margin: 0; text-transform: uppercase; }
+.heroVideo { display: grid; margin: var(--space-4) var(--space-4) 0; aspect-ratio: 16 / 9; }
+.heroVideo > * { background: var(--color-band-line); }
+.heroCopy { display: grid; gap: var(--space-6); width: 100%; max-width: var(--container); margin-inline: auto; padding: var(--space-8) var(--gutter); }
+.heroTitle { font-size: var(--text-display); line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; }
 /* Full club name under the one-word mark: same face, a quarter of the size */
 .heroSub { display: block; margin-block-start: var(--space-3); font-size: var(--text-2xl); line-height: var(--leading-tight); letter-spacing: 0; }
-.heroAside { display: grid; gap: var(--space-3); }
+.heroLede { font-size: var(--text-lg); max-width: 34ch; }
+@media (min-width: 60rem) {
+  /* The video takes the height that the text band leaves */
+  .hero { min-height: min(88svh, 60rem); grid-template-rows: 1fr auto; }
+  .heroVideo { aspect-ratio: auto; min-height: 18rem; }
+  .heroCopy { grid-template-columns: 7fr 4fr; align-items: end; }
+}
+
 /* About: title, then the statement and the photo side by side at equal width and equal height */
 .about { display: grid; gap: var(--space-6); padding-block: var(--space-24) var(--space-16); }
-.aboutPhoto { aspect-ratio: 3 / 2; }
+.about .sectionTitle { margin: 0; }
+.statement { font-size: var(--text-xl); max-width: 38ch; }
+.aboutPhoto { display: grid; aspect-ratio: 3 / 2; }
 @media (min-width: 60rem) {
-  .about { grid-template-columns: 2fr 5fr 5fr; align-items: stretch; }
-  .aboutPhoto { aspect-ratio: auto; min-height: 18rem; display: grid; }
+  .about { grid-template-columns: 2fr 5fr 5fr; }
+  .aboutPhoto { aspect-ratio: auto; min-height: 18rem; }
 }
-.statement :global(span:nth-child(2)) { font-size: var(--text-xl); }
-.statementText { margin: 0; font-size: var(--text-xl); line-height: var(--leading-body); max-width: 38ch; }
-.heroLede { margin: 0; font-size: var(--text-lg); line-height: var(--leading-body); max-width: 34ch; color: var(--color-band-text); }
 
-/* Aircraft catalog: rows, thick top rule */
-.catalog { padding-block: var(--space-16); border-block-start: 1px solid var(--color-line-strong); }
-.catalogList { list-style: none; margin: 0; padding: 0; }
-.catalogRow { display: grid; gap: var(--space-6); padding-block: var(--space-8); border-block-start: 1px solid var(--color-line); }
-@media (min-width: 48rem) { .catalogRow { grid-template-columns: 5fr 6fr; } }
-.catalogPhoto { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-surface); }
+/* Aircraft: one ruled row each */
+.catalog { list-style: none; margin: 0; padding: 0; }
+.catalogRow { position: relative; display: grid; gap: var(--space-6); padding-block: var(--space-8); border-block-start: 1px solid var(--color-line); }
+@media (min-width: 48rem) { .catalogRow { grid-template-columns: 5fr 6fr; gap: var(--space-8); } }
+.catalogPhoto { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-surface); border-radius: var(--radius); }
 .catalogText { display: grid; gap: var(--space-4); align-content: start; }
-.catalogName { font-family: var(--font-display); font-size: var(--text-2xl); margin: 0; }
-.catalogName a { color: inherit; text-decoration: none; }
-.catalogName a:hover { text-decoration: underline; text-decoration-color: var(--color-signal); text-underline-offset: 0.2em; }
-.specs { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-block-start: 1px solid var(--color-line); }
-.specs > div { padding-block: var(--space-2); border-block-end: 1px solid var(--color-line); }
-.specs dt { font-size: var(--text-sm); color: var(--color-text-muted); }
-.specs dd { margin: 0; }
+.catalogName { font-size: var(--text-2xl); }
+.catalogName a { text-decoration: none; }
+/* The whole row opens the project, not only its name */
+.catalogName a::after { content: ''; position: absolute; inset: 0; }
+.catalogRow:hover .catalogName a { text-decoration: underline; text-decoration-color: var(--color-signal); }
+.more { border-block-start: 1px solid var(--color-line); padding-block-start: var(--space-4); }
+.more a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-decoration: none; }
+.more a:hover { text-decoration: underline; text-decoration-color: var(--color-signal); text-decoration-thickness: 2px; }
 
-/* Results ledger */
-
-/* Team by discipline */
-.team { padding-block: var(--space-16); border-block-start: 1px solid var(--color-line-strong); display: grid; gap: var(--space-6); }
-.disciplines { display: grid; }
-.disciplines { grid-template-columns: 1fr; }
-@media (max-width: 47.99rem) { .discipline { border-inline-start: 0; border-block-start: 1px solid var(--color-line); padding-inline: 0; grid-template-columns: 1fr 1fr; grid-template-rows: auto; align-items: start; } }
-@media (min-width: 48rem) { .disciplines { grid-template-columns: repeat(5, 1fr); } }
-.discipline { padding: var(--space-4); grid-template-rows: auto 1fr; border-inline-start: 1px solid var(--color-line); display: grid; gap: var(--space-4); }
-.discipline h3 { margin: 0; font-family: var(--font-display); font-size: var(--text-lg); }
-
-/* Sponsor strip */
-.sponsors { padding-block: var(--space-16); display: grid; gap: var(--space-4); border-block-start: 1px solid var(--color-line-strong); }
-.strip { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
-.strip > * { min-height: 5rem; }
-.logo { display: block; max-width: 100%; max-height: 5rem; width: auto; height: auto; object-fit: contain; justify-self: center; align-self: center; }
-.sponsor { display: grid; align-content: center; justify-items: center; gap: var(--space-4); margin: 0; }
-.sponsorName { font-size: var(--text-sm); color: var(--color-text-muted); text-align: center; }
-/* Small screens: smaller columns, so logos sit two (or more) per row instead of one wide column */
-@media (max-width: 47.99rem) { .strip { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--space-3); } }
-
-/* Audience actions: large ruled rows */
-.audiences ul { list-style: none; margin: 0; padding: 0; }
-.audiences li { border-block-end: 1px solid var(--color-line); }
-.row {
-  color: inherit; text-decoration: none;
-  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-4);
-  padding-block: var(--space-8);
+/* Team: one ruled column per department; on phones one row each. The whole field opens the department. */
+.departments { display: grid; }
+.department { --photo-shape: 4 / 5; position: relative; display: grid; gap: var(--space-4); align-content: start; }
+.department h3 { font-size: var(--text-lg); }
+.department h3 a { text-decoration: none; }
+.department h3 a::after { content: ''; position: absolute; inset: 0; }
+.department:hover h3 a { text-decoration: underline; text-decoration-color: var(--color-signal); }
+@media (max-width: 47.99rem) { .department { grid-template-columns: minmax(0, 1fr) 8rem; padding-block: var(--space-4); border-block-start: 1px solid var(--color-line); } }
+@media (min-width: 48rem) {
+  .departments { grid-template-columns: repeat(3, 1fr); row-gap: var(--space-8); }
+  /* All names of a row on one grid line and all photos on the next: a name on two lines does not push its photo down */
+  .department { grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--space-4); padding: 0 var(--space-4) var(--space-2); border-inline-start: 1px solid var(--color-line); }
 }
-.who { font-size: var(--text-sm); color: var(--color-text-muted); }
-.act { font-family: var(--font-display); font-weight: 800; font-stretch: var(--display-stretch); font-size: var(--text-3xl); line-height: var(--leading-tight); }
-.arrow { white-space: nowrap; }
-@media (max-width: 30rem) { .act { font-size: var(--text-2xl); } }
-.row:hover .act, .row:focus-visible .act { color: var(--color-signal-text); }
+@media (min-width: 60rem) { .departments { grid-template-columns: repeat(5, 1fr); } }
 
-/* Wrapper for everything after the hero: holds the background flight path */
-.flight { position: relative; isolation: isolate; }
-.flight > section { position: relative; z-index: 1; }
+/* Sponsors: two per row on phones, as many as fit on wide screens */
+.sponsors { display: grid; gap: var(--space-6) var(--space-4); grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 48rem) { .sponsors { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); } }
+
+/* Audience actions: large ruled rows; on phones the label stands above the action */
+.audiences ul { list-style: none; margin: 0; padding: 0; border-block-start: 2px solid var(--color-line-strong); }
+.audiences li { border-block-end: 1px solid var(--color-line); }
+.row { display: grid; gap: var(--space-2); padding-block: var(--space-6); text-decoration: none; }
+.who { font-size: var(--text-sm); color: var(--color-text-muted); }
+.act { font-family: var(--font-display); font-weight: 800; font-stretch: var(--display-stretch); font-size: var(--text-2xl); line-height: var(--leading-tight); }
+@media (min-width: 48rem) {
+  .row { grid-template-columns: 1fr auto; align-items: baseline; padding-block: var(--space-8); }
+  .act { font-size: var(--text-3xl); }
+}
+.row:hover .act, .row:focus-visible .act { color: var(--color-signal-text); }

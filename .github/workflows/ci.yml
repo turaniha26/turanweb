@@ -1,28 +1,71 @@
-name: CI
+# Runs on every push and pull request: all checks, then (only on main) publishes the checked build to preview.turanteam.tr.
+# If one check fails, nothing is published and the old site stays online. The same checks on your computer: npm run check, npm run check:browser.
+name: Check and publish
 
 on:
   push:
+    branches-ignore: ['dependabot/**'] # these are checked through their pull request
   pull_request:
+  workflow_dispatch: # the "Run workflow" button on GitHub
+
+permissions:
+  contents: read
+
+# On other branches a new push replaces the running check. On main a running publication is always finished first.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VITE_DATA_MODE: static
+      VITE_ENABLE_PANEL: 'false'
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      # Actions are pinned to a commit, because a version tag can be moved. Dependabot updates them.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run validate:content
-      - run: npm run check:budgets
-      - run: npm run build
-        env:
-          VITE_DATA_MODE: static
-          VITE_ENABLE_PANEL: 'false'
-      - name: Panel code must not ship in phase 1
-        run: '! grep -rqi "member-panel" frontend/dist/assets'
-      - name: Lighthouse (accessibility >= 95 blocks; performance >= 90 warns until week 4)
-        run: npx --yes @lhci/cli@0.15 autorun
+      - name: Code, content, build and finished pages
+        run: npm run check
+      - name: Every page in Chrome
+        run: npm run check:browser
+      # Packed before Lighthouse runs: its tool is not in package-lock.json, so it must not be able to change the published files
+      - name: Pack the site
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: frontend/dist
+      - name: Lighthouse
+        run: npx --yes @lhci/cli@0.15.1 autorun
+      - name: Lighthouse scores for the summary page
+        if: ${{ !cancelled() }}
+        run: |
+          node -e '
+            const { existsSync, readFileSync } = require("node:fs");
+            const file = ".lighthouseci/manifest.json";
+            for (const { url, summary } of existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [])
+              console.log(`::notice title=Lighthouse ${new URL(url).pathname}::${Object.entries(summary).map(([k, v]) => `${k} ${Math.round(v * 100)}`).join(", ")}`);
+          '
+
+  publish:
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

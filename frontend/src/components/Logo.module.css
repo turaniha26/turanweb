@@ -1,12 +1,5 @@
-/* Styles for Logo.tsx: picks the logo file that matches the active theme. */
+/* Styles for Logo.tsx: shows the logo file that matches the theme (--on-light / --on-dark come from tokens.css). */
 .logo { display: inline-block; line-height: 0; }
 .logo img { height: 100%; width: auto; }
-.onDark { display: none; }
-
-:global(:root[data-theme='dark']) .onLight { display: none; }
-:global(:root[data-theme='dark']) .onDark { display: block; }
-
-@media (prefers-color-scheme: dark) {
-  :global(:root:not([data-theme='light'])) .onLight { display: none; }
-  :global(:root:not([data-theme='light'])) .onDark { display: block; }
-}
+.logo .onLight { display: var(--on-light); }
+.logo .onDark { display: var(--on-dark); }

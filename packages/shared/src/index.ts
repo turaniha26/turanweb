@@ -4,4 +4,3 @@ export * from './projects.ts';
 export * from './team.ts';
 export * from './history.ts';
 export * from './sponsors.ts';
-export * from './meta.ts';

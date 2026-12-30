@@ -1,0 +1,14 @@
+# Your editor reads this file and follows our file format: 2 spaces, UTF-8, Unix line ends.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Two spaces at the end of a line are a line break in Markdown
+[*.md]
+trim_trailing_whitespace = false

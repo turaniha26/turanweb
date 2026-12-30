@@ -1,21 +1,19 @@
-// Writes frontend/dist/sitemap.xml and robots.txt after the build. Run by `npm run build -w frontend`.
-import { readFileSync, writeFileSync } from 'node:fs';
+// Writes frontend/dist/sitemap.xml and robots.txt for the pages that scripts/prerender.ts wrote. Run by `npm run build -w frontend`.
+import { readdirSync, writeFileSync } from 'node:fs';
+import { SITE_URL } from '../frontend/src/app/links.ts';
 
-const SITE = process.env.SITE_URL ?? 'https://preview.turanteam.tr';
 const dist = new URL('../frontend/dist/', import.meta.url);
-const projects: { slug: string; published?: boolean }[] = JSON.parse(
-  readFileSync(new URL('../content/projects/index.json', import.meta.url), 'utf8'),
-);
+const pages = readdirSync(dist, { recursive: true, encoding: 'utf8' })
+  .filter((f) => /(^|[\\/])index\.html$/.test(f))
+  .map((f) => `/${f.replaceAll('\\', '/').slice(0, -'index.html'.length)}`);
+// Turkish addresses in reading order; every page exists in both languages (scripts/check-dist.ts proves it).
+const turkish = pages.filter((p) => !p.startsWith('/en/')).sort();
 
-const paths = ['/', '/projects', '/team', '/history', '/sponsors',
-  ...projects.filter((p) => p.published !== false).map((p) => `/projects/${p.slug}`)];
-
-const loc = (lang: 'tr' | 'en', path: string) => SITE + (lang === 'tr' ? path : `/en${path === '/' ? '' : path}`);
-
-const urls = paths.flatMap((path) => (['tr', 'en'] as const).map((lang) => `  <url>
-    <loc>${loc(lang, path)}</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="${loc('tr', path)}"/>
-    <xhtml:link rel="alternate" hreflang="en" href="${loc('en', path)}"/>
+const urls = turkish.flatMap((path) => [path, `/en${path}`].map((address) => `  <url>
+    <loc>${SITE_URL}${address}</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="${SITE_URL}${path}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/en${path}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${path}"/>
   </url>`));
 
 writeFileSync(new URL('sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8"?>
@@ -23,5 +21,5 @@ writeFileSync(new URL('sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8
 ${urls.join('\n')}
 </urlset>
 `);
-writeFileSync(new URL('robots.txt', dist), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+writeFileSync(new URL('robots.txt', dist), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 console.log(`sitemap: ${urls.length} urls`);

@@ -1,20 +1,23 @@
-// Translation setup: loads the TR and EN text files and makes Turkish the default language.
+// Translation setup. Texts live in locales/tr and locales/en: common.json for the page frame and one file per page. The address decides the language (useT.ts); Turkish is the default.
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import enCommon from './locales/en/common.json';
-import trCommon from './locales/tr/common.json';
+import en from './locales/en/common.json';
+import tr from './locales/tr/common.json';
 
 export const languages = ['tr', 'en'] as const;
 export type Language = (typeof languages)[number];
 export const defaultLanguage: Language = 'tr';
-export const isLanguage = (v: string | undefined): v is Language => languages.includes(v as Language);
 
 void i18n.use(initReactI18next).init({
-  resources: { tr: { common: trCommon }, en: { common: enCommon } },
+  // satisfies: every Turkish text must exist in English too, or the type check fails
+  resources: { tr: { common: tr }, en: { common: en satisfies typeof tr } },
   lng: defaultLanguage,
   fallbackLng: defaultLanguage,
   defaultNS: 'common',
   interpolation: { escapeValue: false },
 });
 
-export default i18n;
+/** Adds the texts of one page. Called by the page itself, so the visitor only downloads the texts of pages they open. */
+export function addTexts<T extends object>(page: string, texts: { tr: T; en: NoInfer<T> }) {
+  for (const lang of languages) i18n.addResourceBundle(lang, page, texts[lang]);
+}

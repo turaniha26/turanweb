@@ -1,61 +1,72 @@
-/* Styles for Team.tsx: department index, one row per department (sticky side + dense member grid), alumni ledger. */
-.head { display: grid; gap: var(--space-2); }
-@media (min-width: 48rem) { .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-4); } }
-.title { font-family: var(--font-display); font-size: var(--text-3xl); margin: 0; }
-.meta, .count { font-size: var(--text-sm); color: var(--color-text-muted); }
-.meta, .label { color: var(--color-text-muted); margin: 0; }
+/* Styles for Team.tsx: leadership row, how the club works, department index, one row per department (side column + dense member grid), alumni table. */
+.soon { color: var(--color-text-muted); }
+.photo { margin-block-start: var(--space-8); }
 
-.hero { margin-block: var(--space-8); }
+.title { font-size: var(--text-2xl); }
+.block { display: grid; gap: var(--space-6); padding-block: var(--space-12); }
+.leaders { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 48rem) { .leaders { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); } }
 
-.leads { display: grid; gap: var(--space-4); padding-block: var(--space-8); }
-.leadRow { display: grid; gap: var(--space-4); grid-template-columns: 1fr 1fr; }
-.leadRow > :last-child { grid-column: 1 / -1; }
-@media (min-width: 48rem) { .leadRow { grid-template-columns: 1fr 1fr 2fr; gap: var(--space-6); } .leadRow > :last-child { grid-column: auto; } }
+.how { display: grid; gap: var(--space-4); padding-block: var(--space-12); border-block-start: 1px solid var(--color-line); }
+.how p { max-width: var(--measure); }
+/* The first column is as wide as the side column of the departments below */
+@media (min-width: 60rem) { .how { grid-template-columns: 18rem minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-12); } }
 
-/* Department index: a ruled strip of jump links */
+/* Department index: a ruled strip of jump links in one row; it scrolls sideways where the row does not fit */
 .index {
-  display: flex; flex-wrap: wrap; border-block: 2px solid var(--color-line-strong);
-  position: sticky; top: 0; z-index: 2; background: var(--color-bg);
+  position: sticky; top: 0; z-index: 2; display: flex; height: 3.25rem; overflow-x: auto; scrollbar-width: none;
+  background: var(--color-bg); border-block: 2px solid var(--color-line-strong);
 }
+.index::-webkit-scrollbar { display: none; }
 .index a {
-  flex: 1 1 8rem; padding: var(--space-3) var(--space-4); text-decoration: none; color: var(--color-text);
-  border-inline-end: 1px solid var(--color-line); min-height: 2.75rem;
+  flex: 0 0 auto; display: flex; align-items: center; padding-inline: var(--space-4);
+  color: var(--color-text); text-decoration: none; white-space: nowrap; border-inline-end: 1px solid var(--color-line);
+  transition: background-color var(--duration-base) var(--ease-out);
 }
+@media (min-width: 48rem) { .index a { flex: 1 1 auto; } }
+.index a:last-child { border-inline-end: 0; }
 .index a:hover { background: var(--color-surface); }
+/* The strip scrolls, which would cut an outline drawn outside the link */
+.index a:focus-visible { outline-offset: -4px; }
+/* Scroll spy: the link of the section on screen (thick red rule under it, bold text) */
+.index a[aria-current='location'] { font-weight: 600; background: var(--color-surface); box-shadow: inset 0 -4px 0 var(--color-signal); }
 
-.dept { display: grid; gap: var(--space-6); padding-block: var(--space-12); border-block-end: 1px solid var(--color-line); scroll-margin-top: 4rem; }
-.deptSide { display: grid; gap: var(--space-3); }
-.lead { aspect-ratio: 4 / 5; }
-/* Wide screens: the lead photo fills the side column down to the bottom of the last member row, so both end on one line */
+/* As high as the sticky strip: a section reached by a link stops right below it */
+.dept, .alumni { scroll-margin-top: 3.25rem; }
+.dept { display: grid; gap: var(--space-6); padding-block: var(--space-12); border-block-end: 1px solid var(--color-line); }
+/* Phones and tablets: the lead's photo stands beside the description, so it does not fill the screen five times */
+.deptSide { display: grid; grid-template: 'title title' auto 'lead what' auto / 1fr 1fr; gap: var(--space-3) var(--space-4); align-items: start; }
+.deptSide .title { grid-area: title; }
+.deptSide .what { grid-area: what; }
+.lead { grid-area: lead; display: grid; aspect-ratio: 4 / 5; }
+.what { color: var(--color-text-muted); max-width: var(--measure); }
+@media (min-width: 40rem) { .deptSide { grid-template-columns: 14rem 1fr; column-gap: var(--space-6); } }
+
+.members { list-style: none; margin: 0; padding: 0; display: grid; align-self: start; gap: var(--space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 39.99rem) { .members[aria-hidden] > :nth-child(n + 5) { display: none; } }
+@media (min-width: 40rem) { .members { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Wide screens: the lead's photo ends on one line with the last member row. It fills what is left of the side column;
+   where the side column is the higher one, the member rows grow instead (from two rows on: a single row would become too tall). */
 @media (min-width: 60rem) {
   .dept { grid-template-columns: 18rem minmax(0, 1fr); gap: var(--space-12); }
-  .deptSide { grid-template-rows: auto auto auto 1fr; }
-  .lead { aspect-ratio: auto; display: grid; }
-  .lead > * { min-height: 8rem; }
+  .deptSide { grid-template: 'title' auto 'what' auto 'lead' minmax(14rem, 1fr) / 1fr; align-items: stretch; }
+  .lead { aspect-ratio: auto; }
+  .members:has(> :nth-child(5)) { align-self: stretch; }
+  .members > .noPhoto { align-self: stretch; justify-self: stretch; }
 }
-.deptName { font-family: var(--font-display); font-size: var(--text-2xl); margin: 0; }
-.deptWhat { color: var(--color-text-muted); margin: 0; }
-.count { margin: 0; }
 
-.members { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; gap: var(--space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 40rem) { .members { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 60rem) { .members { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.members > li { display: grid; min-width: 0; }
+/* Real people (components/Person.tsx). The photos of a row share one grid line and the names the next one, so a long name does not make its photo smaller. */
+.people { grid-auto-rows: 1fr auto; }
+.people > li, .people figure { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--space-2); }
+.leaders { --photo-shape: 4 / 5; }
+.lead { --photo-shape: auto; }
 
-.alumni { padding-block: var(--space-16); display: grid; gap: var(--space-4); scroll-margin-top: 4rem; }
-.table { width: 100%; border-collapse: collapse; margin-block-start: var(--space-4); }
+/* Empty frame for a member who is not in the list yet */
+.noPhoto { width: 100%; aspect-ratio: 1; background: var(--color-surface); border-radius: var(--radius); }
+
+.alumni { padding-block: var(--space-12); display: grid; gap: var(--space-4); }
+.table { width: 100%; border-collapse: collapse; }
 .table th { text-align: start; font-size: var(--text-sm); font-weight: 400; color: var(--color-text-muted); border-block-end: 2px solid var(--color-line-strong); padding: var(--space-2) var(--space-3) var(--space-2) 0; }
 .table td { padding: var(--space-3) var(--space-3) var(--space-3) 0; border-block-end: 1px solid var(--color-line); }
 .table td:first-child { font-family: var(--font-mono); }
-@media (max-width: 40rem) { .table th:nth-child(4), .table td:nth-child(4) { display: none; } }
-
-/* Phones: the sticky index is one sideways-scrolling row (it covered ~135px as 3 wrapped rows) */
-@media (max-width: 47.99rem) { .index { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .index a { flex: 0 0 auto; white-space: nowrap; } }
-.leadRow :global(span) { text-wrap: balance; }
-.howText { display: grid; gap: var(--space-3); align-content: start; max-width: 40rem; }
-.howText p { margin: 0; }
-.howTitle { font-family: var(--font-display); font-size: var(--text-xl); margin: 0; }
-
-/* Scroll spy: the link of the section on screen is marked (thick red rule under it, bold text) */
-.index a { position: relative; transition: background-color 0.2s; }
-.index a[aria-current='location'] { font-weight: 700; background: var(--color-surface); box-shadow: inset 0 -4px 0 var(--color-signal); }

@@ -12,10 +12,20 @@
   "scripts": {
     "dev": "npm run dev -w frontend",
     "build": "npm run build -w frontend",
-    "lint": "npm run lint -w frontend",
-    "typecheck": "tsc -p packages/shared && npm run typecheck -w frontend",
+    "lint": "oxlint --deny-warnings",
+    "typecheck": "tsc -p packages/shared && tsc -p scripts && npm run typecheck -w frontend",
     "validate:content": "node scripts/validate-content.ts",
-    "check": "npm run lint && npm run typecheck && npm run validate:content && npm run check:budgets && npm run build",
-    "check:budgets": "node scripts/check-budgets.ts"
+    "check:budgets": "node scripts/check-budgets.ts",
+    "check:dist": "node scripts/check-dist.ts",
+    "check:browser": "node scripts/check-browser.ts",
+    "check": "npm run lint && npm run typecheck && npm run validate:content && npm run check:budgets && npm run build && npm run check:dist"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "axe-core": "^4.14.1",
+    "oxlint": "^1.96.0",
+    "puppeteer-core": "^26.0.0",
+    "typescript": "~7.0.2",
+    "zod": "^4.0.0"
   }
 }

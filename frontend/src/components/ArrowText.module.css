@@ -1,0 +1,4 @@
+/* Styles for ArrowText.tsx: the arrow has the colour of the text and grows with it. */
+.last { white-space: nowrap; }
+.arrow { display: inline-block; width: 0.7em; height: 0.7em; margin-inline-start: 0.35em; vertical-align: -0.02em; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: square; }
+.arrow[data-to='left'] { margin-inline: 0 0.35em; }

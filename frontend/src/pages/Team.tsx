@@ -1,159 +1,128 @@
-// Team page (/team): the club's ~40 members grouped by department, then alumni. Slot boxes mark content still to come.
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+// Team page (/team/): leadership, how the club works, the five departments with their members, then alumni. People come from content/team; until they are entered the page shows empty frames.
+import { useEffect, useRef } from 'react';
+import { Link } from 'react-router';
+import { Person } from '../components/Person';
 import { QueryState } from '../components/QueryState';
 import { Slot } from '../components/Slot';
+import { DEPARTMENTS } from '../lib/data/departments';
 import { useTeam } from '../lib/data/hooks';
-import { useBi } from '../lib/i18n/useBi';
-import { useLocalized } from '../lib/i18n/useLocalized';
+import { addTexts } from '../lib/i18n';
+import en from '../lib/i18n/locales/en/team.json';
+import tr from '../lib/i18n/locales/tr/team.json';
+import { useT } from '../lib/i18n/useT';
 import { useDocumentMeta } from '../lib/seo/useDocumentMeta';
+import { useScrollSpy } from '../lib/useScrollSpy';
 import styles from './Team.module.css';
 
-// TODO(content): exact member counts per department come from content/team/index.json (field "department").
-const PLACEHOLDER_MEMBERS = 8;
+addTexts('team', { tr, en });
+
+const SECTIONS = [...DEPARTMENTS.map((d) => `dep-${d}`), 'alumni'];
+// TODO(content): real people (H10, H30). Until then: these leadership frames, and 8 empty frames per department (two full rows; 4 on phones).
+const LEADERS = ['advisor', 'captain', 'coordinator', 'coordinator'] as const;
+const FRAMES = Array.from({ length: 8 }, (_, n) => n);
 
 export default function Team() {
-  const b = useBi();
-  const { t } = useTranslation();
-  const l = useLocalized();
+  const t = useT('team');
+  const c = useT();
   const query = useTeam();
-  useDocumentMeta(t('pages.team.title'), t('pages.team.description'));
-  // Scroll spy: the index link of the section under the sticky strip is marked as current while scrolling.
-  const [current, setCurrent] = useState('');
-  useEffect(() => {
-    const ids = [...document.querySelectorAll<HTMLElement>('section[id^="dep-"], section#alumni')].map((s) => s.id);
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const line = window.innerHeight * 0.3;
-      let id = '';
-      for (const sid of ids) {
-        const el = document.getElementById(sid);
-        if (el && el.getBoundingClientRect().top <= line) id = sid;
-      }
-      setCurrent(id);
-    };
-    const on = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', on, { passive: true });
-    window.addEventListener('resize', on);
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(frame); };
-  }, []);
+  const current = useScrollSpy(SECTIONS);
+  const strip = useRef<HTMLElement>(null);
+  useDocumentMeta({ title: t('title'), description: t('description') });
+
   // Phones: the strip scrolls sideways, so keep the current link visible in it.
   useEffect(() => {
-    if (!current) return;
-    const link = document.querySelector<HTMLElement>(`nav a[href="#${current}"]`);
-    const strip = link?.parentElement;
-    if (link && strip && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: link.offsetLeft - 16, behavior: 'smooth' });
+    const el = strip.current;
+    const link = el?.querySelector<HTMLElement>('[aria-current]');
+    if (!el || !link || el.scrollWidth <= el.clientWidth) return;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollTo({ left: link.offsetLeft - 16, behavior: calm ? 'instant' : 'smooth' });
   }, [current]);
-
-  const departments = [
-    // Descriptions: club bylaws § 4.7 (2026-12-24)
-    { id: 'mechanical', name: b('Mekanik', 'Mechanical'), what: b('Gövde, iniş takımı ve montaj. Tasarımın hazırladığı 3D modelleri üretir, parçaları birleştirir.', 'Airframe, landing gear and assembly. Builds the 3D models from Design and puts the parts together.') },
-    { id: 'electronics', name: b('Elektrik-Elektronik', 'Electrical-Electronics'), what: b('Güç sistemleri, uçuş kontrol kartı, sensörler, haberleşme ve kablolama.', 'Power systems, flight controller, sensors, communication and wiring.') },
-    { id: 'software', name: b('Yazılım', 'Software'), what: b('Uçuş yazılımı, yer istasyonu, otonomi ve görüntü işleme.', 'Flight software, ground station, autonomy and image processing.') },
-    { id: 'design', name: b('Tasarım', 'Design'), what: b('Araç ve parçaların 3D modellemesi; üretim malzemesini ve tekniğini belirler.', '3D modelling of aircraft and parts; chooses the material and production method.') },
-    { id: 'pr', name: 'PR', what: b('Sponsorluk ve dış bağlantılar, kulüp içi iletişim ve sosyal medya.', 'Sponsorship and outside contacts, internal communication and social media.') },
-  ];
 
   return (
     <>
-      <header className={styles.head}>
-        <h1 className={styles.title}>{t('pages.team.title')}</h1>
-        <p className={styles.meta}>
-          {b('~40 üye', '~40 members')} · {departments.length} {b('departman', 'departments')} · {b('mezunlar', 'alumni')}
-        </p>
-      </header>
+      <h1>{t('title')}</h1>
+      <p>{t('facts')}</p>
 
-      {/* Real data, when content/team has entries */}
-      <QueryState query={query}>
-        {(items) => (
-          <ul>
-            {items.map((m) => (
-              <li key={m.slug}>{m.name}, {l(m.roleTr, m.roleEn)}</li>
-            ))}
-          </ul>
-        )}
+      <QueryState query={query} empty="show">
+        {(people) => {
+          const active = people.filter((m) => m.active);
+          const leaders = active.filter((m) => !m.department);
+          const alumni = people.filter((m) => !m.active);
+          return (
+            <>
+              {active.length === 0 && <p className={styles.soon}>{t('soon')}</p>}
+              <div className={styles.photo}><Slot kind="image" label={t('photo')} ratio="21 / 9" /></div>
+
+              <section className={styles.block} aria-labelledby="leaders-title">
+                <h2 id="leaders-title" className={styles.title}>{t('leadersTitle')}</h2>
+                <ul className={`${styles.leaders} ${leaders.length > 0 ? styles.people : ''}`}>
+                  {leaders.length > 0
+                    ? leaders.map((m) => <li key={m.slug}><Person member={m} /></li>)
+                    : LEADERS.map((role, n) => <li key={n}><Slot kind="image" label={t(`roles.${role}`)} ratio="4 / 5" bare /></li>)}
+                </ul>
+              </section>
+
+              {/* Facts: club bylaws § 4.1, § 4.8, § 7 */}
+              <section className={styles.how} aria-labelledby="how-title">
+                <h2 id="how-title" className={styles.title}>{t('howTitle')}</h2>
+                {t('how', { returnObjects: true }).map((p) => <p key={p}>{p}</p>)}
+              </section>
+
+              <nav ref={strip} className={styles.index} aria-label={t('departmentsLabel')}>
+                {DEPARTMENTS.map((d) => (
+                  <Link key={d} to={`#dep-${d}`} aria-current={current === `dep-${d}` ? 'location' : undefined}>{c(`departments.${d}`)}</Link>
+                ))}
+                <Link to="#alumni" aria-current={current === 'alumni' ? 'location' : undefined}>{t('alumniShort')}</Link>
+              </nav>
+
+              {/* Descriptions: club bylaws § 4.7 */}
+              {DEPARTMENTS.map((d) => {
+                const all = active.filter((m) => m.department === d);
+                const lead = all.find((m) => m.lead);
+                return (
+                  <section key={d} id={`dep-${d}`} className={styles.dept} aria-labelledby={`dep-${d}-title`}>
+                    <div className={styles.deptSide}>
+                      <h2 id={`dep-${d}-title`} className={styles.title}>{c(`departments.${d}`)}</h2>
+                      <p className={styles.what}>{t(`what.${d}`)}</p>
+                      <div className={styles.lead}>
+                        {lead ? <Person member={lead} /> : <Slot kind="image" label={t('roles.lead')} bare />}
+                      </div>
+                    </div>
+                    {all.length > 0
+                      ? <ul className={`${styles.members} ${styles.people}`}>{all.filter((m) => m !== lead).map((m) => <li key={m.slug}><Person member={m} /></li>)}</ul>
+                      : <ul className={styles.members} aria-hidden="true">{FRAMES.map((n) => <li key={n} className={styles.noPhoto} />)}</ul>}
+                  </section>
+                );
+              })}
+
+              <section id="alumni" className={styles.alumni} aria-labelledby="alumni-title">
+                <h2 id="alumni-title" className={styles.title}>{t('alumniTitle')}</h2>
+                <p className={styles.what}>{t('alumniText')}</p>
+                {alumni.length === 0 ? <p>{t('alumniSoon')}</p> : (
+                  <table className={styles.table}>
+                    <thead>
+                      <tr>
+                        <th scope="col">{t('classOf')}</th>
+                        <th scope="col">{t('name')}</th>
+                        <th scope="col">{t('department')}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {alumni.map((m) => (
+                        <tr key={m.slug}>
+                          <td>{m.graduationYear}</td>
+                          <td>{m.name}</td>
+                          <td>{m.department && c(`departments.${m.department}`)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </section>
+            </>
+          );
+        }}
       </QueryState>
-
-      {/* TODO(content): replace the plan below with real members */}
-      <div className={styles.hero}>
-        <Slot kind="image" label={b('Toplu ekip fotoğrafı (tüm 40 kişi)', 'Full team photo (all 40)')} ratio="21 / 9" />
-      </div>
-
-      <section className={styles.leads} aria-labelledby="leads-title">
-        <h2 id="leads-title" className={styles.title}>{b('Yönetim', 'Leadership')}</h2>
-        <div className={styles.leadRow}>
-          <Slot kind="image" label={b('Danışman öğretmen', 'Advisor teacher')} note={b('fotoğraf + ad', 'photo + name')} ratio="4 / 5" />
-          <Slot kind="image" label={b('Takım kaptanı', 'Team captain')} note={b('fotoğraf + ad', 'photo + name')} ratio="4 / 5" />
-          {/* Facts: club bylaws § 4.1, § 4.8, § 7 */}
-          <div className={styles.howText}>
-            <h2 className={styles.howTitle}>{b('Nasıl çalışıyoruz', 'How we work')}</h2>
-            <p>{b(
-              'Kulüp beş departmandan oluşur: Yazılım, Mekanik, Elektrik-Elektronik, Tasarım ve PR. Her departmanı bir departman kaptanı yönetir; Takım Kaptanı departmanlar arasındaki uyumu ve ortak takvimi yürütür, iki Takım Koordinatörü de genel çalışmayı izler. Kulüp, danışman öğretmen ve okul müdürlüğünün gözetiminde çalışır.',
-              'The club has five departments: Software, Mechanical, Electrical-Electronics, Design and PR. Each is led by a department captain; the Team Captain keeps the departments in step and runs the shared schedule, and two Team Coordinators follow the overall work. The club works under the supervision of the advisor teacher and the school management.',
-            )}</p>
-            <p>{b(
-              'Görevler sprintlerle planlanır ve Planka üzerinden takip edilir. Her üye kendi çalışmasını belgeler; böylece üretilen bilgi kişilerde değil, kulübün arşivinde kalır.',
-              'Work is planned in sprints and tracked on Planka. Every member documents their own work, so what we learn stays in the club’s archive, not with individuals.',
-            )}</p>
-          </div>
-        </div>
-      </section>
-
-      <nav className={styles.index} aria-label={b('Departmanlar', 'Departments')}>
-        {departments.map((d) => (
-          <a key={d.id} href={`#dep-${d.id}`} aria-current={current === `dep-${d.id}` ? 'location' : undefined}>
-            {d.name}
-          </a>
-        ))}
-        <a href="#alumni" aria-current={current === 'alumni' ? 'location' : undefined}>{b('Mezunlar', 'Alumni')}</a>
-      </nav>
-
-      {departments.map((d) => (
-        <section key={d.id} id={`dep-${d.id}`} className={styles.dept} aria-labelledby={`dep-${d.id}-title`}>
-          <div className={styles.deptSide}>
-            <h2 id={`dep-${d.id}-title`} className={styles.deptName}>{d.name}</h2>
-            <p className={styles.deptWhat}>{d.what}</p>
-            <p className={styles.count}>{b('Üye sayısı', 'Members')}: —</p>
-            <div className={styles.lead}>
-              <Slot kind="image" label={b('Departman kaptanı', 'Department captain')} note={b('fotoğraf + ad', 'photo + name')} />
-            </div>
-          </div>
-          <ul className={styles.members}>
-            {Array.from({ length: PLACEHOLDER_MEMBERS }, (_, n) => (
-              <li key={n}>
-                <Slot kind="image" label={b(`Üye ${n + 1}`, `Member ${n + 1}`)} note={b('fotoğraf · ad · görev', 'photo · name · role')} ratio="1 / 1" />
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-
-      <section id="alumni" className={styles.alumni} aria-labelledby="alumni-title">
-        <h2 id="alumni-title" className={styles.deptName}>{b('Mezunlarımız', 'Our alumni')}</h2>
-        <p className={styles.deptWhat}>{b('Takımda emeği geçen ve okuldan mezun olan üyeler.', 'Members who worked on the team and have graduated.')}</p>
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th>{b('Mezuniyet', 'Class of')}</th>
-              <th>{b('Ad', 'Name')}</th>
-              <th>{b('Departman', 'Department')}</th>
-              <th>{b('Şimdi', 'Now')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[1, 2, 3, 4].map((n) => (
-              <tr key={n}>
-                <td>————</td>
-                <td>{b('Ad soyad', 'Full name')}</td>
-                <td>—</td>
-                <td>{b('üniversite / bölüm (isteğe bağlı)', 'university / programme (optional)')}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
     </>
   );
 }

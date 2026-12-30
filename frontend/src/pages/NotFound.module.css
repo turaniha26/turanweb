@@ -1,0 +1,3 @@
+/* Styles for NotFound.tsx: the way back. */
+.back { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block-start: var(--space-6); font-weight: 600; text-decoration-color: var(--color-signal); text-decoration-thickness: 2px; }
+.back:hover { color: var(--color-signal-text); }

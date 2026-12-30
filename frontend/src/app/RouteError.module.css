@@ -1,0 +1,6 @@
+/* Styles for RouteError.tsx: the reload button. */
+.reload {
+  min-height: 2.75rem; margin-block-start: var(--space-6); padding-inline: var(--space-6);
+  border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: transparent; color: var(--color-text); font-weight: 600; cursor: pointer;
+}
+.reload:hover { border-color: var(--color-signal); }
