@@ -2,6 +2,8 @@
 
 Sitenin ve repo'nun şu an ne kadar çalıştığını gösteren son kontrolün sonuçları. Her testin ne ölçtüğü, hedefi ve sonucu sade bir dille anlatılır. Tarih: 5 Aralık 2026.
 
+> 🗓️ **Bu eski bir rapor (not: 30 Aralık 2026).** Sitenin 5–7 Aralık 2026'daki hâlini anlatır, bugünkü hâlini değil. Bugünkü durumu şunlar gösterir: `npm run check` (kod, içerik, dosya boyutları, hazır sayfalar), `npm run check:browser` (gerçek tarayıcıda testler) ve son denetim: [`docs/ai/audit-2026-12-29/README.md`](../ai/audit-2026-12-29/README.md).
+
 **İşaretler:** ✅ hedefe ulaştı · ⚠️ çalışıyor ama hedefin altında · ❌ çalışmıyor · ⏳ insanların yapacağı bir işi bekliyor
 
 ---

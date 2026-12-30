@@ -1,6 +1,8 @@
 # DNS ve Yayın Rehberi
 
 > 🗄️ **Arşiv (7 Aralık 2026).** Bu rehberin görevleri (H1, H2, H3, H4, H5) tamamlandı; site `https://preview.turanteam.tr` adresinde yayında. Sadece kayıt için saklanıyor. İçindeki "Adım 0" (H0) ayrı rehberine taşındı ve o da tamamlandı: `docs/archive/GOREV-H0-ALAN-ADI-DOGRULAMA.md`. Hata tablosu, ileride aynı sorunlar çıkarsa hâlâ işe yarar.
+>
+> **Not (30 Aralık 2026):** Aşağıdaki iki ad artık eski. Yayın dosyası `deploy-pages.yml` değil, `ci.yml` ("Check and publish"); çalışma dalı `özgürünkurabiyedeposu` değil, `main`. Site yalnızca kontroller geçerse yayınlanır.
 
 Sitenin `preview.turanteam.tr` adresinde açılması için GitHub ve Cloudflare'de yapılacak ayarlar. Her ekran, her sekme ve her kutu tek tek anlatılır. Görev listesindeki H1, H3, H4 ve H5'e karşılık gelir.
 
@@ -142,15 +144,6 @@ Kontrol etmek için:
 > ℹ️ **"Run workflow" düğmesi neden yok?** GitHub bu düğmeyi sadece **varsayılan daldaki** (`main`) iş akışları için gösterir. Bizim iş akışımız `özgürünkurabiyedeposu` dalında, bu yüzden düğme görünmez. Elle çalıştırmaya gerek de yok: **New workflow** ile yeni bir dosya oluşturma. Yeniden yayınlatmak istersen bu dalda herhangi bir dosyada küçük bir değişiklik yapıp kaydetmen yeterli.
 >
 > Ekip kararı (7 Aralık 2026): varsayılan dal `main` olarak kalacak, bu yüzden düğme görünmeyecek. Yayın her push'ta kendiliğinden çalışıyor.
-
----|---|
-| **Use workflow from** | Branch: **`özgürünkurabiyedeposu`** (`main` değil!) |
-
-4. Yeşil **Run workflow**'a bas.
-5. 1–3 dakika bekle. Listede yeni bir satır çıkar:
-   - 🟡 sarı = çalışıyor,
-   - ✅ yeşil = yayınlandı,
-   - ❌ kırmızı = hata. Satıra tıkla, kırmızı adımı aç ve hatayı Claude'a gönder.
 
 ---
 

@@ -75,7 +75,7 @@ Inspiration sites are still not named (`DESIGN-REFERENCES.md`). The sources belo
 **Dyson & Haselgrove** (summaries of peer-reviewed screen-reading studies).
 - **Finding:** About 55 characters per line supported both normal and fast reading. Some studies found faster reading with longer lines but **worse comprehension** at 100 characters.
 - **Limits:** The studies are older and conflicting, and critics note confounds.
-- **For us:** Body text max width ≈ 60–70 characters (`max-width: 65ch`). Treat it as a sensible default, not a law.
+- **For us:** Body text max width ≈ 60–70 characters. In IBM Plex Sans that is 44–52ch, because `1ch` is the width of "0", so use `--measure` (`50ch`). Treat it as a sensible default, not a law.
 
 ---
 
@@ -95,14 +95,14 @@ No controlled study backs these as a set. They are consistent across professiona
 
 | Principle | Evidence | What we do / will do |
 |---|---|---|
-| Fewer elements per screen | A (1.2, 1.3) | Hero: one video, one title, one sentence. No extra badges. Remove the data bar if it stays empty (H19) |
-| Familiar structure, distinctive surface | A (1.2) | Standard nav and page types; identity through red, type, real flight imagery and the flight path |
+| Fewer elements per screen | A (1.2, 1.3) | Hero: one video, one title, two short sentences. No extra badges, no data bar |
+| Familiar structure, distinctive surface | A (1.2) | Standard nav and page types; identity through red, type, and our own photos and flight video |
 | Colour is secondary | A (1.3) | Keep the red/black/white palette; red only as a signal |
 | Audience includes older adults | A (1.3) | Clear contrast, calm pages, no dense grids |
 | Text is scanned | B (1.5) | Short paragraphs, informative headings, facts first |
-| Line length | A, mixed (1.6) | Body text ≤ 65ch (checked in the 3.4 responsive pass) |
+| Line length | A, mixed (1.6) | About 65 characters per line on every page (`--measure`) |
 | Polish without hiding problems | B (1.4) | Accessibility gates (4.2) count as much as looks |
-| Real material | C | Content tasks H9–H13 are the biggest design lever left |
+| Real material | C | Content tasks H10, H11, H13 and H48 are the biggest design lever left |
 
 ## 4. Claims checked and **not used**
 

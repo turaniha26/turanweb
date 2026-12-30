@@ -4,6 +4,7 @@
 > **Bu dosya tek başına yeterlidir.** Claude'a verirken önceki sohbeti anlatmana gerek yok.
 > Tarih: 5 Aralık 2026 · Durum: Planlama tamamlandı, kod yazılmadı.
 > **Not (5 Aralık 2026):** Bu dosya tarihsel planlama kaydıdır. Güncel durum, cevaplanan kararlar ve uygulama günlüğü için `docs/system/ARCHITECTURE.md` esas alınır.
+> **Not (30 Aralık 2026):** İşi devralan yeni bir model ya da geliştirici bu dosyayla değil, `docs/ai/MODEL-HANDOFF.md` ile başlar.
 
 ---
 

@@ -2,7 +2,7 @@
 
 Public facts about Hacı Şöhret Demiröz Fen Lisesi and the Turan UAV club, collected on 2026-12-10. Each fact has a source and a reliability level.
 
-**This is a research note, not site copy.** Nothing here goes onto the site until R4 confirms it with the club (`CLAUDE.md`: never invent; every page needs 3 verifiable facts).
+**This is a research note, not site copy.** Nothing here goes onto the site until R4 confirms it with the club (`CLAUDE.md`: never invent; every page needs 3 verifiable facts). On the site already, and still to be confirmed by R4 (H45): the school and its district, the founding in 2021, about 40 members, the five departments.
 
 | Reliability | Meaning |
 |---|---|
@@ -48,12 +48,12 @@ Public facts about Hacı Şöhret Demiröz Fen Lisesi and the Turan UAV club, co
 | Link to the school | The school lists "İha, Siha" among its science activities, but **does not name "Turan"** | ✅ partly |
 | Founded | **2021** | 🟦 club (no dated source yet) |
 | **Club name** | **Full name:** Turan Havacılık ve Bilişim Kulübü (EN: Turan Aviation and Informatics Club). **Short name:** Turan İHA. Instagram `turan.havacilik` | 🟦 club (2026-12-10). Use the short name in the hero and the full name in titles and descriptions |
-| School site listing | The school's site map lists the club as **"Demiröz İHA Kulübü"** (plain text, no page, no year) | ✅ official site map, but **wrong per the club**: the name is Turan İHA. Do not copy it. If possible, ask the school to correct it |
+| School site listing | The school's site map lists the club as **"Demiröz İHA Kulübü"** (plain text, no page, no year) | ✅ official site map, but **wrong per the club**: the name is Turan İHA. Do not copy it. Asking the school to correct it was dropped (H46, 2026-12-19) |
 | School TEKNOFEST page | "Teknofest Etkinliğimiz" (22.12.2022): 16 project groups from the school applied to TEKNOFEST 2023 and passed the first screening. No club name, no result | ✅ official. Shows school-wide TEKNOFEST activity, not specifically our club |
 | Public source for the 2021 founding | None. The club confirms it has no document or post | Use "2021" as the club's own statement ("Kulübümüz 2021'de kuruldu"); in the history JSON set `source` to the club itself, not a link |
-| Best introduction post | https://www.instagram.com/p/Dgk9L-Njgs3/ ("Turan Wrapped", December 2026): the club calls it the post that best introduces the club | 🟦 club. **Use it as the reference for the "Biz kimiz" copy (H12).** It is not a source for the 2021 founding date
+| Best introduction post | https://www.instagram.com/p/Dgk9L-Njgs3/ ("Turan Wrapped", December 2026): the club calls it the post that best introduces the club | 🟦 club. **Use it as the reference for the "Biz kimiz" copy (H12).** It is not a source for the 2021 founding date |
 | Competitions, placements | — | ❌ no public source found (search engines do not index Instagram content well) |
-| Team size and departments | ~40 members; Mekanik, Elektronik, Yazılım, Tasarım, PR; alumni | Club-internal (given by R1) |
+| Team size and departments | ~40 members; Mekanik, Elektrik-Elektronik, Yazılım, Tasarım, PR; alumni | Club-internal (given by R1) |
 
 ### ⚠️ Name clash: "KİTT-TURAN"
 - A **different** school's team, **KİTT-TURAN** (confirmed by the club: not us) from Kadıköy Anadolu İmam Hatip Lisesi, won the TEKNOFEST high-school UAV competition (rotary-wing category) three times, according to news reports.
@@ -68,9 +68,9 @@ Public facts about Hacı Şöhret Demiröz Fen Lisesi and the Turan UAV club, co
 | Finding | Action |
 |---|---|
 | Our team has almost no public footprint | The site will be the main citable source. That raises the bar for accuracy, and every fact needs a source (H11, H19, H32) |
-| Name clash with KİTT-TURAN | Pair the school name with "Turan" in titles and in the first sentence of each page. The current `<title>` and footer already show the school, so check this in H12 copy |
+| Name clash with KİTT-TURAN | Pair the school name with "Turan". State on 2026-12-30: the Home title, the descriptions of the five main pages and the footer of every page name the school; every other title carries the club's full name. Keep this for new pages |
 | Usable verified school facts | Facts for the "Biz kimiz" section, after R4 checks them: science high school in Başakşehir; boarding; 120 students a year; UAV/SİHA listed by the school as a science activity; TEKNOFEST/TÜBİTAK project areas |
-| Founding years given by the club (school 2020, club 2021); builder confirmed as Demiröz Grup, school named after Hacı Şöhret Demiröz | These can be used as facts; for the history timeline (H11) add a source (e.g. an Instagram post or a school document). Still open: the company's full name |
+| Dates given by the club (school operating in the 2020–2021 school year, club founded in 2021); builder confirmed as Demiröz Grup, school named after Hacı Şöhret Demiröz | These can be used as facts; for the history timeline (H11) add a source (e.g. an Instagram post or a school document). Still open: the company's full name |
 | The official teacher count is inconsistent | Do not use teacher counts on the site |
 
 ## Sources
@@ -78,6 +78,7 @@ Public facts about Hacı Şöhret Demiröz Fen Lisesi and the Turan UAV club, co
 - School official site, home page: https://hacisohretdemirozfl.meb.k12.tr/
 - Aggregators (scores, campus label): okul.com.tr, liseler.com.tr, lgstercihim.tr, sinavup.com, istanbulokulharitasi.com
 - KİTT-TURAN news (other school): haberler.com, olay53.com, haber1.com
+- Club bylaws (PDF, not in the repo; ask R1): § 1.1, § 4.1, § 4.7, § 4.8, § 7 and § 10. Basis of the texts on Home, Team and Sponsors
 
 ## 4. History draft (noted only; **not on the site**)
 

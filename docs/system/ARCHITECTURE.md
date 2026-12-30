@@ -1,8 +1,8 @@
-# TURAN UAV — System Architecture
+# Turan Havacılık ve Bilişim Kulübü — System Architecture
 
 Source: `docs/archive/HANDOFF.md` (planning conversation, 5 Dec 2026). This file turns that conversation into the system's binding structure. Explanations are in Turkish elsewhere; code, file names and commit messages are in English.
 
-Status: week 1 infrastructure is in place (see § 14). The site has no design or content yet.
+Status (2026-12-30): phase 1 is online at <https://preview.turanteam.tr>: 22 prerendered pages (TR + EN) with the design, six projects, three sponsors and the page texts. Every push to `main` is checked and then published (§ 9). Still missing: team members and their photos (H10), history (H11), the hero video (H13) and more pictures (H48). Phase 2 is on hold (H23). Details: § 14.
 
 ---
 
@@ -13,7 +13,7 @@ Status: week 1 infrastructure is in place (see § 14). The site has no design or
 | Public site | 1 (weeks 1–4) | Home, Projects, Project detail, Team, History, Sponsors. TR + EN. |
 | Member panel | 2 (weeks 5–7) | Invite-only login, agenda / calendar (.ics), read-only task board from Planka. |
 
-Owner: the Turan İHA (UAV) Club of Hacı Şöhret Demiröz Science High School. Domain: `turanteam.tr`.
+Owner: Turan Havacılık ve Bilişim Kulübü (Turan Aviation and Informatics Club, short name Turan İHA) of Hacı Şöhret Demiröz Science High School. Domain: `turanteam.tr`.
 
 Acceptance criterion: the site must not look AI-made. This is a requirement, not a preference (§ 7).
 
@@ -38,7 +38,7 @@ Change one only with a written reason and the team's approval.
 | 11 | Tasks | Planka is the single source of truth. Read-only + deep links, no sync |
 | 12 | Repo | Monorepo with npm workspaces |
 | 13 | Contract | Zod schemas in `packages/shared` are the executable API contract |
-| 14 | Hero | Phase 1: pre-rendered video loop (WebM + MP4 + poster, < 2 MB). Real 3D (R3F) in phase 2 — open (§ 10) |
+| 14 | Hero | Phase 1: pre-rendered video loop (WebM + MP4 + poster, < 2 MB). Real 3D (R3F) in phase 2 — open (question K10 in `docs/guide/GOREV-H23-FAZ2-ALTYAPI.md`) |
 | 15 | Scope | Phase 1 = public site only |
 | 16 | Language | TypeScript everywhere, no plain JS |
 | 17 | Git / CI | GitHub + GitHub Actions |
@@ -49,31 +49,36 @@ Change one only with a written reason and the team's approval.
 
 ```
 turanweb/
-├── .github/workflows/      ci.yml, deploy-pages.yml
+├── .github/                workflows/ci.yml (checks and publishing), dependabot.yml
 ├── frontend/               Vite + React + TS
+│   ├── index.html          HTML shell with the theme script
 │   ├── src/
-│   │   ├── app/            router, providers (QueryClient, i18n)
+│   │   ├── main.tsx        start in the browser
+│   │   ├── entry-server.tsx   start of the prerendering, list of all pages
+│   │   ├── app/            App (providers), router, Layout, RouteError, paths, links
 │   │   ├── pages/          Home, Projects, ProjectDetail, Team, History, Sponsors, NotFound
-│   │   ├── components/     shared local UI (Button, Link, Section, LangSwitch…)
-│   │   ├── features/       hero, project-grid, team-strip, timeline, sponsor-list
+│   │   ├── components/     ArrowText, Container, LangToggle, Logo, MarginLinks, Person, QueryState,
+│   │   │                   SectionIndex, Slot, Specs, SponsorLogo, ThemeToggle
 │   │   ├── lib/
-│   │   │   ├── data/       index.ts (mode switch), static.ts, api.ts
-│   │   │   ├── i18n/       config + locales/{tr,en}/*.json
-│   │   │   └── seo/        meta, hreflang, sitemap helpers
+│   │   │   ├── data/       index.ts (mode switch), static.ts, api.ts, hooks.ts, types.ts, departments.ts
+│   │   │   ├── i18n/       index.ts (setup), useT.ts, useLocalized.ts, locales/{tr,en}/*.json (one per page + common)
+│   │   │   ├── seo/        useDocumentMeta.ts
+│   │   │   └── …           reloadOnce.ts, useScrollSpy.ts, useShownAfter.ts
 │   │   └── styles/         tokens.css, reset.css, global.css
-│   └── public/             favicon, og images, CNAME
-├── backend/                Express 5 + Prisma (phase 2; empty shell in phase 1)
-│   ├── src/{routes,services,middleware,lib}/
-│   └── prisma/{schema.prisma,migrations/,seed.ts}
+│   └── public/             CNAME, icons, brand/, images/, media/hero/, og/home.jpg
+├── backend/                Express 5 + Prisma (phase 2; only a README in phase 1)
 ├── packages/shared/        Zod schemas + inferred types
-│   └── src/{projects,team,history,sponsors,agenda,auth,meta}.ts
-├── content/                real content as JSON/MD, validated in CI
-│   └── {projects,team,history,sponsors}/
-├── docs/                   README.md (index), project/, system/, design/, ai/, archive/
-├── design/                 design source files (not shipped)
-├── CLAUDE.md, README.md
-└── package.json            "workspaces": ["frontend", "backend", "packages/*"]
+│   └── src/{common,projects,team,history,sponsors,index}.ts
+├── content/                real content as JSON, validated in CI
+│   └── {projects,team,history,sponsors}/index.json
+├── scripts/                validate-content, check-budgets, prerender, generate-sitemap, check-dist, check-browser
+├── docs/                   README.md (index), guide/, project/, system/, design/, ai/, archive/
+├── design/                 design source files, archived experiments (not shipped)
+├── CLAUDE.md, AGENTS.md, README.md
+└── package.json            "workspaces": ["frontend", "packages/*"]
 ```
+
+Planned for phase 2, not there yet: the workspace `backend` with `src/{routes,services,middleware,lib}/` and `prisma/{schema.prisma,migrations/,seed.ts}`, the schemas `agenda` and `auth` in `packages/shared`, and the member panel in a new folder `frontend/src/features/panel/`.
 
 Dependency rule: `frontend` and `backend` depend on `packages/shared`. Neither depends on the other. `content/` depends on nothing and is validated by `shared`.
 
@@ -83,7 +88,7 @@ Dependency rule: `frontend` and `backend` depend on `packages/shared`. Neither d
 
 ```
 Browser
-  ├─ Phase 1 (GitHub Pages):  React → content/*.json (bundled at build time)
+  ├─ Phase 1 (GitHub Pages):  prerendered HTML → React takes over (hydration) → content/*.json (bundled at build time)
   └─ Phase 2 (VPS):           React → nginx → /api → Express → Prisma → Postgres
                                                      └─ Planka API (read-only, 60 s cache)
 ```
@@ -93,55 +98,55 @@ Browser
 The most important architectural decision. Components never know which mode they run in.
 
 ```ts
-// frontend/src/lib/data/index.ts
+// frontend/src/lib/data/index.ts (shortened: the API adapter and Zod are loaded only in API mode)
 export const data: DataSource =
   import.meta.env.VITE_DATA_MODE === 'api' ? apiAdapter : staticAdapter;
 
 // both adapters implement:
 interface DataSource {
   projects(): Promise<Project[]>;
-  project(slug: string): Promise<Project>;
+  project(slug: string): Promise<Project | null>; // null: no such project
   team(): Promise<TeamMember[]>;
   history(): Promise<HistoryEvent[]>;
   sponsors(): Promise<Sponsor[]>;
-  meta(): Promise<Meta>;
 }
 ```
 
-- Both adapters return the shared types. API responses are parsed by Zod at runtime; static content is parsed by the same schemas in CI.
+- Both adapters return the shared types. API responses are parsed by Zod at runtime; static content is parsed by the same schemas in CI, and `static.ts` fills in their default values, so the browser does not download Zod in phase 1.
 - Pages call them through TanStack Query hooks (`useProjects()`, …), so caching and loading states are identical in both modes.
 - Moving from Pages to the VPS is an environment-variable change, not a rewrite.
+  - **Note 2026-12-30:** since prerendering, two things come on top. The build asks the data source for every page, so in API mode it needs a running backend and its full address (with an empty `VITE_API_URL` the prerendering fails). A change made in the panel reaches the finished HTML only with the next build. How and when the site is built again has to be decided before the move.
 
 ### 4.2 Environment variables
 
 | Variable | Phase 1 (Pages) | Phase 2 (VPS) |
 |---|---|---|
 | `VITE_DATA_MODE` | `static` | `api` |
-| `VITE_API_URL` | empty | empty (same origin, nginx proxies `/api`) |
+| `VITE_API_URL` | empty | empty (same origin, nginx proxies `/api`); the prerendering needs the full address, see § 4.1 |
 | `VITE_ENABLE_PANEL` | `false` | `true` |
 
-When `VITE_ENABLE_PANEL=false`, panel routes are not in the bundle: lazy import behind the flag, removed as dead code at build time.
+When `VITE_ENABLE_PANEL=false`, panel routes are not in the bundle: lazy import behind the flag, removed as dead code at build time. The root element of the panel must carry `data-app="member-panel"`: `npm run check:dist` fails when this text is in the build. That check has to change when the panel goes live.
 
 ---
 
 ## 5. Data model
 
-Each text field exists as `_tr` / `_en`; there is no translations table. Full Prisma schema: `docs/archive/HANDOFF.md` § 5.
+Each text field exists as `…Tr` / `…En` (`titleTr`, `titleEn`; in the database `title_tr`, `title_en`); there is no translations table. Full Prisma schema: `docs/archive/HANDOFF.md` § 5.
 
 | Model | Key fields | Phase |
 |---|---|---|
-| `Project` | slug, title/summary/body TR+EN, year, status (`concept`, `prototype`, `flight-tested`), tags[], links {youtube, github, pdf}, coverImage, plankaBoardId, sort, published | 1 (as JSON) |
-| `TeamMember` | slug, name, role TR+EN, bio TR+EN, photoUrl, links, sort, active | 1 |
-| `HistoryEvent` | date, title/body TR+EN, imageUrl, sort | 1 |
-| `Sponsor` | name, logoUrl, url, tier (`platinum`, `gold`, `silver`, `supporter`), sort | 1 |
-| `User` | email, passwordHash (argon2id), name, role (`ADMIN`, `LEAD`, `MEMBER`), plankaUserId | 2 |
+| `Project` | slug, title/summary/body TR+EN, year, status (`concept`, `prototype`, `flight-tested`), specs[] {label, value TR+EN}, tags[], links {youtube, github, pdf}, coverImage, coverAlt TR+EN, featured (also on Home), sort, published; plankaBoardId in phase 2 | 1 (as JSON) |
+| `TeamMember` | slug, name, role TR+EN, bio TR+EN, photoUrl, links {linkedin, github}, department (`mechanical`, `electronics`, `software`, `design`, `pr`), lead, graduationYear, sort, active (`false`: alumni) | 1 |
+| `HistoryEvent` | id, date (a day, a month or a year), title/body TR+EN, imageUrl, imageAlt TR+EN, source, sort | 1 |
+| `Sponsor` | id, name, logoUrl, logoGround (`light`, `dark`), url, tier (`platinum`, `gold`, `silver`, `supporter`), sort | 1 |
+| `User` | email, passwordHash (argon2id), name, role (`ADMIN`, `LEAD`, `MEMBER`; advisor and alumni are planned too, the list is confirmed in H36), plankaUserId | 2 |
 | `Session` | id (256-bit random, in cookie), userId, expiresAt, userAgent, ip | 2 |
 | `Invite` | email, tokenHash (never the token), role, expiresAt, usedAt, createdBy | 2 |
 | `TaskListMap` | plankaListId → status (`todo`, `doing`, `review`, `done`) + labels | 2 |
 
 There is deliberately no `Task` table: tasks live in Planka.
 
-In phase 1 the same shapes live as JSON files in `content/`. CI parses every file with the `shared` schema and fails the build on a mismatch.
+In phase 1 the same shapes live as JSON files in `content/`. CI parses every file with the `shared` schema and fails the build on a mismatch. The check is strict: misspelled and extra fields, double ids, missing image files and missing translations are errors too.
 
 ---
 
@@ -153,6 +158,8 @@ In phase 1 the same shapes live as JSON files in `content/`. CI parses every fil
 | Auth | `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`, `POST /api/auth/accept-invite` |
 | Panel | `GET /api/agenda?from=&to=`, `GET /api/tasks?boardId=` (Planka, 60 s cache), `GET /api/agenda.ics` |
 | Admin | `POST /api/admin/invites` (link shown once), `DELETE /api/admin/invites/:id`, `GET /api/admin/users`, `PATCH /api/admin/users/:id/role` |
+
+Note 2026-12-30: the site does not use `/api/meta` any more (`meta()` and the build time were removed). Decide in phase 2 whether the endpoint is still needed.
 
 Security:
 - argon2id password hashes.
@@ -183,7 +190,7 @@ Security:
    - `muted playsinline loop preload="metadata"`;
    - poster only under `prefers-reduced-motion` and on mobile.
 7. **Interaction ideas** from `docs/design/DESIGN-REFERENCES.md` (boot-log intro, mission-control tone) are allowed only as one signature moment, short, skippable and off under reduced motion.
-8. **Breakpoints** to verify: 360 / 768 / 1280 / 1920.
+8. **Widths** to verify: the list in `docs/design/DESIGN.md` § "Space and layout" (320 to 2560 px). `npm run check:browser` tests them.
 
 ---
 
@@ -197,18 +204,19 @@ Security:
 | Serves | static site | static site + `/api` proxy + Postgres + backend containers |
 
 Pages specifics:
-- Copy `dist/index.html` to `dist/404.html` for the SPA fallback.
-- `public/CNAME` holds the subdomain.
-- No custom headers on Pages; CSP and security headers live in nginx in phase 2.
+- `dist/404.html` is a page of its own ("Sayfa bulunamadı", `noindex`), written by `scripts/prerender.ts`. Pages sends it for every unknown address, and `main.tsx` renders it again for that address.
+- Every address ends with `/` (`/team/`), because Pages redirects `/team` to `/team/`.
+- `public/CNAME` holds the subdomain. A workflow publishes the site, so GitHub takes the address from Settings → Pages; `check:dist` compares the file with `SITE_URL` in `frontend/src/app/links.ts`.
+- No custom headers on Pages; CSP and security headers live in nginx in phase 2. They must allow the theme script in `frontend/index.html` and the CSS that `scripts/prerender.ts` writes into every page.
 - Videos are hosted on YouTube (Pages has a 1 GB size limit).
 
-Free Pages requires a **public** repo. Therefore nothing personal goes in `content/` (no member e-mails, no invite data), `.env*` is gitignored and secret scanning is on.
+Free Pages requires a **public** repo. Therefore nothing personal goes in `content/` (no member e-mails, no invite data), `.env*` is gitignored (except `.env.example` and `frontend/.env.production`, which hold no secrets) and secret scanning is on (note 2026-12-30: nobody recorded switching it on; R1 checks it in the repository settings).
 
 VPS cut-over:
 - DNS apex → VPS.
 - Set `VITE_DATA_MODE=api` and `VITE_ENABLE_PANEL=true`.
 - `docker compose up` for backend + Postgres.
-- nginx: `try_files $uri /index.html` and proxy `/api`.
+- nginx (or Caddy, question K2 in `docs/guide/GOREV-H23-FAZ2-ALTYAPI.md`): proxy `/api`; for the pages `try_files $uri $uri/index.html =404;` with `error_page 404 /404.html;`. Never fall back to `/index.html`: since prerendering that file is the finished Home page.
 - Add an SSH deploy step to the workflow.
 - Nightly `pg_dump`.
 
@@ -216,17 +224,26 @@ VPS cut-over:
 
 ## 9. CI and quality gates
 
-`ci.yml` runs on every push to a branch and every PR:
+`ci.yml` ("Check and publish") runs on every push to a branch, every PR and by hand (`workflow_dispatch`). The branches of Dependabot are checked through their PRs. It has two jobs (since 2026-12-30; before, a second workflow published without waiting for the checks).
+
+Job `check`:
 
 1. `npm ci`
-2. Lint (oxlint) and typecheck (`tsc -b`) across all workspaces
-3. Validate `content/**` against the `shared` Zod schemas
-4. `npm run build -w frontend`; fail if any `VITE_ENABLE_PANEL=false` build contains panel code
-5. Size budget: hero media < 2 MB (`check:budgets`, live); JS budget set in week 4
-6. Anti-slop gate on `dist/` (week 4)
-7. Lighthouse CI: accessibility ≥ 95 blocking; performance ≥ 90 warning until week 4 (live); axe-core checks (week 4)
+2. `npm run check`, the same command as on your computer:
+   - lint (oxlint) for the whole repo, and typecheck of `packages/shared`, `scripts` and `frontend`
+   - `content/**` against the `shared` Zod schemas
+   - media sizes (`check:budgets`): hero media < 2 MB in total, a limit for every photo and logo
+   - `npm run build`
+   - the finished pages (`check:dist`): addresses, links, images, titles, descriptions, language links, share tags, the design bans that a program can read (gradients, blur, gradient text, `transition: all`, marketing words, emoji), no panel code, and sizes after gzip: main JS 140 KB, all JS 155 KB, all CSS 12 KB, largest page 20 KB
+3. `npm run check:browser` in Chrome: every page with axe-core, layout, menu, language, theme, keyboard
+4. Only on `main`: pack the site
+5. Lighthouse on `/`, `/team/`, `/projects/`, `/en/`: accessibility ≥ 95 blocking; performance, best practices and SEO ≥ 90 are warnings
 
-`deploy-pages.yml` runs content validation, the media budget and the build with phase 1 env, copies `404.html` and publishes to Pages. Since 2026-12-10 it is triggered on **every push to `main`** (plus `workflow_dispatch`). Reason: GitHub only offers the manual "Run workflow" button for workflows on the default branch (`main`), and `main` is not used. The preview is a staging site, so auto-deploy is acceptable; the production trigger is decided with H21.
+Job `publish`: only on `main`, and only when `check` is green. It puts the packed site on GitHub Pages. After a failed check the old site stays online.
+
+Not automatic: the rest of the anti-slop list (`sloplint` by hand), the three facts rule (H19), real phones, Safari. There are no unit tests.
+
+`main` is the release branch (H21, 2026-12-10): it publishes the preview, and in phase 2 the live site too, unless the team decides otherwise.
 
 ---
 
@@ -236,13 +253,13 @@ VPS cut-over:
 |---|---|---|
 | 1 | Repo | `turaniha26/turanweb`, **public** |
 | 2 | Subdomain | `preview.turanteam.tr` approved (`frontend/public/CNAME`) |
-| 3 | DNS | Managed in **Cloudflare**. Add `CNAME preview → turaniha26.github.io`, **DNS only** (grey cloud) until Pages issues the certificate |
+| 3 | DNS | Managed in **Cloudflare**. Add `CNAME preview → turaniha26.github.io`, **DNS only** (grey cloud) until Pages issues the certificate. Done 2026-12-07 |
 | 4 | Planka | The team holds the API token. Board IDs and list → status mapping are collected in phase 2; the token goes only in VPS env, never in the repo |
 | 5 | Roles R1–R4 | **Answered 2026-12-07:** R1 Özgür Kağan Üstün, R2 Muhammet Slek; **2026-12-09:** R3 Şevval Yıldız, R4 Feryal Ceylin Erten. See § 12 |
 | 6 | Font | **2026-12-10:** Archivo (display) + IBM Plex Sans (body) + IBM Plex Mono (figures), interim until H29. Reason in `docs/design/DESIGN.md` |
 | 7 | Hero | Pre-rendered video in phase 1, **made by the team**. The site provides the slot (§ 7, item 6) |
 | 8 | Design tools | Use several, each in its own layer: see § 11 |
-| 9 | Sponsors | Real sponsors exist; the team adds them to `content/sponsors/` when ready. Until then the page shows the "on its way" state, never placeholders |
+| 9 | Sponsors | Real sponsors exist; the team adds them to `content/sponsors/` when ready, never placeholders. **2026-12-29:** the first three are online, on Home and on the Sponsors page; written permission for the logos: H16 |
 
 ## 11. Toolchain (decision 8)
 
@@ -253,7 +270,7 @@ The handoff's rule stays: one tool per layer, so no two tools give direction at 
 | A. Direction (system) | **Impeccable** | `docs/design/PRODUCT.md`, `docs/design/DESIGN.md`, `critique`, `audit`, `polish` | The handoff's core tool. Its docs are read every session, which keeps the design stable |
 | A. Direction (genre) | **design-taste + `brutalist-industrial` pack** | Type/colour system, grid, the "engineering blueprint" voice | Matches the ideology: no gradients or cards, a visible grid, one signal colour, data-first. Fits the mission-control references |
 | A'. Hero art direction | **Hallmark, custom mode** | The hero and signature moment only | Builds the hero first and reviews it early. Custom mode keeps our own `docs/design/DESIGN.md` instead of dealing a theme |
-| B. Gate | **Hallmark Floor + `sloplint`** | Checks every page before it is called done; CI gate in week 4 | Installed now; covers what Gesso would. Gesso can be added later as the CI tool |
+| B. Gate | **Hallmark Floor + `sloplint`** | Checks every page before it is called done; CI gate in week 4 (2026-12-30: `check:dist` tests a part of the bans in CI, `sloplint` runs by hand) | Installed now; covers what Gesso would. Gesso can be added later as the CI tool |
 | C. Craft | **taste-typography, taste-color, taste-motion, taste-accessibility, taste-web-performance, taste-ux-copy** | Detail work on type, contrast, motion, a11y, performance, TR/EN copy | Narrow modules that do not set direction, so they do not conflict |
 | — | Superdesign | **Not used** (needs an external account; handoff marked it skip) | |
 | — | Taste full-site builder (`taste-skill:design-taste-frontend`) | **Not used** for direction (it would compete with Impeccable). Its craft modules are used | |
@@ -284,10 +301,12 @@ Order of work: repo/CI → tokens + `docs/design/DESIGN.md` → data adapter →
 |---|---|---|
 | 1 | Workspaces skeleton, CI, Router + i18n, data adapter, `tokens.css`, `docs/design/PRODUCT.md` + `docs/design/DESIGN.md`, content schema + first real entries | CI green; `npm run dev` shows routes in TR/EN with static data |
 | 2 | Hero video + component, home page sections, all TR copy + EN | Hero < 2 MB, reduced-motion works, Impeccable critique fixed |
-| 3 | All content pages, language switch + `hreflang`, responsive pass, Pages deploy | Every route works at 360 / 768 / 1280 / 1920 on `preview.` |
-| 4 | Anti-slop gate, ~~Lighthouse CI~~ (done), axe-core, SEO (~~sitemap~~, ~~meta/hreflang~~ done; OG images left), polish, three-facts check | Gates pass in CI; site live on `preview.turanteam.tr` |
+| 3 | All content pages, language switch + `hreflang`, responsive pass, Pages deploy | Every route works at the widths in `docs/design/DESIGN.md` on `preview.` |
+| 4 | Anti-slop gate (partly done, § 9), ~~Lighthouse CI~~, ~~axe-core~~, ~~SEO (sitemap, meta/hreflang, OG image)~~ (done), polish, three-facts check | Gates pass in CI; site live on `preview.turanteam.tr` |
 
-**Phase 2 (weeks 5–7):**
+Status 2026-12-30 (week 4): done except the hero video (H13), the entries for Team and History (H10, H11), the rest of the anti-slop gate and the three-facts check (H19). The test on real phones (H20) is open too.
+
+**Phase 2 (weeks 5–7, on hold since 2026-12-09, H23):**
 - Postgres + backend containers, nginx.
 - Login, invites, sessions.
 - Agenda + `.ics`, read-only Planka board.
@@ -303,11 +322,11 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 | Risk | Mitigation |
 |---|---|
 | Content arrives late (highest impact) | Collect real content in week 1. Placeholders only as `TODO(content)`. The club's Instagram is the main source |
-| Hero video gets too large | 2 MB budget enforced in CI |
+| Hero video or photos get too large | Size limits enforced in CI |
 | Team gets stuck on TypeScript | 2-hour onboarding in week 1, lenient on `any` at first |
 | Too many skills give conflicting instructions | One tool per layer (§ 11) |
-| Panel leaks into phase 1 | `VITE_ENABLE_PANEL=false` plus a CI check |
-| Secrets leak into the public repo | `.env*` gitignored, no personal data in `content/`, secret scanning on |
+| Panel leaks into phase 1 | `VITE_ENABLE_PANEL=false` plus a CI check that looks for the marker `member-panel` (§ 4.2) |
+| Secrets leak into the public repo | `.env*` gitignored, no personal data in `content/`, secret scanning (R1 checks that it is on) |
 | Planka API changes | Adapter + cache; the UI never calls Planka directly |
 
 ---
@@ -315,6 +334,38 @@ Detailed plan with integration points: `docs/project/ROADMAP.md`. Human-only tas
 ## 14. Implementation log
 
 Each change to the system's infrastructure is recorded here (newest first).
+
+### 2026-12-30 — Audit: 242 of 268 findings fixed, one workflow, browser tests
+
+Every file, every page and all documents were checked on 2026-12-29. Of the 268 findings 242 are fixed, 6 are open, 16 need the team and 4 were kept on purpose; the list with its sources is in [`docs/ai/audit-2026-12-29/`](../ai/audit-2026-12-29/README.md); what the next model needs is in [`docs/ai/MODEL-HANDOFF.md`](../ai/MODEL-HANDOFF.md) and [`AGENTS.md`](../../AGENTS.md).
+
+- **Publishing:** `deploy-pages.yml` is gone. `ci.yml` ("Check and publish") has two jobs: `check`, and `publish`, which starts only when `check` is green and only on `main`. Before, a failed check did not stop the publication. Actions are pinned to a commit, permissions are read-only except for `publish`, and a running publication is never cancelled.
+- **Checks:** `npm run check` now covers the whole repo (lint, types of `scripts/` too) and ends with `check:dist`, which tests the finished pages: addresses, links, images, titles, share tags, design bans, sizes, no panel code. New `npm run check:browser`: 43 tests in the installed Chrome or Firefox, with axe-core. Lighthouse measured the "not found" page (`/index.html`); now it opens four real pages.
+- **New development dependencies:** `puppeteer-core` (drives an installed browser and downloads none) and `axe-core`, both only for `check:browser`; `oxlint` moved to the root. `zod` is now declared where it is used, `@types/node` fits Node 24. Dependabot opens update requests on Mondays.
+- **Addresses:** every address ends with `/`, as GitHub Pages serves it; menu, sitemap, canonical and language links agree. `/index.html`, `/team` and `/EN/Team/` lead to the same pages.
+- **Prerendering:** 22 pages instead of 10 (project pages answered 404) and a real `404.html`. A page that crashes stops the build. The build time is no longer in the code, so file names change only when the code changes.
+- **Navigation:** `<ScrollRestoration/>` plus `<Link to="#…">` for links inside a page. A plain `<a href="#…">` does not work together with it. `main.tsx` gives the first page of a visit its own history key, because React Router calls each of them "default" and would open a newly typed address at the old scroll position. The focus moves to the new page. If a page file is missing after an update, the page reloads once and then shows a message.
+- **Language and texts:** the address alone decides the language (`useT`, `useLang`), so a switch never shows two languages. All page texts moved from the components to one file per page in `locales/`; a wrong key fails the type check. `useBi` and `PagePlan` are gone.
+- **Content:** Home, Team, History and the project pages show real entries as soon as they are in `content/` (tried with sample data). New fields: `specs`, `coverAltTr/En`, `featured` (projects), `imageAltTr/En` (history), `logoGround` (sponsors); a history date may be a month or a year. The content check also finds misspelled and extra fields, duplicates, missing files and missing translations, and its messages are in Turkish.
+- **Media:** new folder `images/club/` for the photos of the workshop and the whole team (400 KB each; `images/team/` is for portraits, 150 KB).
+- **Design:** the hero text has its own band under the video; the whole project row is a link, with a drawn arrow (`ArrowText`); one intro style and one kind of section line; logo plates, so that every sponsor logo can be read in both themes; the Team strip is one row at every width; side lists on Home from 105rem; paper always uses the light colours. Values: [`DESIGN.md`](../design/DESIGN.md).
+- **Documents:** all of them compared with the new code and corrected (102 findings). `CLAUDE.md`: only outdated facts (state, commands, names of sections); its contradictions between rules wait for the owner.
+- **Checked:** `npm run check`; all 43 browser tests in Firefox; axe-core without an open question on 8 pages in both themes; screenshots from 320 to 2560 px; Hallmark `sloplint` on 8 pages, nothing new. Not checked: Safari, real phones, a screen reader, Windows.
+- **Open:** content and decisions of the club, listed in the audit's README.
+
+### 2026-12-29 — Sponsors: logo strip scrolled by hand, names shown
+- The automatic scrolling and the repeated logos were removed. The strip is a native horizontal scroller (swipe, trackpad, scrollbar, arrow keys) with each sponsor's name under the logo. At most 5 visible on ≥48rem, about 2 on phones; a row that fits is centred.
+
+### 2026-12-29 — Sponsors: centred text and scrolling logo strip
+- `Sponsors.tsx` shows sponsor logos in a strip that scrolls left forever (CSS keyframes); 5 logos visible on ≥48rem, 3 on phones. Logos repeat so the loop is seamless; copies are `aria-hidden`. Pauses on hover/focus; with reduced motion it becomes a static centred row.
+- Page title and the "why support us" block are centred.
+
+### 2026-12-29 — Home: first three sponsors
+
+- **Content:** the first three real sponsors are in `content/sponsors/index.json`, with PNG logos in `frontend/public/images/sponsors/`.
+- **Home:** the sponsor strip reads `useSponsors()` and shows each logo with the name under it, instead of five placeholder boxes. On phones two logos stand side by side.
+- **Open:** written permission to show the logos (H16).
+- Entry added on 2026-12-30 (commit `3a9efbf`).
 
 ### 2026-12-28 — Team: scroll spy on the department strip
 
@@ -329,7 +380,7 @@ Each change to the system's infrastructure is recorded here (newest first).
 
 ### 2026-12-24 — Texts from the club bylaws
 
-- **Source:** the club's bylaws (*Kurumsal Tüzük*, v1.0), given by the team. The PDF stays local and is never committed: `*.pdf` is now in `.gitignore`, except under `frontend/public/`.
+- **Source:** the club's bylaws (*Kurumsal Tüzük*, v1.0), given by the team. The PDF stays local and is never committed: `*.pdf` is now in `.gitignore`, except under `frontend/public/`. The § numbers in this entry are sections of the bylaws, not of this file.
 - **Home:** the "Who we are" text follows § 1.1.
 - **Team:** "How we work" (§ 4.1 structure, § 4.8 archive, § 7 sprints/Planka) and department descriptions (§ 4.7). The bylaws' terms are used: "Elektrik-Elektronik", "departman kaptanı".
 - **Sponsors:** "Why support us" (support goes to projects, § 10.3–10.4; § 4.7.5.1 visibility reporting; § 10.1 in-kind support and school approval) replaces the plan boxes. Contact and deck are still TODO (H31).
@@ -374,7 +425,7 @@ Each change to the system's infrastructure is recorded here (newest first).
   - Removed its row from `REPO-MAP.md`.
 - **Why:** Requested by the team; the stickers also implied sponsor logos go on the aircraft, which was never confirmed.
 - **Not touched:** `useScrollProgress.ts` (shared with the other experiments) and the remaining experiments.
-- **Note:** The old log entries about LiveryStickers above are kept as history.
+- **Note:** The old log entries about LiveryStickers below are kept as history.
 
 ### 2026-12-10 — Prerendering (ROADMAP 4.1, first part)
 
@@ -1013,10 +1064,3 @@ Not done in week 1, still open:
 - First real content entries (R4).
 - GitHub Pages must be enabled in the repo settings (Source: GitHub Actions) and the Cloudflare record added.
 - The JS bundle is ~150 kB gzip (Zod included); review it in week 4.
-
-### 2026-12-29 — Sponsors: centred text and scrolling logo strip
-- `Sponsors.tsx` shows sponsor logos in a strip that scrolls left forever (CSS keyframes); 5 logos visible on ≥48rem, 3 on phones. Logos repeat so the loop is seamless; copies are `aria-hidden`. Pauses on hover/focus; with reduced motion it becomes a static centred row.
-- Page title and the "why support us" block are centred.
-
-### 2026-12-29 — Sponsors: logo strip scrolled by hand, names shown
-- The automatic scrolling and the repeated logos were removed. The strip is a native horizontal scroller (swipe, trackpad, scrollbar, arrow keys) with each sponsor's name under the logo. At most 5 visible on ≥48rem, about 2 on phones; a row that fits is centred.

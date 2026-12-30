@@ -65,6 +65,8 @@ Use these as patterns to adapt, not to copy. Every number, achievement, sponsor 
 
 ## 4. What to borrow
 
+> Later decisions win over this list: no "join" action (H15), no scroll-driven animation (2026-12-18), no badge or statistics until there are real results (2026-12-24), no sponsor strip that moves by itself (2026-12-29). The one signature moment is the hero video (`docs/design/DESIGN.md` § Direction).
+
 1. A hero built from a real flight photo or video, a short headline, one verified badge, three or four real stats and two actions.
 2. Aircraft cards with spec chips and competition/year tags, plus detail pages.
 3. Dated, verifiable achievements.
@@ -79,4 +81,4 @@ Use these as patterns to adapt, not to copy. Every number, achievement, sponsor 
 - Long loaders that block content.
 - Invented stats, sponsors or testimonials.
 - Duplicated logo strips, generic card grids inside cards, decorative gradients.
-- Motion everywhere: use one signature moment (the intro or the mission scroll), and keep the rest still.
+- Motion everywhere: use one signature moment (on our site the hero video), and keep the rest still.

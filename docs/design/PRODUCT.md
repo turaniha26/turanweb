@@ -18,12 +18,12 @@ Who the site is for, what it must achieve, and the tone it speaks in. Design dec
 - Phase 2: a private panel for members (agenda, tasks from Planka).
 
 ## Primary actions
-- Sponsors: contact the team / see the sponsor page.
+- Sponsors: see the sponsor page, then contact the team. Until the club names an official contact (H31), the page leads to Instagram.
 - Students: follow on Instagram. No "join" action on the site: members are selected by the club.
 
 ## Constraints
 - It must not look AI-made (acceptance criterion).
-- Content comes only from the club (Instagram `turan.havacilik`, the team's photos and videos). Nothing is invented.
+- Content comes only from the club (Instagram `turan.havacilik`, the team's photos and videos, the club bylaws: a PDF that is not in the repo, ask R1). Nothing is invented.
 - TR is the main language, EN is complete.
 - Budget: 4 weeks to the public site; static hosting on GitHub Pages; team new to the stack.
 

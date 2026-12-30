@@ -1,22 +1,23 @@
 # Installed Skills & Plugins
 
-Environment: Claude Code, Node v24, Linux. Last checked: 2026-12-05.
+Environment: Claude Code, Node v24, Linux. Last checked: 2026-12-30. This is the setup of one computer: on another one, check first what is installed.
 
 ## Plugins
 
 | Plugin | Version | Skill | Role in workflow |
 |---|---|---|---|
-| taste-skill | 2.5.1 | `taste-skill:design-taste-frontend` | Visual design, art direction, company/landing sites |
-| superdesign | 0.6.0 | `superdesign:superdesign` | Design exploration, UI alternatives on Superdesign canvas |
+| taste-skill | 2.5.1 | `taste-skill:design-taste-frontend` | Company and landing sites in general; not used for the direction of this site |
+| superdesign | 0.6.0 | `superdesign:superdesign` | Switched off; not used in this project (needs an external account) |
 | impeccable | 4.13.1 | `impeccable:impeccable` (+ reviewer/documenter agents) | Implementation review, polish, a11y, DESIGN.md |
 | hallmark | 2.0.0 | `hallmark:hallmark` | Anti-AI-slop floor, audits (`/hallmark audit <path>`) |
+| frontend-design | 1.1.1 | `frontend-design:frontend-design` | Installed 2026-12-28; no role in this workflow. The direction comes from `docs/design/DESIGN.md` |
 
 ## User-level skills (`~/.claude/skills`)
 
-**Core:** `design-taste` — design planning, direction, typography/color.
+**Core:** `design-taste` — design planning, direction, typography/color. `impeccable` 4.13.2 is here too, a second copy of the plugin; use either one.
 
-**Genre packs** (pick one, stack on `design-taste`):
-brutalist-industrial, cinematic-motion, corporate-trust, dark-tech, editorial-minimal,
+**Genre pack:** `brutalist-industrial`, the only one for this site (stack on `design-taste`). Nine others are installed but switched off:
+cinematic-motion, corporate-trust, dark-tech, editorial-minimal,
 japanese-minimal, neo-brutalism, playful-color, quiet-luxury, retro-print.
 
 **Craft modules:**
