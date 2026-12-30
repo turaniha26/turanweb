@@ -13,9 +13,9 @@ import './styles/global.css';
 async function start(root: HTMLElement) {
   // 404.html is one file for every unknown address (scripts/prerender.ts marks it), so it is rendered again for the real address.
   const fallback = 'fallback' in root.dataset;
-  // One address per page: /team and /team/index.html become /team/, the form that every link and the prerendered HTML use.
+  // One address per page: /team, /team/index.html and //team/ become /team/, the form that every link and the prerendered HTML use.
   const { pathname, search, hash } = window.location;
-  const address = pathname.replace(/(\/index\.html|\/*)$/, '/');
+  const address = pathname.replace(/\/index\.html$|$/, '/').replace(/\/+/g, '/');
   // The first page of a visit also gets its own name in the history. React Router calls it "default" every time, and would then open a newly typed address at the scroll position of the page before.
   const state = window.history.state ?? { key: Math.random().toString(36).slice(2) };
   window.history.replaceState(state, '', fallback ? undefined : address + search + hash);

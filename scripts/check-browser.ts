@@ -24,7 +24,7 @@ const axe = readFileSync(fileURLToPath(import.meta.resolve('axe-core/axe.min.js'
 async function serve(gone?: RegExp) {
   const site = { base: '', gone };
   const server = createServer((req, res) => {
-    const { pathname } = new URL(req.url ?? '/', 'http://localhost');
+    const pathname = (req.url ?? '/').split('?')[0].replace(/\/+/g, '/'); // like GitHub, "//team/" is answered as "/team/"
     const target = new URL(`.${pathname}`, dist);
     if (pathname === '/axe.js') return void res.writeHead(200, { 'content-type': 'text/javascript', 'cache-control': 'max-age=600' }).end(axe);
     const send = (status: number, f: URL) => { res.writeHead(status, { 'content-type': TYPES[extname(f.pathname)] ?? 'application/octet-stream', ...(status === 200 && { 'cache-control': 'max-age=600' }) }).end(readFileSync(f)); };
@@ -246,8 +246,8 @@ test('projects: the whole row opens the project, and each project leads to the n
   check(seen.size === all, `the "next project" links lead through ${seen.size} of ${all} projects`);
 });
 
-test('address: /index.html, /team and /EN/Team/ show the right page', async (check, { page, visit }) => {
-  for (const [address, path, heading] of [['/index.html', '/', 'Turan'], ['/team', '/team/', 'Ekip'], ['/en/team/index.html', '/en/team/', 'Team'], ['/EN/Team/', '/EN/Team/', 'Team']]) {
+test('address: /index.html, /team, //team/ and /EN/Team/ show the right page', async (check, { page, visit }) => {
+  for (const [address, path, heading] of [['/index.html', '/', 'Turan'], ['/team', '/team/', 'Ekip'], ['//team/', '/team/', 'Ekip'], ['/en//team/', '/en/team/', 'Team'], ['/en/team/index.html', '/en/team/', 'Team'], ['/EN/Team/', '/EN/Team/', 'Team']]) {
     await visit(address);
     const now = await page.evaluate(() => ({ path: location.pathname, h1: document.querySelector('h1')?.textContent ?? '' }));
     check(now.path === path && now.h1.startsWith(heading), `${address} shows "${now.h1}" at ${now.path}`);

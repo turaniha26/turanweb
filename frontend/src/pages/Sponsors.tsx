@@ -27,7 +27,7 @@ export default function Sponsors() {
     const observer = new ResizeObserver(() => setScrolls(el.scrollWidth > el.clientWidth));
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [query.isSuccess]);
   return (
     <>
       <h1 className={styles.title}>{t('title')}</h1>
